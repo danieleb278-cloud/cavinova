@@ -163,6 +163,34 @@ function Science() {
         </Section>
       </div>
 
+      <div id="lab-study" className="scroll-mt-24 bg-secondary/40">
+        <Section>
+          <h2 className="text-balance text-4xl leading-tight sm:text-5xl">
+            What the Research Shows
+          </h2>
+          <p className="mt-4 text-xl font-medium">
+            Decades of research. A new opportunity for professional skincare.
+          </p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+            Ultrasound-assisted delivery has been studied across a range of topical formulations and
+            active ingredients. Research demonstrates how acoustic energy, particularly when
+            combined with microbubbles, can enhance skin permeability and support the movement of
+            selected ingredients into the skin.
+          </p>
+          <div className="mt-8 grid divide-y overflow-hidden rounded-3xl border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+            {research.map(({ title, description, sources }) => (
+              <article key={title} className="p-5 sm:p-7">
+                <h3 className="text-2xl">
+                  {title}
+                  <Cite ids={sources} order={scienceReferences} />
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
+              </article>
+            ))}
+          </div>
+        </Section>
+      </div>
+
       <div id="mechanism" className="scroll-mt-24">
         <Section>
           <Eyebrow>Interactive mechanism</Eyebrow>
@@ -250,33 +278,6 @@ function Science() {
         </Section>
       </div>
 
-      <div id="lab-study" className="scroll-mt-24 bg-secondary/40">
-        <Section>
-          <h2 className="text-balance text-4xl leading-tight sm:text-5xl">
-            What the Research Shows
-          </h2>
-          <p className="mt-4 text-xl font-medium">
-            Decades of research. A new opportunity for professional skincare.
-          </p>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            Ultrasound-assisted delivery has been studied across a range of topical formulations and
-            active ingredients. Research demonstrates how acoustic energy, particularly when
-            combined with microbubbles, can enhance skin permeability and support the movement of
-            selected ingredients into the skin.
-          </p>
-          <div className="mt-8 grid divide-y overflow-hidden rounded-3xl border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
-            {research.map(({ title, description, sources }) => (
-              <article key={title} className="p-5 sm:p-7">
-                <h3 className="text-2xl">
-                  {title}
-                  <Cite ids={sources} order={scienceReferences} />
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
-              </article>
-            ))}
-          </div>
-        </Section>
-      </div>
       <div id="sound-and-serum" className="scroll-mt-24">
         <Section>
           <Eyebrow>Why pair sound and serum?</Eyebrow>
