@@ -137,7 +137,7 @@ function Science() {
         <Section>
           <Eyebrow>The Research at a Glance</Eyebrow>
           <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
-            The numbers behind better delivery.
+            Preliminary Studies. Promising Results.
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {findings.map(({ value, title, description, source, accent }) => (
