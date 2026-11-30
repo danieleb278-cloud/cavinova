@@ -203,3 +203,30 @@
     outline-offset: 4px;
   }
 }
+
+/* Original interactive mechanism artwork palette, scoped to its SVG. */
+.science-mechanism {
+  --science-art-1: #fff4f7;
+  --science-art-2: #dcf4f0;
+  --science-art-3: #f8cbd0;
+  --science-art-4: #eaa6b1;
+  --science-art-5: #9ddbd4;
+  --science-art-6: #cceee8;
+  --science-art-7: #fff0f5;
+  --science-art-8: #f296b4;
+  --science-art-9: #fff;
+  --science-art-10: #fce3ee;
+  --science-art-11: #ed92b5;
+  --science-art-12: #ce648e;
+  --science-art-13: #69b3ae;
+  --science-art-14: #fff5f7;
+  --science-art-15: #fbe4e6;
+  --science-art-16: #eaa3bb;
+  --science-art-17: #299e9c;
+  --science-art-18: #d47a9e;
+  --science-art-19: #278f90;
+  --science-art-20: #fff0f3;
+  --science-art-21: #c4497b;
+  --science-art-22: #fff4f8;
+  --science-art-23: #28545a;
+}

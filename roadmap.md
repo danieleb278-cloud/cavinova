@@ -90,3 +90,8 @@
 - [x] Move detailed barrier content to Science; sequence barrier, delivery, microbubble structure, preserved interactive mechanism and recovered qualified research
 - [x] Add compact conceptual professional support ecosystem; clarify interchangeable serums and utilization-led investor growth
 - [x] Verified citations, original assets, unchanged disclosures, desktop/mobile layouts, stage selection/restart and materials navigation; 18 regression tests pass; no publication
+
+## Restore earlier Science page
+
+- [x] Restore the full earlier Science page and original interactive animation; preserve accurate citations and academic/IP disclosures
+- [x] Verified desktop/mobile page, original artwork, four stages/restart/reduced motion, references and five passing regression tests; automatic build OK; unpublished
