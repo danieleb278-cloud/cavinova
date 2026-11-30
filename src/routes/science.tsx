@@ -173,7 +173,7 @@ function Science() {
         </Section>
       </div>
 
-      <div id="lab-study" className="scroll-mt-24 bg-secondary/40">
+      <div id="lab-study" className="scroll-mt-24 bg-blush">
         <Section>
           <h2 className="text-balance text-4xl leading-tight sm:text-5xl">
             What the Research Shows

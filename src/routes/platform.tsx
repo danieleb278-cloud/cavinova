@@ -53,7 +53,7 @@ function Platform() {
           </figcaption>
         </figure>
       </Section>
-      <div className="bg-secondary/30">
+      <div className="bg-blush">
         <Section>
           <Eyebrow>The facial</Eyebrow>
           <h2 className="mt-3 text-4xl sm:text-5xl">How it works</h2>
@@ -114,7 +114,7 @@ function Platform() {
           </Button>
         </div>
       </Section>
-      <div className="bg-secondary/30">
+      <div className="bg-blush">
         <Section>
           <Eyebrow>Separate retail home-care collection</Eyebrow>
           <h2 className="mt-3 text-4xl">Skincare beyond the treatment room</h2>

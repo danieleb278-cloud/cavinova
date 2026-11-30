@@ -207,7 +207,7 @@ function Opportunity() {
         </div>
       </Section>
 
-      <div id="innovation" className="editorial-dark scroll-mt-24 bg-background text-foreground">
+      <div id="innovation" className="editorial-blush scroll-mt-24 bg-background text-foreground">
         <Section>
           <Eyebrow>The innovation</Eyebrow>
           <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">The proposed treatment workflow</h2>

@@ -190,7 +190,7 @@ function Collections() {
         </div>
       </Section>
       <SerumMatch />
-      <div className="bg-muted/40">
+      <div className="bg-blush">
         <Section>
           <Eyebrow>Collection expansion concept</Eyebrow>
           <h2 className="mt-3 text-4xl sm:text-5xl">Two more serum families proposed</h2>

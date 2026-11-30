@@ -76,7 +76,6 @@
   --gradient-rosegold: none;
   --shadow-soft: 0 4px 16px -12px color-mix(in oklab, var(--foreground) 16%, transparent);
 }
-.investor-theme,
 .editorial-dark {
   --background: #173f42;
   --foreground: #f8f5f2;
@@ -90,6 +89,23 @@
   --ring: #78aaa5;
   --accent: color-mix(in oklab, #78aaa5 20%, #173f42);
   --accent-foreground: #f8f5f2;
+}
+.editorial-blush {
+  --background: var(--blush);
+}
+.investor-theme > section:nth-of-type(even) {
+  position: relative;
+  isolation: isolate;
+}
+.investor-theme > section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  background-color: var(--blush);
 }
 .editorial-hero::before {
   content: "";

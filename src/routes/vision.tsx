@@ -44,7 +44,7 @@ const visionReferences = ["B", "P"] as const;
 function Vision() {
   return (
     <>
-      <section className="editorial-hero editorial-dark relative isolate overflow-hidden bg-background text-foreground">
+      <section className="editorial-hero relative isolate overflow-hidden bg-background text-foreground">
         <img
           src={spaPhoto}
           alt="Editorial spa setting with linens and a calm treatment space"
@@ -118,7 +118,7 @@ function Vision() {
         </div>
       </Section>
 
-      <div className="bg-muted/40">
+      <div className="bg-blush">
         <Section>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr]">
             <div>
