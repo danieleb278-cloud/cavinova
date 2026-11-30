@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DevelopmentRouteImport } from './routes/development'
+import { Route as FindAProviderRouteImport } from './routes/find-a-provider'
 import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as OpportunityRouteImport } from './routes/opportunity'
 import { Route as PlatformRouteImport } from './routes/platform'
@@ -38,6 +39,11 @@ const ContactRoute = ContactRouteImport.update({
 const DevelopmentRoute = DevelopmentRouteImport.update({
   id: '/development',
   path: '/development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindAProviderRoute = FindAProviderRouteImport.update({
+  id: '/find-a-provider',
+  path: '/find-a-provider',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvestorsRoute = InvestorsRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/development': typeof DevelopmentRoute
+  '/find-a-provider': typeof FindAProviderRoute
   '/investors': typeof InvestorsRoute
   '/opportunity': typeof OpportunityRoute
   '/platform': typeof PlatformRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/development': typeof DevelopmentRoute
+  '/find-a-provider': typeof FindAProviderRoute
   '/investors': typeof InvestorsRoute
   '/opportunity': typeof OpportunityRoute
   '/platform': typeof PlatformRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/development': typeof DevelopmentRoute
+  '/find-a-provider': typeof FindAProviderRoute
   '/investors': typeof InvestorsRoute
   '/opportunity': typeof OpportunityRoute
   '/platform': typeof PlatformRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/contact'
     | '/development'
+    | '/find-a-provider'
     | '/investors'
     | '/opportunity'
     | '/platform'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/contact'
     | '/development'
+    | '/find-a-provider'
     | '/investors'
     | '/opportunity'
     | '/platform'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/contact'
     | '/development'
+    | '/find-a-provider'
     | '/investors'
     | '/opportunity'
     | '/platform'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
   DevelopmentRoute: typeof DevelopmentRoute
+  FindAProviderRoute: typeof FindAProviderRoute
   InvestorsRoute: typeof InvestorsRoute
   OpportunityRoute: typeof OpportunityRoute
   PlatformRoute: typeof PlatformRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/development'
       fullPath: '/development'
       preLoaderRoute: typeof DevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-a-provider': {
+      id: '/find-a-provider'
+      path: '/find-a-provider'
+      fullPath: '/find-a-provider'
+      preLoaderRoute: typeof FindAProviderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/investors': {
@@ -240,6 +260,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
   DevelopmentRoute: DevelopmentRoute,
+  FindAProviderRoute: FindAProviderRoute,
   InvestorsRoute: InvestorsRoute,
   OpportunityRoute: OpportunityRoute,
   PlatformRoute: PlatformRoute,

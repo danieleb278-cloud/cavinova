@@ -69,3 +69,11 @@
 - [x] Replace homepage notice and every-page footer with exact academic/IP/no-solicitation wording
 - [x] Audit public copy and metadata; reframe active development and provider relationships as concepts, label market count a team estimate, change materials inquiry to academic project materials; preserve design, citations, imagery and financial inputs
 - [x] Verified all eight content pages at 1440px/390px: exact notice/footer, corrected copy, references, metadata, images and no overflow; live navigation, science stage 4, lightbox and project-materials CTA pass; 66 tests pass and automatic build OK; unpublished
+
+## Targeted website consolidation
+
+- [x] Update brand messages and Products showcase using original device and individual serum assets; show separate home-care families without inventing packaging
+- [x] Present 5 mL/30-minute and 10 mL/60-minute reservoir options, blister dose, touchscreen controls and conceptual tracking/reminders/replenishment; numerical regression tests added
+- [x] Add Find a Provider desktop/mobile/footer navigation, ZIP validation and in-page interest demonstration; no fake records, submission or persistence
+- [x] Align investor vision and company-estimate label for academic proposed venture; preserve disclosures, citations, science, palette and all original imagery
+- [x] Verified nine content pages at 1440px/390px, metadata, images, citations, science stage 4, lightbox, ZIP errors/search/interest/reset/no submission, and navigation; 69 tests pass; automatic build OK; unpublished

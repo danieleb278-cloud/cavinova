@@ -23,7 +23,7 @@ function Investors() {
           Imagine the next skincare revolution.
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-          The next breakthrough in skincare isn’t an ingredient. It’s delivery. That’s the vision
+          The future of skincare is delivery. That’s the vision
           behind Cavinova’s academic business concept: a proposed needle-free professional treatment
           intended to enhance topical
           ingredient delivery through ultrasound and acoustically responsive microbubbles.
@@ -93,12 +93,12 @@ function Investors() {
           platform.
         </p>
         <p className="mt-3 text-xs text-muted-foreground">
-          Cavinova team market estimate · Approximate location count, not confirmed demand or customers.
+          Company market estimate for the proposed venture · Prepared by the Cavinova capstone team; not confirmed demand or customers.
         </p>
       </Section>
       <Section className="border-t">
         <Eyebrow>Awareness &amp; professional outreach</Eyebrow>
-        <h2 className="mt-4 text-4xl sm:text-5xl">Build interest. Connect with providers.</h2>
+        <h2 className="mt-4 text-4xl sm:text-5xl">Delivery changes everything.</h2>
         <p className="mt-5 max-w-3xl text-muted-foreground">
           The proposed growth strategy brings consumer awareness and professional outreach together.
         </p>
@@ -123,6 +123,9 @@ function Investors() {
           commercialized. Geographic interest signals could guide future sales targeting—not serve
           as proof of bookings or an existing provider network.
         </p>
+        <Button asChild variant="link" className="mt-4 px-0">
+          <Link to="/find-a-provider">Explore the provider locator concept <ArrowRight aria-hidden /></Link>
+        </Button>
       </Section>
       <Section className="border-t">
         <Eyebrow>Provider relationships</Eyebrow>

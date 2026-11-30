@@ -14,10 +14,11 @@ export const diagrams = { handheld: handheld.url, console: consoleSys.url };
 const nav = [
   { to: "/", label: "Home" },
   { to: "/science", label: "Our Science" },
-  { to: "/platform", label: "The Cavinova Experience" },
+  { to: "/platform", label: "Products" },
   { to: "/collections", label: "Skincare Collections" },
   { to: "/opportunity", label: "For Professionals" },
   { to: "/investors", label: "For Investors" },
+  { to: "/find-a-provider", label: "Find a Provider" },
   { to: "/team", label: "About Us" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -40,7 +41,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 glass">
-      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-6 py-4">
+      <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-4 px-6 py-4">
         <Link to="/" className="shrink-0" aria-label="Cavinova home">
           <img src={monogram.url} alt="Cavinova" className="h-10 w-auto md:h-12" />
         </Link>
@@ -50,7 +51,7 @@ export function Header() {
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className={`border-b border-transparent px-2.5 py-3 text-xs transition hover:text-primary ${n.to === "/investors" ? "font-semibold text-primary" : "text-muted-foreground"}`}
+              className={`border-b border-transparent px-2 py-3 text-xs transition hover:text-primary ${n.to === "/investors" ? "font-semibold text-primary" : "text-muted-foreground"}`}
               activeProps={{ className: "border-primary text-primary font-semibold" }}
             >
               {n.label}
@@ -99,7 +100,7 @@ export function Footer() {
             className="h-16 w-auto"
           />
           <p className="mt-3 text-xs uppercase tracking-[0.3em] text-teal-deep">
-            Science in Harmony with Skin
+            Beyond the surface.
           </p>
         </div>
         <div className="space-y-4 text-sm text-muted-foreground">

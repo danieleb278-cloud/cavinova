@@ -61,7 +61,7 @@ function Home() {
             <div>
               <Eyebrow>Our approach</Eyebrow>
               <h2 className="mt-4 text-4xl sm:text-5xl">
-                The next breakthrough in skincare isn’t an ingredient. It’s delivery.
+                The future of skincare is delivery.
               </h2>
             </div>
             <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
@@ -133,7 +133,7 @@ function Home() {
           </div>
           <div className="border-t pt-6">
             <Eyebrow>For investors</Eyebrow>
-            <h2 className="mt-4 text-3xl">A platform built for growth</h2>
+            <h2 className="mt-4 text-3xl">A platform designed for growth</h2>
             <p className="mt-4 text-muted-foreground">
               Explore the delivery-led opportunity, professional aesthetic market and planned
               equipment, recurring supplies and wholesale home-care business concept.

@@ -11,6 +11,7 @@ describe("Cavinova public sitemap", () => {
       "/",
       "/collections",
       "/contact",
+      "/find-a-provider",
       "/investors",
       "/opportunity",
       "/platform",

@@ -30,6 +30,8 @@
 - Investor market estimates live in `investor-opportunity` with a numerical regression test, separate from archival plans and professional calculator assumptions, to prevent public planning drift.
 - The public calculator uses `professional-economics`, with unknown costs left null until supplied by the visitor; legacy market/economics modules are archival and must not feed public calculations.
 - Keep the serum-preference quiz on Collections and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.
+- Keep proposed reservoir volume/duration pairs and workflow descriptions in `professional-workflow` with numerical tests so public workflow specifications stay aligned.
+- The provider locator is a browser-memory-only illustration with no provider records, persistence or submission requests so it cannot collect interest registrations.
 
 - Load the Three.js science scene dynamically after hydration through `createClientOnlyFn`, with a photographic fallback and reduced-motion support; the explicit client boundary keeps WebGL out of server bundles.
 

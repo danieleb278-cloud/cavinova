@@ -3,12 +3,13 @@ import { ArrowRight } from "lucide-react";
 import { Eyebrow, Section, PageHero, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { ImageLightbox } from "@/components/image-lightbox";
+import { serumFamilies } from "@/lib/venture-plans";
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "The Cavinova Experience — One Customizable Facial",
-      "See the Cavinova facial concept: prepare the serum, activate ultrasound and select touchscreen settings for your client’s skincare focus.",
+      "Products — Cavinova Device and Skincare Collections",
+      "Explore the original Cavinova device concept, professional serum families and separate retail home-care collection for professional aesthetic providers.",
     ),
   component: Platform,
 });
@@ -27,7 +28,7 @@ const features = [
   },
   {
     title: "Touchscreen controls",
-    body: "Select a serum option and guided treatment settings on the touchscreen. The concept assumes a 30-minute service; operating settings would require validation.",
+    body: "The conceptual touchscreen offers serum and 30- or 60-minute duration selection, preset acoustic settings, automatic shutoff and a single start/pause control. Operating settings would require validation.",
     src: "/images/platform/rear-vial-system.png",
     alt: "Original Cavinova touchscreen system, handpiece and serum packaging concept",
   },
@@ -35,11 +36,13 @@ const features = [
 function Platform() {
   return (
     <>
-      <PageHero eyebrow="The Cavinova experience" title="One customizable facial">
-        Choose a serum for your client’s skin concerns. The proposed system combines preparation,
-        application and guided controls in one professional service.
+      <PageHero eyebrow="Products" title="One system. Your skincare focus.">
+        Explore the proposed device, professional serum families and separate retail home-care
+        collection for professional aesthetic providers.
       </PageHero>
       <Section>
+        <Eyebrow>The professional device</Eyebrow>
+        <h2 className="mb-6 mt-3 text-4xl">The Cavinova treatment system</h2>
         <figure>
           <ImageLightbox
             src="/images/platform/rear-vial-system.png"
@@ -86,6 +89,18 @@ function Platform() {
           fine lines and uneven-looking tone. These are formulation goals within one facial, not
           proven benefits.
         </p>
+        <div className="mt-8 grid gap-7 md:grid-cols-3">
+          {serumFamilies.filter((family) => family.stage === "initial").map((family) => (
+            <article key={family.name} className="border-b pb-6">
+              {"image" in family && <figure>
+                <ImageLightbox src={family.image} title={`Original Cavinova ${family.name} professional serum concept`} />
+                <figcaption className="mt-3 text-xs text-muted-foreground">Conceptual professional serum packaging</figcaption>
+              </figure>}
+              <h3 className="mt-5 text-2xl">{family.name}</h3>
+              <p className="mt-3 text-muted-foreground">{family.focus}</p>
+            </article>
+          ))}
+        </div>
         <div className="mt-7 flex flex-wrap gap-3">
           <Button asChild>
             <Link to="/collections">
@@ -93,12 +108,28 @@ function Platform() {
             </Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/science" hash="mechanism">
-              How the science works
+            <Link to="/opportunity" hash="innovation">
+              Explore the professional workflow
             </Link>
           </Button>
         </div>
       </Section>
+      <div className="bg-secondary/30">
+        <Section>
+          <Eyebrow>Separate retail home-care collection</Eyebrow>
+          <h2 className="mt-3 text-4xl">Skincare beyond the treatment room</h2>
+          <p className="mt-5 max-w-3xl text-muted-foreground">The retail concept pairs home-care serums with matching moisturizers. These would use separate everyday topical formulas, not the professional acoustic formulations.</p>
+          <div className="mt-8 grid gap-7 md:grid-cols-3">
+            {serumFamilies.filter((family) => family.stage === "initial").map((family) => (
+              <article key={family.name} className="border-t pt-5">
+                <h3 className="text-2xl">{family.name}</h3>
+                <p className="mt-3 text-muted-foreground">Proposed home-care serum and companion moisturizer</p>
+              </article>
+            ))}
+          </div>
+          <Button asChild variant="link" className="mt-6 px-0"><Link to="/collections">Explore the collection goals <ArrowRight aria-hidden /></Link></Button>
+        </Section>
+      </div>
     </>
   );
 }

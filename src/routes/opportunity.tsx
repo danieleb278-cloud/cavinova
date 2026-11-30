@@ -10,6 +10,7 @@ import { Cite, References, ReferencesLink } from "@/components/references";
 import boosterWandAsset from "@/assets/take-home-booster-wand.png.asset.json";
 import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
 import spaEditorial from "@/assets/professional-spa-editorial.jpg";
+import { professionalWorkflow } from "@/lib/professional-workflow";
 
 export const Route = createFileRoute("/opportunity")({
   staticData: { sitemap: true },
@@ -34,22 +35,6 @@ const boosterWandAlt =
 const starterPackage = starterPackageAsset.url;
 const starterPackageAlt =
   "Concept rendering of the proposed Cavinova professional starter package: the tabletop system with its handpiece, three trial serum bottles, and a pack of nine microbubble doses.";
-
-const mobileInnovation = [
-  {
-    title: "Mix just before use",
-    description: "Combine the serum and a freeze-dried microbubble tab in the reservoir vial.",
-  },
-  {
-    title: "Attach the reservoir",
-    description: "Screw the prepared vial into the rear port of the handpiece.",
-  },
-  {
-    title: "Dispense during the facial",
-    description:
-      "The handpiece is designed to dispense the mixture at the edge of the ultrasound plate.",
-  },
-];
 
 // Three initial home-care families and two future development concepts.
 export const takeHomePairings = [
@@ -134,12 +119,12 @@ function Opportunity() {
           </h1>
           <div className="mt-5 max-w-3xl space-y-3 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Build a signature facial around your clients’ skin concerns. Explore the preparation
-              steps, staff workflow, restocking plans and service economics.
+              Explore a signature facial concept for professional aesthetic providers, with preparation
+              steps, treatment controls, usage reminders and illustrative service economics.
             </p>
             <p>
-              The academic business concept considers independent spas in New Jersey and nearby areas.
-              Three proposed serum options would customize one facial.
+              Three proposed serum options would customize one facial for professional aesthetic
+              providers, including spas, medspas, dermatology and aesthetic centers.
             </p>
           </div>
           <Button asChild className="mt-6 min-h-11 rounded-md">
@@ -225,7 +210,7 @@ function Opportunity() {
       <div id="innovation" className="editorial-dark scroll-mt-24 bg-background text-foreground">
         <Section>
           <Eyebrow>The innovation</Eyebrow>
-          <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">Better Together.</h2>
+          <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">The proposed treatment workflow</h2>
           <figure className="mt-8 hidden overflow-hidden md:block">
             <ImageLightbox src={workflowImage} title={workflowAlt} />
             <figcaption className="mt-3 text-xs text-muted-foreground">
@@ -246,15 +231,26 @@ function Opportunity() {
                 Conceptual product rendering · Illustrative treatment workflow
               </figcaption>
             </figure>
-            <dl className="mt-5 divide-y divide-border">
-              {mobileInnovation.map(({ title, description }) => (
-                <div key={title} className="py-4">
-                  <dt className="font-serif text-xl font-semibold leading-snug">{title}</dt>
-                  <dd className="mt-2 leading-relaxed text-muted-foreground">{description}</dd>
-                </div>
-              ))}
-            </dl>
+
           </div>
+          <dl className="mt-6 grid gap-x-8 divide-y md:grid-cols-2">
+            {professionalWorkflow.map(({ title, description }) => (
+              <div key={title} className="py-5">
+                <dt className="font-serif text-2xl">{title}</dt>
+                <dd className="mt-3 text-muted-foreground">{description}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 grid gap-6 border-t pt-6 sm:grid-cols-3">
+            {[
+              ["Treatment tracking", "Conceptual treatment records would track serum, duration and usage."],
+              ["Usage reminders", "Proposed reminders would support treatment-supply monitoring and inventory planning."],
+              ["Optional auto replenishment", "A future provider could opt into automatic supply replenishment under the proposed business model."],
+            ].map(([title, description]) => (
+              <div key={title}><h3 className="text-2xl">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{description}</p></div>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-muted-foreground">Conceptual workflow and software features · Operating settings and performance have not been validated.</p>
           <div className="mt-8 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
             <p>
               The handpiece is designed to combine serum dispensing and ultrasound application.
@@ -383,7 +379,7 @@ function Opportunity() {
         <Heading eyebrow="Professional planning tool" title="Calculate your service economics">
           <p>
             Start with the proposed $129, 30-minute facial and 25 monthly treatments at a hypothetical mature
-            location. Adjust the inputs for your spa. This is a planning scenario, not a price quote
+            location. Adjust the inputs for your professional aesthetic practice. This is a planning scenario, not a price quote
             or volume forecast.
           </p>
           <p>
