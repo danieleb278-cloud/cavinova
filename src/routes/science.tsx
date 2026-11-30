@@ -85,7 +85,7 @@ const research = [
   {
     title: "Improved Ingredient Delivery",
     description:
-      "Experimental studies have demonstrated increased penetration of selected compounds, including hyaluronic acid and vitamin C derivatives, under specific ultrasound and microbubble conditions.",
+      "Experimental studies have demonstrated increased penetration of selected compounds, including hyaluronic acid and a tracer dye, under specific ultrasound and microbubble conditions.",
     sources: ["Hyaluronic", "C"],
   },
   {
@@ -112,6 +112,7 @@ function Science() {
               <p>
                 The skin barrier is essential protection. It also limits how readily some skincare
                 ingredients pass through.
+                <Cite ids={["A"]} order={scienceReferences} />
               </p>
               <p>
                 Ingredient size, formulation and skin condition all influence delivery. Ingredients
@@ -180,16 +181,17 @@ function Science() {
           <p className="mt-4 text-xl font-medium">Findings that guide our development.</p>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
             Results depend on formulation, bubble properties, skin condition and ultrasound
-            settings. These studies inform development; they do not establish Cavinova efficacy.
+            settings.
+            <Cite ids={["B", "C", "P"]} order={scienceReferences} />
           </p>
           <div className="mt-8 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
             {research.map(({ title, description, sources }) => (
               <article key={title} className="p-5 sm:p-7">
-                <h3 className="text-2xl">
-                  {title}
+                <h3 className="text-2xl">{title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">
+                  {description}
                   <Cite ids={sources} order={scienceReferences} />
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
+                </p>
               </article>
             ))}
           </div>
@@ -211,7 +213,7 @@ function Science() {
                 title={active.title}
                 description={active.description}
               />
-              <figcaption className="border-t px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+              <figcaption className="border-t px-4 py-3 text-xs leading-relaxed text-muted-foreground">
                 Illustrative 3D mechanism—not actual microscopy or clinical evidence. Motion and
                 dimensions are conceptual.
               </figcaption>
@@ -328,7 +330,7 @@ function Science() {
                 </div>
               </div>
             </div>
-            <figcaption className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <figcaption className="mt-4 text-xs leading-relaxed text-muted-foreground">
               Illustrative comparison—not measured Cavinova results.
             </figcaption>
           </figure>

@@ -34,7 +34,7 @@ export function Cite({ ids, order }: CitationProps) {
               aria-label={`Go to reference ${number}`}
               className="rounded-sm underline decoration-primary underline-offset-2 focus-visible:outline-2"
             >
-              {order ? number : `[${number}]`}
+              {number}
             </a>
           </span>
         );
@@ -60,7 +60,7 @@ export function References({ ids, order }: CitationProps) {
     <section aria-label="References" className="mx-auto max-w-7xl px-4 py-8">
       <details id="page-references" className="scroll-mt-28 border-t">
         <summary className="min-h-11 cursor-pointer py-3 font-serif text-2xl">References</summary>
-        <ol className="space-y-3 pb-3 leading-relaxed text-muted-foreground">
+        <ol className="space-y-2 pb-3 text-xs leading-relaxed text-muted-foreground">
           {ids.map((id) => (
             <li key={id} id={`reference-${id}`} tabIndex={-1} className="scroll-mt-28">
               <a
@@ -69,7 +69,7 @@ export function References({ ids, order }: CitationProps) {
                 rel="noreferrer"
                 className="inline-flex min-h-11 items-center underline decoration-primary underline-offset-2"
               >
-                {order ? `${referenceNumber(id, order)}.` : `[${references[id].number}]`}{" "}
+                {referenceNumber(id, order)}.{" "}
                 {references[id].label}
               </a>
             </li>

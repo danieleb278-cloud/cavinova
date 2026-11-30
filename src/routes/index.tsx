@@ -73,13 +73,13 @@ function Home() {
               <p>
                 The skin’s outer barrier protects us—and limits the passage of many topical
                 ingredients. Delivery depends on the ingredient, formulation and skin conditions.
-                <Cite ids={["A"]} />
+                <Cite ids={["A", "K"]} order={homeReferences} />
               </p>
               <p>
                 Our approach combines serum with acoustically responsive microbubbles and
                 ultrasound. Under suitable conditions, ultrasound makes the bubbles move—a response
                 we’re investigating for topical ingredient delivery.
-                <Cite ids={["P"]} />
+                <Cite ids={["P"]} order={homeReferences} />
               </p>
               <Button asChild variant="link" className="px-0">
                 <Link to="/science">
@@ -146,7 +146,8 @@ function Home() {
           </div>
         </div>
       </Section>
-      <References ids={["A", "P"]} />
+      <References ids={homeReferences} order={homeReferences} />
     </>
   );
 }
+const homeReferences = ["A", "K", "P"] as const;

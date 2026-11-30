@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { Section, Eyebrow, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { investorMarketEstimate } from "@/lib/investor-opportunity";
+import { Cite, References } from "@/components/references";
+const investorReferences = ["C", "P"] as const;
 export const Route = createFileRoute("/investors")({
   staticData: { sitemap: true },
   head: () =>
@@ -29,6 +31,11 @@ function Investors() {
           A customizable facial. A platform for multiple formulations. A business built around
           professional equipment, recurring treatment supplies and home care that extends the
           provider relationship beyond the treatment room.
+        </p>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          Independent laboratory studies explore ultrasound and microbubble-assisted delivery;
+          they do not validate Cavinova’s treatment.
+          <Cite ids={investorReferences} order={investorReferences} />
         </p>
         <Button
           asChild
@@ -85,7 +92,7 @@ function Investors() {
           platform.
         </p>
         <p className="mt-3 text-xs text-muted-foreground">
-          Source: Cavinova company estimate · Approximate location count, not confirmed demand or customers.
+          Cavinova company market estimate · Approximate location count, not confirmed demand or customers.
         </p>
       </Section>
       <Section className="border-t">
@@ -128,9 +135,8 @@ function Investors() {
         <Eyebrow>Investor resources</Eyebrow>
         <h2 className="mt-4 text-4xl sm:text-5xl">Explore the opportunity with us.</h2>
         <p className="mt-5 max-w-2xl text-muted-foreground">
-          Request investor materials and connect with the team behind Cavinova. The business model
-          and provider tools described here are proposed; treatment performance remains to be
-          established. This is an information request, not a securities offer.
+          Request investor materials and connect with the team behind Cavinova.
+          This is an information request, not a securities offer.
         </p>
         <Button asChild className="mt-7 min-h-12 px-6">
           <Link to="/contact" search={{ interest: "investment" }}>
@@ -138,6 +144,7 @@ function Investors() {
           </Link>
         </Button>
       </Section>
+      <References ids={investorReferences} order={investorReferences} />
     </div>
   );
 }

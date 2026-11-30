@@ -56,3 +56,10 @@
 - [x] Rewrite investor opportunity, company-estimated market, proposed revenue/outreach/retention model and materials CTA; remove detailed public plans
 - [x] Redirect legacy Development to Science and exclude it from public sitemap; refresh only the related homepage investor teaser
 - [x] Verified investor page and materials CTA at 1440px/390px/320px, permanent Science redirect, sitemap exclusion, preserved homepage imagery/copy and science stage 4; 65 regression tests pass, automatic build OK; unpublished
+
+## Targeted citation and disclosure standard
+
+- [x] Standardize page-local numbered superscripts and compact references; narrow unsupported competitor/research wording and retain verified source metadata
+- [x] Apply exact homepage-only notice and shared footer; streamline generic body caveats, retain local IP/research qualifications and add subtle rendering/treatment/interface captions
+- [x] Verified all eight content pages at 1440px/390px: exact notices/footer, citation targets and expandable references, images, metadata and width; science stage 4, lightbox, mobile navigation and investor CTA pass; 66 tests pass and automatic build OK; unpublished
+- No supporting analysis for the 35,500 company market estimate was available in the project; retain the company-estimate label without fabricating an analysis link.

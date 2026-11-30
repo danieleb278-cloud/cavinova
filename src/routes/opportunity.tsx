@@ -22,6 +22,7 @@ export const Route = createFileRoute("/opportunity")({
 });
 
 const landscape = "/images/opportunity/treatment-landscape.webp";
+const professionalReferences = ["H", "M", "U", "C", "P"] as const;
 const workflowImage = "/images/platform/rear-vial-workflow.png";
 const workflowAlt =
   "Cavinova concept showing serum and a freeze-dried microbubble tab mixed in a vial, the vial attaching at the rear, and the ultrasound plate resting against the cheek.";
@@ -63,11 +64,11 @@ const treatments = [
   {
     title: "Traditional Facials",
     lead: "A familiar experience built around topical skincare.",
-    body: "Traditional facials cleanse, exfoliate, and hydrate. They remain a staple of professional skincare and typically rely on topical application.",
+    body: "Conventional topical facial services are the reference point for Cavinova’s proposed serum-focused workflow.",
     advantageTitle: "Go Beyond the Traditional Facial.",
     advantageBody:
       "Give clients a reason to upgrade with a signature facial designed around targeted serum options.",
-    sources: ["A"],
+    sources: [],
     x: 22,
   },
   {
@@ -93,7 +94,7 @@ const treatments = [
   {
     title: "Energy-Based Aesthetics",
     lead: "Technology for different treatment goals.",
-    body: "Laser, radiofrequency, and focused ultrasound are used for a range of aesthetic goals. Depending on the procedure, these can include resurfacing, heating, or tissue remodeling.",
+    body: "The FDA lists a focused-ultrasound device category for aesthetic use. This is distinct from Cavinova’s proposed topical serum workflow.",
     advantageTitle: "Advanced Technology. Focused on Skincare.",
     advantageBody:
       "Acoustic technology designed around serum application and cosmetic skincare goals.",
@@ -140,7 +141,6 @@ function Opportunity() {
               The planned first market is independent spas in New Jersey and nearby areas. Three
               serum options customize one facial.
             </p>
-            <p>The facial workflow, delivery and skin tolerability are still in development.</p>
           </div>
           <Button asChild className="mt-6 min-h-11 rounded-md">
             <Link to="/platform">
@@ -180,12 +180,15 @@ function Opportunity() {
               className="flex flex-col overflow-hidden rounded-md border bg-card"
             >
               <Artwork src={landscape} height={650} frame={[x, 260, 358, 154]} alt="" />
+              <p className="px-5 pt-3 text-xs text-muted-foreground">
+                Illustrative treatment image · Not a Cavinova treatment
+              </p>
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="text-balance text-2xl">{title}</h3>
                 <p className="mt-2 font-semibold">{lead}</p>
                 <p className="mb-4 mt-2 leading-relaxed text-muted-foreground">
                   {body}
-                  <Cite ids={sources} />
+                  {sources.length > 0 && <Cite ids={sources} order={professionalReferences} />}
                 </p>
                 <div className="mt-auto border-t border-secondary pt-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
@@ -225,6 +228,9 @@ function Opportunity() {
           <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">Better Together.</h2>
           <figure className="mt-8 hidden overflow-hidden md:block">
             <ImageLightbox src={workflowImage} title={workflowAlt} />
+            <figcaption className="mt-3 text-xs text-muted-foreground">
+              Conceptual product rendering · Illustrative treatment workflow
+            </figcaption>
           </figure>
           <div className="mt-6 md:hidden">
             <figure className="overflow-hidden rounded-md border bg-card">
@@ -236,6 +242,9 @@ function Opportunity() {
                 loading="lazy"
                 className="block h-auto w-full"
               />
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                Conceptual product rendering · Illustrative treatment workflow
+              </figcaption>
             </figure>
             <dl className="mt-5 divide-y divide-border">
               {mobileInnovation.map(({ title, description }) => (
@@ -251,7 +260,7 @@ function Opportunity() {
               The handpiece is designed to combine serum dispensing and ultrasound application.
               Independent lab research informs the concept; Cavinova performance still needs
               testing.
-              <Cite ids={["C", "P"]} />
+              <Cite ids={["C", "P"]} order={professionalReferences} />
             </p>
           </div>
           <Link
@@ -306,6 +315,9 @@ function Opportunity() {
         <aside className="mt-6 max-w-3xl overflow-hidden rounded-md border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
           <figure className="overflow-hidden border-b border-border sm:border-b-0 sm:border-r">
             <ImageLightbox src={boosterWand} title={boosterWandAlt} />
+            <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+              Conceptual product rendering
+            </figcaption>
           </figure>
           <div className="p-5 sm:p-6">
             <p className="inline-flex items-center gap-2 rounded-md border bg-secondary/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
@@ -338,6 +350,9 @@ function Opportunity() {
           </div>
           <figure className="mt-8 overflow-hidden border-y border-border">
             <ImageLightbox src={starterPackage} title={starterPackageAlt} />
+            <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+              Conceptual product rendering · Illustrative touchscreen interface
+            </figcaption>
           </figure>
           <div className="grid gap-6 py-8 sm:grid-cols-2">
             <div>
@@ -399,7 +414,7 @@ function Opportunity() {
           </div>
         </div>
       </Section>
-      <References ids={["A", "C", "F", "P", "H", "M", "U"]} />
+      <References ids={professionalReferences} order={professionalReferences} />
     </>
   );
 }

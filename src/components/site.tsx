@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ImagePlus, Menu, X } from "lucide-react";
 import handheld from "@/assets/Cavinova_Customizable_Treatment_System.png.asset.json";
@@ -7,6 +7,7 @@ import monogram from "@/assets/cavinova_emblem.png.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { ImageLightbox } from "@/components/image-lightbox";
+import { shouldShowConceptNotice } from "@/lib/disclosure";
 
 export const diagrams = { handheld: handheld.url, console: consoleSys.url };
 
@@ -22,11 +23,13 @@ const nav = [
 ] as const;
 
 export function ConceptBanner() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  if (!shouldShowConceptNotice(pathname)) return null;
   return (
     <div className="bg-secondary text-secondary-foreground">
       <p className="mx-auto max-w-7xl px-4 py-2 text-center text-xs leading-relaxed">
-        Cavinova is a Rutgers MBS Capstone venture concept. Products are in development and not
-        available for purchase.
+        Cavinova is a Rutgers University MBS Capstone venture concept. Products are currently in
+        development and are not commercially available.
       </p>
     </div>
   );
@@ -107,12 +110,11 @@ export function Footer() {
             ))}
           </div>
           <p className="border-t pt-4 text-xs leading-relaxed">
-            <strong className="text-foreground">Disclosure:</strong> Cavinova is a hypothetical,
-            pre-commercial venture developed for the Rutgers University MBS Capstone. Products and
-            technologies are concepts under evaluation, not available for purchase. Cavinova safety
-            and efficacy have not been established, and no regulatory approval has been obtained.
-            Cavinova does not own or license U.S. Patent Application Publication US20250073439A1,
-            associated with inventor John H. Shadduck.
+            Cavinova is a conceptual venture developed as part of the Rutgers University Master of
+            Business and Science Capstone program. Product designs, treatment protocols, software
+            features and commercial offerings represent proposed concepts. Product-specific safety,
+            efficacy and performance have not been established. Products are not currently available
+            for purchase.
           </p>
           <p className="text-xs">
             © {new Date().getFullYear()} Cavinova (conceptual) · New Jersey, USA

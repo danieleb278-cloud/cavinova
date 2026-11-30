@@ -13,7 +13,8 @@
 
 ## Rules
 
-- Scientific citations use shared reference metadata and reusable inline/page reference components so links stay consistent across pages.
+- Scientific citations use shared reference metadata and reusable inline/page reference components with explicit page-local reference order so superscript links and compact reference lists stay consistent across pages.
+- Keep concept-notice visibility in the tested disclosure policy so navigation cannot accidentally make the homepage-only notice sitewide; the shared footer remains unconditional.
 - The legacy Development URL permanently redirects to Science and is excluded from the sitemap; detailed development plans are not a public page.
 - Opportunity scenario inputs and derived equipment-location counts live in one shared module with numerical regression tests so public planning arithmetic cannot drift or inherit retired funnel inputs.
 - Contact display labels map to existing stored category values so public wording can change without weakening database validation.

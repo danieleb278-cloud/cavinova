@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Cog, Scale, FlaskConical, Factory } from "lucide-react";
 import { PageHero, Section, Eyebrow, seo } from "@/components/site";
+import { Cite, References } from "@/components/references";
 import danielle from "@/assets/danielle_bosworth.png.asset.json";
 import qiwei from "@/assets/qiwei_miao.png.asset.json";
 import victoria from "@/assets/victoria_demeola.png.asset.json";
@@ -60,11 +61,11 @@ function Team() {
         <Eyebrow>Our stage</Eyebrow>
         <h2 className="mt-3 text-3xl">Where we are today</h2>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">
-          Cavinova is a hypothetical, pre-commercial Rutgers MBS Capstone venture—not an operating
-          product company. Safety and efficacy are not established, products are not available, and
-          no regulatory approval has been obtained. We do not own or license U.S. Patent Application
-          Publication US20250073439A1, associated with inventor John H. Shadduck. Founder experience
-          does not imply endorsement or partnership with Rutgers or former employers.
+          No regulatory approval has been obtained. We do not own or license U.S. Patent Application
+          Publication US20250073439A1, associated with inventor John H. Shadduck.
+          <Cite ids={["D"]} order={["D"]} />
+          {" "}The application is a technical reference, not evidence of Cavinova performance.
+          Founder experience does not imply endorsement or partnership with Rutgers or former employers.
         </p>
       </Section>
       <Section>
@@ -121,6 +122,7 @@ function Team() {
           No partnerships have been formally established.
         </p>
       </Section>
+      <References ids={["D"]} order={["D"]} />
     </>
   );
 }

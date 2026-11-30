@@ -161,7 +161,7 @@ function Collections() {
     <>
       <PageHero eyebrow="Skincare collections" title="Serums for your skin concerns">
         Choose a focus: dryness, fine lines or uneven-looking tone. The collection below describes
-        formulation goals, not proven benefits. All packaging shown is a concept rendering.
+        formulation goals, not proven benefits.
       </PageHero>
       <Section>
         <div className="grid gap-7 md:grid-cols-3">
@@ -170,10 +170,15 @@ function Collections() {
             .map((family) => (
               <article key={family.name} className="overflow-hidden border-b bg-card">
                 {"image" in family && (
-                  <ImageLightbox
-                    src={family.image}
-                    title={`Original concept packaging for Cavinova ${family.name}`}
-                  />
+                  <figure>
+                    <ImageLightbox
+                      src={family.image}
+                      title={`Original concept packaging for Cavinova ${family.name}`}
+                    />
+                    <figcaption className="px-6 pt-3 text-xs text-muted-foreground">
+                      Conceptual packaging rendering
+                    </figcaption>
+                  </figure>
                 )}
                 <div className="p-6">
                   <Eyebrow>{family.category}</Eyebrow>

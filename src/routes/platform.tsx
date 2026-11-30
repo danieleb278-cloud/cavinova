@@ -46,8 +46,7 @@ function Platform() {
             title="Original Cavinova professional system concept rendering"
           />
           <figcaption className="mt-3 text-xs text-muted-foreground">
-            Product concept rendering—not a manufactured prototype. Screen settings are
-            illustrative; the workflow and performance still need testing.
+            Conceptual product rendering · Illustrative touchscreen interface
           </figcaption>
         </figure>
       </Section>
@@ -64,6 +63,9 @@ function Platform() {
                 {i < 2 && (
                   <figure className={i % 2 ? "md:order-2" : ""}>
                     <ImageLightbox src={f.src} title={f.alt} />
+                    <figcaption className="mt-3 text-xs text-muted-foreground">
+                      Conceptual product rendering · Proposed facial workflow
+                    </figcaption>
                   </figure>
                 )}
                 <div>
