@@ -146,7 +146,7 @@ function Home() {
             </p>
             <div className="mt-7 text-center">
               <Button asChild className="home-editorial-action min-h-12 rounded-full px-6">
-                <Link to="/collections">Discover Our Collections <ArrowRight aria-hidden /></Link>
+                <Link to="/platform">Discover Our Collections <ArrowRight aria-hidden /></Link>
               </Button>
             </div>
           </Section>

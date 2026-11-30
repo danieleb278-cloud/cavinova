@@ -4,6 +4,7 @@ import { Eyebrow, Section, PageHero, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { serumFamilies } from "@/lib/venture-plans";
+import { SerumMatch } from "@/components/serum-match";
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
   head: () =>
@@ -98,14 +99,15 @@ function Platform() {
                 <ImageLightbox src={family.image} title={`Original Cavinova ${family.name} professional serum concept`} />
                 <figcaption className="mt-3 text-xs text-muted-foreground">Conceptual professional serum packaging</figcaption>
               </figure>}
-              <h3 className="mt-5 text-2xl">{family.name}</h3>
+              <p className="mt-5 text-xs text-muted-foreground">{family.category}</p>
+              <h3 className="mt-2 text-2xl">{family.name}</h3>
               <p className="mt-3 text-muted-foreground">{family.focus}</p>
             </article>
           ))}
         </div>
         <div className="mt-7 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to="/collections">
+            <Link to="/platform" hash="serum-match">
               Find your serum <ArrowRight aria-hidden />
             </Link>
           </Button>
@@ -116,6 +118,27 @@ function Platform() {
           </Button>
         </div>
       </Section>
+      <SerumMatch />
+      <div className="bg-blush">
+        <Section>
+          <Eyebrow>Collection expansion concept</Eyebrow>
+          <h2 className="mt-3 text-4xl sm:text-5xl">Two more serum families proposed</h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            {serumFamilies
+              .filter((f) => f.stage === "future")
+              .map((f) => (
+                <div key={f.name} className="border-t border-rose pt-5">
+                  <Eyebrow>{f.category} · Future concept</Eyebrow>
+                  <h3 className="mt-3 text-3xl">{f.name}</h3>
+                  <p className="mt-3 text-muted-foreground">{f.focus}</p>
+                </div>
+              ))}
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Any future expansion would require formulation testing.
+          </p>
+        </Section>
+      </div>
       <div className="bg-blush">
         <Section>
           <Eyebrow>Separate retail home-care collection</Eyebrow>
@@ -129,7 +152,18 @@ function Platform() {
               </article>
             ))}
           </div>
-          <Button asChild variant="link" className="mt-6 px-0"><Link to="/collections">Explore the collection goals <ArrowRight aria-hidden /></Link></Button>
+          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
+            The home-care business concept proposes serums and matching moisturizers with separate
+            formulas for everyday use, inspired by the professional collection’s skincare concerns.
+          </p>
+          <p className="mt-4 max-w-3xl text-muted-foreground">
+            An optional battery-powered booster wand is a proposed home-care concept;
+            compatibility would require testing.
+          </p>
+          <Button asChild variant="link" className="mt-5 px-0">
+            <Link to="/opportunity">See the home-care plan <ArrowRight aria-hidden /></Link>
+          </Button>
+          <Button asChild variant="link" className="mt-6 px-0"><Link to="/platform" hash="serum-match">Explore the collection goals <ArrowRight aria-hidden /></Link></Button>
         </Section>
       </div>
     </>

@@ -13,14 +13,13 @@ export const diagrams = { handheld: handheld.url, console: consoleSys.url };
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/science", label: "Our Science" },
+  { to: "/science", label: "Science" },
   { to: "/platform", label: "Products" },
-  { to: "/collections", label: "Skincare Collections" },
-  { to: "/vision", label: "Our Vision" },
   { to: "/opportunity", label: "For Professionals" },
   { to: "/investors", label: "For Investors" },
-  { to: "/find-a-provider", label: "Find a Provider" },
-  { to: "/team", label: "About Us" },
+  { to: "/find-a-provider", label: "Spa Locator" },
+  { to: "/vision", label: "Our Vision" },
+  { to: "/team", label: "Our Team" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

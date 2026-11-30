@@ -5,11 +5,10 @@ import { routeTree } from "@/routeTree.gen";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Cavinova public sitemap", () => {
-  it("includes the new investor and collection pages while preserving original public URLs", () => {
+  it("includes exactly nine consolidated public content pages", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(sitemapStaticPaths(router)).toEqual([
       "/",
-      "/collections",
       "/contact",
       "/find-a-provider",
       "/investors",
@@ -24,6 +23,7 @@ describe("Cavinova public sitemap", () => {
   it("excludes the retired Development page from public discovery", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(sitemapStaticPaths(router)).not.toContain("/development");
+    expect(sitemapStaticPaths(router)).not.toContain("/collections");
   });
 
   it("uses the published origin without invented content-change dates", () => {

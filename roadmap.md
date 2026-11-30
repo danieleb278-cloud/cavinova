@@ -129,3 +129,10 @@
 - [x] Retain approved homepage order and copy without duplication; preserve all original assets
 - [x] Refine shared colors to ivory, subtle champagne, blush, rose, pale aqua and readable deep teal; keep homepage fading surfaces and rounded pink buttons
 - [x] Verified desktop/390px/320px homepage, original images, links/lightbox, unchanged page content and disclosures; palette text contrast exceeds 4.5:1, four regression tests pass, automatic build OK; unpublished
+
+
+## Nine-page public architecture
+
+- [x] Consolidated Collections into Products, preserving quiz, serum goals, future families and home-care/booster details
+- [x] Applied nine-item desktop/mobile/footer navigation; Collections permanently redirects to Products and internal links target Products
+- [x] Verified nine sitemap entries, redirects, quiz suggestions/reset and illustrative Spa Locator without submissions at 1440px/920px/390px; 18 tests pass, automatic build OK; unpublished

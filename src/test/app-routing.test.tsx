@@ -12,6 +12,18 @@ describe("App routing", () => {
     expect(router.matchRoutes("/vision").at(-1)?.routeId).toBe("/vision");
   });
 
+  it("redirects legacy Collections to consolidated Products and the preserved serum quiz", async () => {
+    const router = createRouter({
+      routeTree,
+      context: { queryClient: new QueryClient() },
+      history: createMemoryHistory({ initialEntries: ["/collections"] }),
+    });
+    await router.load();
+    expect(router.state.location.pathname).toBe("/platform");
+    expect(router.state.location.hash).toBe("serum-match");
+    expect(router.state.matches.at(-1)?.routeId).toBe("/platform");
+  });
+
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

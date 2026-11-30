@@ -25,11 +25,11 @@
 
 - The shared research visual inventory supplies reviewed Opportunity, Development and Product Concept artwork; Product Concept inline previews and lightboxes use the same reviewed asset to exclude misleading embedded claims while retaining original stored assets.
 
-- Preserve legacy public URLs for the renamed navigation sections; collections and investors have dedicated leaf routes so existing links keep working.
+- Keep nine public content pages on existing URLs; legacy Collections redirects permanently to consolidated Products and Development to Science, so old links work without duplicate content.
 - Public formulation inventory uses `venture-plans`; capital and roadmap exports are archival planning data and must not feed public pages.
 - Investor market estimates live in `investor-opportunity` with a numerical regression test, separate from archival plans and professional calculator assumptions, to prevent public planning drift.
 - The public calculator uses `professional-economics`, with unknown costs left null until supplied by the visitor; legacy market/economics modules are archival and must not feed public calculations.
-- Keep the serum-preference quiz on Collections and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.
+- Keep the extracted serum-preference quiz within consolidated Products and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.
 - Keep proposed reservoir volume/duration pairs and workflow descriptions in `professional-workflow` with numerical tests so public workflow specifications stay aligned.
 - The provider locator is a browser-memory-only illustration with no provider records, persistence or submission requests so it cannot collect interest registrations.
 

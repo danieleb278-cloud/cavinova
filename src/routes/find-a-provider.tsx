@@ -7,7 +7,7 @@ import { isIllustrativeZip } from "@/lib/professional-workflow";
 
 export const Route = createFileRoute("/find-a-provider")({
   staticData: { sitemap: true },
-  head: () => seo("Find a Provider — Cavinova Locator Concept", "Explore Cavinova’s illustrative ZIP-based provider locator and interest-registration concept. No provider listings or personal information are collected."),
+  head: () => seo("Spa Locator — Cavinova Illustrative Prelaunch Concept", "Explore Cavinova’s illustrative ZIP-based provider locator and interest-registration concept. No provider listings or personal information are collected."),
   component: FindProvider,
 });
 
@@ -18,7 +18,7 @@ function FindProvider() {
   const [interest, setInterest] = useState(false);
   return (
     <>
-      <PageHero eyebrow="Provider locator concept" title="Find a Provider">
+      <PageHero eyebrow="Illustrative prelaunch example" title="Spa Locator">
         A proposed connection between skincare interest and professional aesthetic providers.
       </PageHero>
       <Section>
