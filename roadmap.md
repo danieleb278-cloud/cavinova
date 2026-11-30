@@ -108,3 +108,10 @@
 
 - [x] Combine research under one heading with number cards first and cited research descriptions beneath; preserve qualifications and all other sections
 - [x] Verified merged content, desktop/mobile layout, citations and original mechanism; five regression tests pass, automatic build OK; unpublished
+
+
+## Homepage hero-only revision
+
+- [x] Apply exact opening copy, original logo/background and two existing-page links
+- [x] Scope ivory/blush/champagne/aqua fades and rose button to homepage hero only
+- [x] Verified original assets, both links, accessible rose-button contrast and 1440px/920px/390px layouts; other homepage sections byte-identical, four tests pass, automatic build OK; unpublished

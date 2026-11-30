@@ -22,32 +22,39 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="editorial-hero relative isolate overflow-hidden">
+      <section className="editorial-hero home-delivery-hero relative isolate overflow-hidden">
         <img
           src={microbubblePhoto.url}
           alt="Editorial 3D-style visualization of translucent microbubbles suspended in serum"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           fetchPriority="high"
         />
-        <div className="relative mx-auto max-w-7xl px-6 py-14 sm:px-10 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:py-16">
           <img
             src={wordmark.url}
             alt="Cavinova — Advanced Acoustic Aesthetics"
-            className="mb-10 h-auto w-52 sm:w-64"
+            className="mb-6 h-auto w-52 sm:w-64"
           />
-          <Eyebrow>The science of delivery · Academic concept</Eyebrow>
-          <h1 className="mt-5 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
-            Beyond the surface
+          <Eyebrow>THE SCIENCE OF DELIVERY</Eyebrow>
+          <h1 className="mt-5 max-w-xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
+            Great skincare deserves better delivery.
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed">
-            For decades, skincare has searched for the next breakthrough ingredient. We’re exploring
-            a different frontier: the science of delivery.
+            The beauty industry has spent decades perfecting what goes into skincare. We’re exploring
+            a different frontier: how it gets there.
           </p>
-          <Button asChild className="mt-8 min-h-12 px-6">
-            <Link to="/platform">
-              Discover the facial <ArrowRight aria-hidden />
-            </Link>
-          </Button>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed">
+            Cavinova brings together ultrasound technology, acoustic-responsive microbubbles and
+            targeted serums in one intelligent professional skincare system.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button asChild className="hero-discover min-h-12 rounded-full px-6">
+              <Link to="/platform">Discover Cavinova <ArrowRight aria-hidden /></Link>
+            </Button>
+            <Button asChild variant="outline" className="min-h-12 rounded-full border-primary bg-transparent px-6">
+              <Link to="/opportunity">For Professionals <ArrowRight aria-hidden /></Link>
+            </Button>
+          </div>
           <p className="mt-5 text-xs text-muted-foreground">
             Illustrative microbubble image · Not actual microscopy or clinical evidence
           </p>
