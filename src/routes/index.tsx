@@ -4,7 +4,7 @@ import { Eyebrow, Section, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 import { ImageLightbox } from "@/components/image-lightbox";
-import heroRender from "@/assets/luxury-skincare-device-still-life-updated.png.asset.json";
+import heroRender from "@/assets/cavinova-system-serum-lineup.png.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
 import spaEditorial from "@/assets/professional-spa-editorial.jpg";
@@ -116,7 +116,7 @@ function Home() {
           <figure className="mt-10">
             <ImageLightbox
               src={heroRender.url}
-              title="Original Cavinova product lineup concept: handpiece, reservoirs and three serum bottles"
+              title="Cavinova system concept: handpiece in its base with Hydrate & Glow, Smooth & Firm, and Brighten & Even Tone serum bottles"
             />
             <figcaption className="mt-3 text-xs text-muted-foreground">
               Product concept rendering
