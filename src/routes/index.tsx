@@ -15,8 +15,6 @@ export const Route = createFileRoute("/")({
         "Cavinova — The Science of Skincare Delivery",
         "Discover Cavinova’s delivery-focused facial concept, with responsive microbubbles and serum options for hydration, smoothness and tone.",
       ).meta,
-      { property: "og:image", content: microbubblePhoto.url },
-      { name: "twitter:image", content: microbubblePhoto.url },
     ],
   }),
   component: Home,
