@@ -241,6 +241,33 @@ function Science() {
                   separate. Not a simulation or demonstration of Cavinova performance.
                 </figcaption>
               </figure>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  type="button"
+                  className="min-h-11"
+                  disabled={step === 0}
+                  onClick={() => setStep(step - 1)}
+                >
+                  <ArrowLeft aria-hidden /> Previous
+                </Button>
+                <Button
+                  type="button"
+                  className="min-h-11"
+                  disabled={step === steps.length - 1}
+                  onClick={() => setStep(step + 1)}
+                >
+                  Next <ArrowRight aria-hidden />
+                </Button>
+                <Button
+                  variant="ghost"
+                  type="button"
+                  className="min-h-11"
+                  onClick={() => setStep(0)}
+                >
+                  <RotateCcw aria-hidden /> Restart
+                </Button>
+              </div>
               <div
                 role="group"
                 aria-label="Select a mechanism stage"
@@ -276,33 +303,6 @@ function Science() {
                     <Cite ids={step === 1 ? ["B", "P"] : ["C", "P"]} order={scienceReferences} />
                   )}
                 </p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Button
-                  variant="outline"
-                  type="button"
-                  className="min-h-11"
-                  disabled={step === 0}
-                  onClick={() => setStep(step - 1)}
-                >
-                  <ArrowLeft aria-hidden /> Previous
-                </Button>
-                <Button
-                  type="button"
-                  className="min-h-11"
-                  disabled={step === steps.length - 1}
-                  onClick={() => setStep(step + 1)}
-                >
-                  Next <ArrowRight aria-hidden />
-                </Button>
-                <Button
-                  variant="ghost"
-                  type="button"
-                  className="min-h-11"
-                  onClick={() => setStep(0)}
-                >
-                  <RotateCcw aria-hidden /> Restart
-                </Button>
               </div>
             </div>
           </div>
