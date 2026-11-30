@@ -46,50 +46,50 @@
 
 :root {
   --radius: 0.375rem;
-  --background: #faf4ed;
+  --background: #f9f5ef;
   --foreground: #173f42;
-  --card: #faf4ed;
+  --card: #f9f5ef;
   --card-foreground: #173f42;
-  --popover: #faf4ed;
+  --popover: #f9f5ef;
   --popover-foreground: #173f42;
   --primary: #173f42;
-  --primary-foreground: #faf4ed;
-  --champagne: #f2e1d4;
+  --primary-foreground: #f9f5ef;
+  --champagne: #f3e5d9;
   --taupe: #c6a88b;
   --secondary: var(--champagne);
   --secondary-foreground: #173f42;
-  --muted: color-mix(in oklab, var(--taupe) 20%, #faf4ed);
-  --muted-foreground: color-mix(in oklab, #173f42 80%, #faf4ed);
-  --accent: #f3dce0;
+  --muted: color-mix(in oklab, var(--champagne) 30%, #f9f5ef);
+  --muted-foreground: color-mix(in oklab, #173f42 80%, #f9f5ef);
+  --accent: #f5e1e5;
   --accent-foreground: #173f42;
   --destructive: oklch(0.48 0.18 25);
-  --destructive-foreground: #faf4ed;
-  --border: color-mix(in oklab, #173f42 18%, #faf4ed);
-  --input: color-mix(in oklab, #173f42 38%, #faf4ed);
+  --destructive-foreground: #f9f5ef;
+  --border: color-mix(in oklab, #173f42 18%, #f9f5ef);
+  --input: color-mix(in oklab, #173f42 38%, #f9f5ef);
   --ring: #173f42;
-  --blush: #f3dce0;
+  --blush: #f5e1e5;
   --rose: #d995aa;
   --rose-deep: color-mix(in oklab, #d995aa 50%, #173f42);
-  --teal: #78aaa5;
+  --teal: #b5d8d4;
   --teal-deep: #173f42;
-  --mint: color-mix(in oklab, #78aaa5 22%, #faf4ed);
-  --mist: #faf4ed;
+  --mint: color-mix(in oklab, var(--teal) 45%, #f9f5ef);
+  --mist: #f9f5ef;
   --lightbox-backdrop: rgb(12 29 31 / 94%);
-  --lightbox-foreground: #faf4ed;
+  --lightbox-foreground: #f9f5ef;
   --gradient-hero: none;
   --gradient-rosegold: none;
   --shadow-soft: 0 4px 16px -12px color-mix(in oklab, var(--foreground) 16%, transparent);
 }
 /* Legacy statement-band class keeps its layout while adopting the warm palette. */
 .editorial-dark {
-  --background: var(--champagne);
+  --background: color-mix(in oklab, var(--champagne) 30%, var(--mist));
   --foreground: #173f42;
   --primary: #173f42;
-  --primary-foreground: #faf4ed;
-  --card: #faf4ed;
+  --primary-foreground: #f9f5ef;
+  --card: #f9f5ef;
   --card-foreground: #173f42;
-  --muted-foreground: color-mix(in oklab, #173f42 80%, #faf4ed);
-  --border: color-mix(in oklab, #173f42 18%, #faf4ed);
+  --muted-foreground: color-mix(in oklab, #173f42 80%, #f9f5ef);
+  --border: color-mix(in oklab, #173f42 18%, #f9f5ef);
   --teal-deep: #173f42;
   --ring: #173f42;
   --accent: var(--blush);
@@ -136,7 +136,7 @@
   --hero-ivory: #f9f5ef;
   --hero-blush: var(--blush);
   --hero-champagne: var(--champagne);
-  --hero-aqua: color-mix(in oklab, var(--teal) 24%, var(--hero-ivory));
+  --hero-aqua: var(--teal);
   --hero-action: var(--rose);
   --hero-action-hover: color-mix(in oklab, var(--rose) 88%, var(--hero-ivory));
 }
@@ -279,13 +279,13 @@
   background-color: var(--background);
 }
 .home-editorial-aqua {
-  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--teal) 16%, var(--background)) 50%, var(--background));
+  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--teal) 40%, var(--background)) 50%, var(--background));
 }
 .home-editorial-blush {
   background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--blush) 65%, var(--background)) 35%, color-mix(in oklab, var(--blush) 65%, var(--background)) 65%, var(--background));
 }
 .home-editorial-champagne {
-  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--champagne) 60%, var(--background)) 50%, var(--background));
+  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--champagne) 35%, var(--background)) 50%, var(--background));
 }
 .home-editorial .home-editorial-action {
   background-color: var(--rose);

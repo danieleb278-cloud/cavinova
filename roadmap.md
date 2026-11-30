@@ -122,3 +122,10 @@
 - [x] Preserve approved hero and reuse original product/serum and facial assets
 - [x] Add ordered philosophy, brief innovation, system, founding collections, professional experience, vision and closing sections with homepage-only fading surfaces
 - [x] Verified at 1440px/390px/320px: ordered sections, original imagery, working links/lightbox, unchanged hero and disclosures, no overflow/runtime errors; four regression tests pass, automatic build OK; unpublished
+
+
+## Final homepage brand palette
+
+- [x] Retain approved homepage order and copy without duplication; preserve all original assets
+- [x] Refine shared colors to ivory, subtle champagne, blush, rose, pale aqua and readable deep teal; keep homepage fading surfaces and rounded pink buttons
+- [x] Verified desktop/390px/320px homepage, original images, links/lightbox, unchanged page content and disclosures; palette text contrast exceeds 4.5:1, four regression tests pass, automatic build OK; unpublished
