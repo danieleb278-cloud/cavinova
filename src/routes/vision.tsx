@@ -75,7 +75,7 @@ function Vision() {
             delivery science are shifting the conversation from what we put on our skin to how
             effectively we deliver it.<Cite ids={visionReferences} order={visionReferences} />
           </p>
-          <p>That same philosophy extends beyond our technology.</p>
+          <p>Whether we’re delivering a skincare ingredient or a complete facial experience, how we deliver it is just as important as what we deliver.</p>
           <p>
             A beautiful formulation, an advanced treatment, a delicate fragrance, the softness of
             fresh linens, the warmth of candlelight. Each offers something individually, but together
