@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Eyebrow, Section, seo } from "@/components/site";
+import { Cite, References } from "@/components/references";
 import { serumFamilies } from "@/lib/venture-plans";
 import spaPhoto from "@/assets/professional-spa-editorial.jpg";
 
@@ -38,6 +39,8 @@ const rituals = [
   { name: "At-home ritual kits", description: "A curated combination of home skincare and sensory essentials." },
 ] as const;
 
+const visionReferences = ["B", "P"] as const;
+
 function Vision() {
   return (
     <>
@@ -49,22 +52,49 @@ function Vision() {
           fetchPriority="high"
         />
         <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 md:py-24">
-          <Eyebrow>Our Vision · Future concepts</Eyebrow>
-          <p className="mt-5 text-sm">The Future of Cavinova</p>
           <h1 className="mt-4 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
-            Beyond technology. A complete beauty ritual.
+            Beyond the surface. Beyond the product.
           </h1>
+          <h2 className="mt-6 font-serif text-2xl">The future of Cavinova</h2>
           <p className="mt-7 max-w-xl text-lg leading-relaxed">
-            Our vision begins with transforming how skincare is delivered. But it doesn’t end there.
-            We envision Cavinova evolving into a complete beauty and wellness experience, connecting
-            advanced professional treatments with personalized skincare, sensory rituals and everyday
-            moments of self-care.
+            Cavinova began with a simple question: What if the next breakthrough in skincare isn't
+            what we deliver, but how we deliver it?
           </p>
           <p className="mt-8 text-xs text-muted-foreground">
             Generated lifestyle imagery · Not an actual Cavinova facility
           </p>
         </div>
       </section>
+
+      <Section>
+        <div className="mx-auto max-w-3xl space-y-7 text-lg leading-relaxed text-muted-foreground">
+          <p>
+            For decades, the beauty industry has searched for the next miracle ingredient. But what
+            if the breakthrough we've been looking for isn't a new ingredient at all? What if it's
+            unlocking the potential of the ingredients we already know and love? Advances in skin
+            delivery science are shifting the conversation from what we put on our skin to how
+            effectively we deliver it.<Cite ids={visionReferences} order={visionReferences} />
+          </p>
+          <p>That same philosophy extends beyond our technology.</p>
+          <p>
+            A beautiful formulation, an advanced treatment, a delicate fragrance, the softness of
+            fresh linens, the warmth of candlelight. Each offers something individually, but together
+            they create an experience greater than any one element alone.
+          </p>
+          <p>
+            Our vision is to bring these elements together, transforming skincare from a routine
+            into a ritual that indulges the senses.
+          </p>
+          <p>
+            From the professional treatment room to the comfort of home, we envision a seamless
+            beauty experience through personalized skincare, advanced acoustic technology and
+            thoughtfully curated sensory collections.
+          </p>
+          <p>Not simply another skincare product. Not simply another facial.</p>
+          <p className="text-foreground"><strong>A complete beauty experience.</strong></p>
+          <p className="font-serif text-2xl text-foreground">Cavinova. Beyond the surface.</p>
+        </div>
+      </Section>
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr]">
@@ -183,14 +213,7 @@ function Vision() {
         </div>
       </Section>
 
-      <section className="border-t bg-background">
-        <div className="mx-auto max-w-4xl px-6 py-14 text-center sm:px-10 md:py-20">
-          <Eyebrow>The Future of Cavinova</Eyebrow>
-          <p className="mt-5 font-serif text-3xl leading-snug sm:text-4xl">
-            We believe the future of beauty is not simply a better product. It’s a better experience.
-          </p>
-        </div>
-      </section>
+      <References ids={visionReferences} order={visionReferences} />
     </>
   );
 }
