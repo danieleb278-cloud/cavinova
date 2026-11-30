@@ -26,8 +26,8 @@ export function ConceptBanner() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   if (!shouldShowConceptNotice(pathname)) return null;
   return (
-    <div className="bg-secondary text-secondary-foreground">
-      <p className="mx-auto max-w-7xl px-4 py-2 text-center text-xs leading-relaxed">
+    <div className="bg-background text-muted-foreground">
+      <p className="mx-auto max-w-[90rem] px-6 py-1 text-xs leading-5">
         Cavinova is an academic commercialization project developed for the Rutgers University Master
         of Business and Science Capstone program. The underlying intellectual property is not owned
         by Cavinova or its team.
@@ -91,7 +91,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="border-t bg-card">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1fr_2fr]">
+      <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-4 px-4 py-8 md:grid-cols-[1fr_2fr]">
         <div>
           <img
             src={wordmark.url}
@@ -110,7 +110,11 @@ export function Footer() {
               </Link>
             ))}
           </div>
-          <p className="border-t pt-4 text-xs leading-relaxed">
+          <p className="text-xs">
+            © {new Date().getFullYear()} Cavinova (conceptual) · New Jersey, USA
+          </p>
+        </div>
+          <p className="text-xs leading-5 text-muted-foreground md:col-span-2">
             Cavinova is a conceptual business venture created for academic purposes as part of the Rutgers
             University Master of Business and Science Capstone program. This project explores the
             potential commercialization of existing intellectual property that is not owned by the
@@ -119,10 +123,6 @@ export function Footer() {
             safety, efficacy and performance have not been established. This website does not
             constitute an offer to sell products or solicit investment.
           </p>
-          <p className="text-xs">
-            © {new Date().getFullYear()} Cavinova (conceptual) · New Jersey, USA
-          </p>
-        </div>
       </div>
     </footer>
   );
