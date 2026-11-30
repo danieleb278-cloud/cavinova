@@ -4,7 +4,7 @@ import { Eyebrow, Section, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 import { ImageLightbox } from "@/components/image-lightbox";
-import heroRender from "@/assets/cavinova-system-serum-lineup.png.asset.json";
+import heroRender from "@/assets/cavinova-system-serum-lineup-corrected.png.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
 import spaEditorial from "@/assets/professional-spa-editorial.jpg";
