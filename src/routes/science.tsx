@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { Section, Eyebrow, seo } from "@/components/site";
-import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
+import { Artwork } from "@/components/artwork";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 import { ScienceMechanism } from "@/components/science-mechanism";
@@ -19,28 +19,29 @@ export const Route = createFileRoute("/science")({
 
 const steps = [
   {
-    title: "Application",
+    title: "Topical Application",
     description:
-      "A topical formulation places active ingredients and acoustically responsive microbubbles at the skin surface. The active ingredients are separate from the bubbles; the outer skin barrier still limits their passage.",
+      "A proposed serum containing acoustically responsive microbubbles and selected active ingredients is applied to the skin surface.",
   },
   {
     title: "Acoustic Activation",
     description:
-      "Under suitable conditions, ultrasound makes responsive microbubbles expand and contract. Their response depends on bubble size, shell properties and acoustic settings—not simply the presence of ultrasound.",
+      "Under suitable conditions, ultrasound can make responsive microbubbles oscillate.",
   },
   {
-    title: "Temporary Pathway Formation",
+    title: "Microbubble Activity",
     description:
-      "Microbubble activity can create localized mechanical effects that temporarily influence the skin barrier’s permeability under studied conditions. The highlighted pathways illustrate this research mechanism, not literal permanent channels or validated Cavinova effects.",
+      "Depending on acoustic conditions, microbubble activity can produce localized mechanical effects that may influence the skin barrier.",
   },
   {
-    title: "Enhanced Delivery",
+    title: "Potential Enhanced Delivery",
     description:
-      "The turquoise active particles illustrate how selected ingredients may move through the temporarily more permeable barrier. Published experimental results depend on the formulation and acoustic conditions; Cavinova-specific delivery, safety and performance have not been established.",
+      "Published research suggests these mechanisms can increase skin permeability under certain conditions, potentially supporting ingredient delivery. Cavinova's specific formulation has not yet been validated.",
   },
 ] as const;
 
 const scienceReferences = ["Topical", "Hyaluronic", "C", "Tone", "B", "P", "A", "K", "D"] as const;
+const comparison = "/images/opportunity/delivery-comparison.webp";
 
 const findings = [
   {
@@ -134,24 +135,6 @@ function Science() {
         </Section>
       </div>
 
-      <div id="skin-barrier" className="scroll-mt-24 bg-secondary/40">
-        <Section>
-          <Eyebrow>The skin barrier</Eyebrow>
-          <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
-            A protective wall, not an open door.
-          </h2>
-          <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">
-            Think of the skin’s outermost layer as bricks and mortar: tightly packed skin cells
-            are the bricks, and the lipids between them are the mortar. Together, they help
-            limit water loss and the passage of outside substances.
-            <Cite ids={["A"]} order={scienceReferences} /> How readily a topical ingredient
-            passes through depends on its molecular properties and formulation—not just what
-            is applied. Delivery research explores ways to influence that barrier under specific conditions.
-            <Cite ids={["K", "B"]} order={scienceReferences} />
-          </p>
-        </Section>
-      </div>
-
       <div id="research-at-a-glance" className="scroll-mt-24">
         <Section>
           <Eyebrow>The Research at a Glance</Eyebrow>
@@ -212,99 +195,163 @@ function Science() {
         </Section>
       </div>
 
-      <div id="mechanism" className="scroll-mt-24 bg-blush/35">
+      <div id="mechanism" className="scroll-mt-24">
         <Section>
-          <Eyebrow>Research mechanism</Eyebrow>
-          <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">How It Works</h2>
-          <p className="mt-4 max-w-4xl text-muted-foreground">
-            Sound and serum are proposed as a pair. Explore the research mechanism, one step at a time.
+          <Eyebrow>Interactive mechanism</Eyebrow>
+          <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">How it works.</h2>
+          <p className="mt-4 text-muted-foreground">
+            Explore the proposed mechanism, one step at a time.
           </p>
-          <div className="mt-8 grid items-start gap-8 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.8fr)_minmax(0,1fr)]">
-            <aside className="min-w-0">
-              <h3 className="text-2xl">Inside a microbubble</h3>
-              <figure className="mt-4">
-                <img
-                  src={microbubblePhoto.url}
-                  alt="Existing concept visualization of translucent microbubbles suspended in serum; not a cutaway or microscopy image."
-                  className="aspect-[4/3] w-full rounded-md object-cover"
-                  loading="lazy"
-                />
-                <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
-                  Generated concept visual · Not microscopy or a structural cutaway
-                </figcaption>
-              </figure>
-              <dl className="mt-4 space-y-3 text-sm leading-relaxed">
-                <div><dt className="font-semibold">Gas core</dt><dd className="text-muted-foreground">A compressible gas interior can expand and contract in an acoustic field.</dd></div>
-                <div><dt className="font-semibold">Lipid shell</dt><dd className="text-muted-foreground">A surrounding lipid layer helps stabilize the gas-filled microbubbles studied in published research.<Cite ids={["P", "C"]} order={scienceReferences} /></dd></div>
-              </dl>
-              <h4 className="mt-5 text-xl">Why bubble size matters</h4>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Bubble size and ultrasound frequency must be considered together: different bubble sizes
-                respond differently to the same acoustic setting. Shell properties and acoustic intensity
-                also influence the response.<Cite ids={["C", "P"]} order={scienceReferences} />
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                In an independent preclinical skin-model study, a tracer dye penetrated{" "}<strong>37% deeper</strong>{" "}
-                after ultrasound with 3.5-micrometer microbubbles than with 1.4-micrometer
-                microbubbles under the same ultrasound setting.
-                <Cite ids={["C"]} order={scienceReferences} /> The result supports testing bubble size alongside serum and ultrasound settings;
-                it does not establish human or Cavinova-specific results.
-              </p>
-            </aside>
-            <div className="min-w-0">
-              <div role="group" aria-label="Select a mechanism stage" className="grid grid-cols-2 gap-2">
+          <div className="mt-8 grid gap-6 rounded-lg border bg-secondary/35 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+            <figure className="min-w-0 self-start overflow-hidden rounded-lg border bg-card">
+              <ScienceMechanism
+                key={step}
+                step={step}
+                title={active.title}
+                description={active.description}
+              />
+              <figcaption className="border-t px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+                Conceptual mechanism illustration based on published scientific principles. Not a
+                simulation or demonstration of Cavinova-specific treatment performance.
+              </figcaption>
+            </figure>
+            <div className="min-w-0 self-center">
+              <div
+                role="group"
+                aria-label="Select a mechanism stage"
+                className="grid grid-cols-2 gap-2"
+              >
                 {steps.map(({ title }, index) => (
                   <Button
                     key={title}
                     variant="outline"
                     type="button"
                     aria-pressed={step === index}
-                    aria-controls="mechanism-stage mechanism-illustration"
+                    aria-controls="mechanism-stage"
                     onClick={() => setStep(index)}
-                    className={`h-auto min-h-14 justify-start whitespace-normal px-3 py-2 text-left text-sm leading-snug ${step === index ? "border-primary bg-accent text-foreground" : ""}`}
+                    className={`h-auto min-h-12 justify-start whitespace-normal px-3 py-2 text-left leading-snug ${step === index ? "border-primary bg-accent text-foreground" : ""}`}
                   >
-                    <span aria-hidden className="shrink-0 font-semibold">0{index + 1}</span>
+                    <span aria-hidden className="font-semibold">
+                      0{index + 1}
+                    </span>
                     {title}
                   </Button>
                 ))}
               </div>
-              <figure id="mechanism-illustration" className="mt-4 overflow-hidden rounded-lg border bg-card">
-                <ScienceMechanism key={step} step={step} title={active.title} description={active.description} />
-                <figcaption className="px-4 py-3 text-xs leading-5 text-muted-foreground">
-                  Research mechanism illustration · Pink microbubbles and separate turquoise active ingredients.
-                  Not a simulation or demonstration of validated Cavinova product results.
-                </figcaption>
-              </figure>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Button variant="outline" type="button" className="min-h-11" disabled={step === 0} onClick={() => setStep(step - 1)}>
+              <div id="mechanism-stage" aria-live="polite" aria-atomic="true" className="my-5">
+                <Eyebrow>
+                  Step {step + 1} of {steps.length}
+                </Eyebrow>
+                <h3 className="mt-2 text-2xl sm:text-3xl">{active.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">
+                  {active.description}
+                  {step > 0 && (
+                    <Cite ids={step < 3 ? ["B", "P"] : ["C", "P"]} order={scienceReferences} />
+                  )}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  type="button"
+                  className="min-h-11"
+                  disabled={step === 0}
+                  onClick={() => setStep(step - 1)}
+                >
                   <ArrowLeft aria-hidden /> Previous
                 </Button>
-                <Button type="button" className="min-h-11" disabled={step === steps.length - 1} onClick={() => setStep(step + 1)}>
+                <Button
+                  type="button"
+                  className="min-h-11"
+                  disabled={step === steps.length - 1}
+                  onClick={() => setStep(step + 1)}
+                >
                   Next <ArrowRight aria-hidden />
                 </Button>
-                <Button variant="ghost" type="button" className="min-h-11" onClick={() => setStep(0)}>
+                <Button
+                  variant="ghost"
+                  type="button"
+                  className="min-h-11"
+                  onClick={() => setStep(0)}
+                >
                   <RotateCcw aria-hidden /> Restart
                 </Button>
               </div>
             </div>
-            <div id="mechanism-stage" aria-live="polite" aria-atomic="true" className="min-w-0 xl:pt-2">
-              <Eyebrow>Step {step + 1} of {steps.length}</Eyebrow>
-              <h3 className="mt-3 text-2xl sm:text-3xl">{active.title}</h3>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                {active.description}
-                <Cite ids={step === 0 ? ["A", "K"] : step < 3 ? ["B", "P"] : ["C", "P"]} order={scienceReferences} />
-              </p>
-            </div>
           </div>
-          <p className="mt-8 max-w-4xl text-xs leading-5 text-muted-foreground">
-            The foundational technical reference for this academic project is U.S. Patent Application
-            Publication US20250073439A1 by John H. Shadduck.
-            <Cite ids={["D"]} order={scienceReferences} /> The underlying intellectual property is not
-            owned or licensed by Cavinova or its team; the application is not evidence of
-            Cavinova-specific safety or performance.
-          </p>
         </Section>
       </div>
+
+      <div id="sound-and-serum" className="scroll-mt-24">
+        <Section>
+          <Eyebrow>Why pair sound and serum?</Eyebrow>
+          <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
+            A serum designed to respond to ultrasound
+          </h2>
+          <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
+            Sound and serum are proposed as a pair. The research question is whether the
+            combination could make a visible difference in a repeatable cosmetic facial.
+          </p>
+          <figure className="mt-7">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="overflow-hidden rounded-lg border bg-card">
+                <Artwork
+                  src={comparison}
+                  height={374}
+                  frame={[66, 65, 592, 216]}
+                  alt="Skin cross-section with topical ingredients shown at the surface."
+                />
+                <div className="p-5">
+                  <h3 className="text-2xl">Conventional topical application</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">
+                    Ingredients are applied at the surface. How readily they pass through depends on
+                    the ingredient and formulation.
+                    <Cite ids={["A", "K"]} order={scienceReferences} />
+                  </p>
+                </div>
+              </div>
+              <div className="overflow-hidden rounded-lg border bg-card">
+                <Artwork
+                  src={comparison}
+                  height={374}
+                  frame={[662, 65, 592, 216]}
+                  alt="Conceptual skin cross-section showing ultrasound waves, microbubbles, and arrows suggesting possible ingredient movement."
+                />
+                <div className="p-5">
+                  <h3 className="text-2xl">Proposed Cavinova approach</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">
+                    Under suitable conditions, ultrasound can set responsive microbubbles in motion.
+                    <Cite ids={["B", "P"]} order={scienceReferences} /> Whether that improves
+                    delivery of selected ingredients remains a research question.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <figcaption className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Conceptual comparison. Cavinova-specific performance still needs testing.
+            </figcaption>
+          </figure>
+          <aside className="mt-6 max-w-4xl rounded-lg border bg-card p-5 sm:p-6">
+            <h3 className="text-2xl">Why bubble size matters</h3>
+            <p className="mt-2 leading-relaxed text-muted-foreground">
+              In an independent preclinical skin-model study, a tracer dye penetrated <strong>37% deeper</strong>{" "}
+              after ultrasound with 3.5-micrometer microbubbles than with 1.4-micrometer
+              microbubbles under the same ultrasound setting.
+              <Cite ids={["C"]} order={scienceReferences} /> The result supports testing bubble size alongside serum and ultrasound settings;
+              it does not establish human or Cavinova-specific results.
+            </p>
+          </aside>
+        </Section>
+      </div>
+      <Section className="pt-0">
+        <p className="max-w-4xl text-sm leading-relaxed text-muted-foreground">
+          The foundational technical reference for this academic project is U.S. Patent Application
+          Publication US20250073439A1 by John H. Shadduck.
+          <Cite ids={["D"]} order={scienceReferences} /> The underlying intellectual property is not
+          owned or licensed by Cavinova or its team; the application is not evidence of
+          Cavinova-specific safety or performance.
+        </p>
+      </Section>
       <References ids={scienceReferences} order={scienceReferences} />
     </>
   );

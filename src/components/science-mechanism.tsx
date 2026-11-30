@@ -43,7 +43,6 @@ export function ScienceMechanism({
   return (
     <svg
       viewBox="0 0 720 410"
-      data-science-step={step}
       role="img"
       aria-labelledby={`${id}-title ${id}-desc`}
       className="science-mechanism block h-auto w-full"
@@ -163,7 +162,7 @@ export function ScienceMechanism({
         </g>
       )}
 
-      {step >= 2 && (
+      {step === 3 && (
         <g
           data-science-layer="delivery-guides"
           fill="none"

@@ -33,7 +33,7 @@
 - Keep proposed reservoir volume/duration pairs and workflow descriptions in `professional-workflow` with numerical tests so public workflow specifications stay aligned.
 - The provider locator is a browser-memory-only illustration with no provider records, persistence or submission requests so it cannot collect interest registrations.
 
-- The public science mechanism uses the restored SVG sequence and reduced-motion CSS, with one selected stage synchronizing controls, visual layers and explanations; retain the archived Three.js module unloaded so original imagery stays active.
+- The public science mechanism uses the restored SVG sequence and reduced-motion CSS; retain the archived Three.js module without loading it so the original illustration remains the active experience.
 
 - Keep serum suggestion votes in `serum-preferences`, with routine context separate from concern/finish choices and no efficacy percentages; regression tests protect suggestion and tie behavior.
 

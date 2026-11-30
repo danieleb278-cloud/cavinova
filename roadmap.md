@@ -97,10 +97,8 @@
 - [x] Verified desktop/mobile page, original artwork, four stages/restart/reduced motion, references and five passing regression tests; automatic build OK; unpublished
 
 
-## Warm palette and consolidated Science mechanism
+## Revised palette-only scope
 
-- [x] Apply the approved warm palette without changing existing assets, layouts or other page copy
-- [x] Preserve restored Science hero and both research blocks; insert concise cited barrier explanation
-- [x] Consolidate lower Science content into anatomy, selectable animation and synchronized explanations
-- [x] Verify desktop/mobile, stages, reduced motion, citations, disclosure and 70 passing regression tests; automatic build OK; unpublished
-- Existing homepage investor cross-link overflows at 320px; retained its layout unchanged under this targeted request. All pages passed width checks at 390px and 1440px; Science also passed at 320px.
+- [x] Retain only approved global warm palette changes; preserve logo and illustration colors
+- [x] Restore Science page and animation component exactly to the state before the superseded request
+- [ ] Verify original Science interaction, desktop/mobile colors and disclosure; do not publish
