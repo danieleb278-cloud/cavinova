@@ -272,3 +272,33 @@
   --science-art-22: #fff4f8;
   --science-art-23: #28545a;
 }
+
+/* Below-hero homepage surfaces fade gently without changing other pages. */
+.home-editorial {
+  --background: #f9f5ef;
+  background-color: var(--background);
+}
+.home-editorial-aqua {
+  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--teal) 16%, var(--background)) 50%, var(--background));
+}
+.home-editorial-blush {
+  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--blush) 65%, var(--background)) 35%, color-mix(in oklab, var(--blush) 65%, var(--background)) 65%, var(--background));
+}
+.home-editorial-champagne {
+  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--champagne) 60%, var(--background)) 50%, var(--background));
+}
+.home-editorial .home-editorial-action {
+  background-color: var(--rose);
+  color: var(--foreground);
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+}
+.home-editorial .home-editorial-action:hover {
+  background-color: color-mix(in oklab, var(--rose) 88%, var(--background));
+}
+.home-editorial .home-collection-image img {
+  height: 22rem;
+  width: 100%;
+  object-fit: contain;
+}

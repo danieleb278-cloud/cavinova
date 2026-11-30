@@ -115,3 +115,10 @@
 - [x] Apply exact opening copy, original logo/background and two existing-page links
 - [x] Scope ivory/blush/champagne/aqua fades and rose button to homepage hero only
 - [x] Verified original assets, both links, accessible rose-button contrast and 1440px/920px/390px layouts; other homepage sections byte-identical, four tests pass, automatic build OK; unpublished
+
+
+## Homepage below-hero refinement
+
+- [x] Preserve approved hero and reuse original product/serum and facial assets
+- [x] Add ordered philosophy, brief innovation, system, founding collections, professional experience, vision and closing sections with homepage-only fading surfaces
+- [x] Verified at 1440px/390px/320px: ordered sections, original imagery, working links/lightbox, unchanged hero and disclosures, no overflow/runtime errors; four regression tests pass, automatic build OK; unpublished

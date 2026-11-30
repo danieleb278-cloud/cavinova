@@ -7,6 +7,8 @@ import { ImageLightbox } from "@/components/image-lightbox";
 import heroRender from "@/assets/luxury-skincare-device-still-life-updated.png.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
+import spaEditorial from "@/assets/professional-spa-editorial.jpg";
+import { serumFamilies } from "@/lib/venture-plans";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
@@ -60,48 +62,58 @@ function Home() {
           </p>
         </div>
       </section>
-      <div className="editorial-dark bg-background text-foreground">
-        <Section>
-          <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
-            <div>
-              <Eyebrow>Our approach</Eyebrow>
-              <h2 className="mt-4 text-4xl sm:text-5xl">
-                The future of skincare is delivery.
-              </h2>
-            </div>
-            <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
-              <p>
-                Great ingredients deserve a delivery approach built around them. Cavinova explores
-                how responsive microbubbles could help bring targeted skincare ingredients into
-                contact with the skin.
-              </p>
-              <p>
-                Our proposed approach combines serum with acoustically responsive microbubbles and
-                ultrasound. What could a delivery-focused facial make possible? Explore the
-                published research behind the concept.
-                <Cite ids={["P"]} order={homeReferences} />
-              </p>
-              <Button asChild variant="link" className="px-0">
-                <Link to="/science">
-                  Read the delivery research <ArrowRight aria-hidden />
-                </Link>
-              </Button>
-            </div>
+      <div className="home-editorial">
+        <Section className="text-center">
+          <div className="mx-auto max-w-3xl">
+            <Eyebrow>Our Philosophy</Eyebrow>
+            <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+              The difference is in the delivery.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              For decades, the beauty industry has searched for the next miracle ingredient. But what
+              if the breakthrough we’ve been looking for isn’t a new ingredient at all? What if it’s
+              unlocking the potential of the ingredients we already know and love?
+            </p>
+            <p className="mt-5 text-lg leading-relaxed">
+              At Cavinova, we believe how we deliver skincare is just as important as what we deliver.
+            </p>
           </div>
         </Section>
-      </div>
-      <div className="bg-background">
+        <div className="home-editorial-aqua">
+          <Section className="text-center">
+            <div className="mx-auto max-w-3xl">
+              <Eyebrow>Our Innovation</Eyebrow>
+              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+                Small bubbles. Extraordinary potential.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                Our skin’s natural protective barrier can limit the absorption of skincare ingredients.
+                <Cite ids={["A"]} order={homeReferences} /> Cavinova explores a different approach
+                through microscopic bubbles that respond to ultrasound energy, designed to support
+                ingredient delivery.<Cite ids={["P"]} order={homeReferences} />
+              </p>
+              <Button asChild className="home-editorial-action mt-7 min-h-12 rounded-full px-6">
+                <Link to="/science">Discover the Science <ArrowRight aria-hidden /></Link>
+              </Button>
+            </div>
+          </Section>
+        </div>
         <Section>
-          <Eyebrow>The integrated experience</Eyebrow>
-          <h2 className="mt-4 text-4xl sm:text-5xl">
-            One professional facial.
-            <br />A personal skincare focus.
-          </h2>
-          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone offer three
-            formulation goals within one customizable facial.
-          </p>
-          <figure className="mt-8">
+          <div className="max-w-3xl">
+            <Eyebrow>Our System</Eyebrow>
+            <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+              Three elements. One complete facial experience.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              Cavinova brings together intelligent ultrasound technology, acoustic-responsive
+              microbubbles and targeted professional serums in one integrated system, designed around
+              individual skincare needs.
+            </p>
+            <Button asChild className="home-editorial-action mt-7 min-h-12 rounded-full px-6">
+              <Link to="/platform">Explore the Cavinova System <ArrowRight aria-hidden /></Link>
+            </Button>
+          </div>
+          <figure className="mt-10">
             <ImageLightbox
               src={heroRender.url}
               title="Original Cavinova product lineup concept: handpiece, reservoirs and three serum bottles"
@@ -110,44 +122,108 @@ function Home() {
               Product concept rendering
             </figcaption>
           </figure>
-          <Button asChild variant="link" className="mt-5 px-0">
-            <Link to="/collections">
-              View the serum collection <ArrowRight aria-hidden />
-            </Link>
-          </Button>
+        </Section>
+        <div className="home-editorial-blush">
+          <Section>
+            <div className="mx-auto max-w-3xl text-center">
+              <Eyebrow>Our Skincare Collections</Eyebrow>
+              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+                Different skin. Different needs.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                Personalized skincare designed around individual concerns, from the professional
+                treatment room to the comfort of home.
+              </p>
+            </div>
+            <div className="mt-10 grid gap-10 md:grid-cols-3">
+              {serumFamilies.filter((family) => family.stage === "initial").map((family) => (
+                <article key={family.name} className="min-w-0 text-center">
+                  {"image" in family && (
+                    <div className="home-collection-image">
+                      <ImageLightbox
+                        src={family.image}
+                        title={`Original concept packaging for Cavinova ${family.name}`}
+                      />
+                    </div>
+                  )}
+                  <h3 className="mt-5 text-3xl">{family.name}</h3>
+                  <p className="mt-2 text-muted-foreground">{collectionLabels[family.name]}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-center text-xs text-muted-foreground">
+              Conceptual packaging renderings · Collection names describe formulation goals
+            </p>
+            <div className="mt-7 text-center">
+              <Button asChild className="home-editorial-action min-h-12 rounded-full px-6">
+                <Link to="/collections">Discover Our Collections <ArrowRight aria-hidden /></Link>
+              </Button>
+            </div>
+          </Section>
+        </div>
+        <Section>
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <Eyebrow>Professional Experience</Eyebrow>
+              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+                Elevating the facial experience.
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                Explore a customizable facial concept for professional aesthetic providers, with
+                targeted serum choices and an integrated treatment workflow.
+              </p>
+              <Button asChild className="home-editorial-action mt-7 min-h-12 rounded-full px-6">
+                <Link to="/opportunity">For Professionals <ArrowRight aria-hidden /></Link>
+              </Button>
+            </div>
+            <figure>
+              <img
+                src={spaEditorial}
+                alt="Editorial spa scene with a professional applying serum by hand to a reclining client"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                className="block h-auto w-full"
+              />
+              <figcaption className="mt-3 text-xs text-muted-foreground">
+                Generated editorial spa imagery · Not a Cavinova treatment or result
+              </figcaption>
+            </figure>
+          </div>
+        </Section>
+        <div className="home-editorial-champagne">
+          <Section className="text-center">
+            <div className="mx-auto max-w-3xl">
+              <Eyebrow>Our Vision</Eyebrow>
+              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+                Beyond the surface. Beyond the product.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                Skincare is more than the ingredients in a bottle. It’s how those ingredients are
+                delivered, how a treatment feels and how the entire experience comes together.
+              </p>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Our vision is to unite science, beauty and the senses, transforming skincare from a
+                routine into a ritual.
+              </p>
+              <Button asChild className="home-editorial-action mt-7 min-h-12 rounded-full px-6">
+                <Link to="/vision">Discover Our Vision <ArrowRight aria-hidden /></Link>
+              </Button>
+            </div>
+          </Section>
+        </div>
+        <Section className="text-center">
+          <h2 className="text-4xl leading-tight sm:text-5xl">The future of skincare is delivery.</h2>
+          <p className="mt-5 font-serif text-2xl sm:text-3xl">Cavinova. Beyond the surface.</p>
         </Section>
       </div>
-      <Section>
-        <div className="grid gap-10 md:grid-cols-2">
-          <div className="border-t pt-6">
-            <Eyebrow>For professionals</Eyebrow>
-            <h2 className="mt-4 text-3xl">Expand your treatment menu</h2>
-            <p className="mt-4 text-muted-foreground">
-              See the facial workflow, starter package, home-care collection and service calculator.
-            </p>
-            <Button asChild variant="link" className="mt-4 px-0">
-              <Link to="/opportunity">
-                For your spa <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-          </div>
-          <div className="border-t pt-6">
-            <Eyebrow>For investors</Eyebrow>
-            <h2 className="mt-4 text-3xl">A platform designed for growth</h2>
-            <p className="mt-4 text-muted-foreground">
-              Explore the delivery-led opportunity, professional aesthetic market and planned
-              equipment, recurring supplies and wholesale home-care business concept.
-            </p>
-            <Button asChild variant="link" className="mt-4 px-0">
-              <Link to="/investors">
-                Explore the commercialization opportunity <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </Section>
       <References ids={homeReferences} order={homeReferences} />
     </>
   );
 }
-const homeReferences = ["P"] as const;
+const homeReferences = ["A", "P"] as const;
+const collectionLabels = {
+  "Hydrate & Glow": "Deep Hydration",
+  "Smooth & Firm": "Plump & Restore",
+  "Brighten & Even Tone": "Tone Correcting",
+} as const;
