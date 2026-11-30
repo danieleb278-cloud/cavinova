@@ -10,7 +10,7 @@ export const Route = createFileRoute("/team")({
   head: () =>
     seo(
       "About Us — Cavinova Capstone Team",
-      "Meet the interdisciplinary Rutgers MBS Capstone team behind the Cavinova concept.",
+      "Meet the Rutgers MBS Capstone founders connecting professional beauty experience, formulation science and a question about skincare delivery.",
     ),
   component: Team,
 });
@@ -39,10 +39,24 @@ const team = [
 function Team() {
   return (
     <>
-      <PageHero eyebrow="About us" title="Beauty experience. Scientific curiosity.">
-        The interdisciplinary Rutgers University Master of Business and Science Capstone team behind
-        Cavinova.
+      <PageHero eyebrow="About us" title="The people behind the question.">
+        Professional beauty experience meets scientific curiosity in this Rutgers University Master
+        of Business and Science Capstone venture.
       </PageHero>
+      <Section className="border-b">
+        <Eyebrow>Why this project</Eyebrow>
+        <h2 className="mt-3 text-3xl">Connect the treatment room with the research question.</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+          Cavinova’s motivation is to examine delivery innovation through both scientific and
+          professional lenses. The team brings beauty-industry experience, technical evaluation and
+          formulation knowledge to the same question: what would it take to turn a promising
+          mechanism into a practical skincare experience?
+        </p>
+        <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+          The capstone is a place to test assumptions and identify what still needs evidence—not to
+          treat an idea as a finished product.
+        </p>
+      </Section>
       <Section className="border-b">
         <Eyebrow>Our stage</Eyebrow>
         <h2 className="mt-3 text-3xl">A concept with questions to answer.</h2>

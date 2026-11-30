@@ -119,8 +119,7 @@ function SerumMatch() {
         <Eyebrow>Personalized Skincare Discovery</Eyebrow>
         <h2 className="mt-3 text-4xl sm:text-5xl">Find Your Serum Match.</h2>
         <p className="mt-3 text-muted-foreground">
-          Explore the serum options for one proposed integrated facial, based on your skincare
-          preferences.
+          Compare formulation goals based on your skincare preferences.
         </p>
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
           <div className="space-y-5">
@@ -214,9 +213,9 @@ function SerumMatch() {
 function Collections() {
   return (
     <>
-      <PageHero eyebrow="Skincare collections" title="One facial. Your skincare focus.">
-        Three initial serum families personalize one integrated professional treatment. These are
-        formulation and cosmetic appearance goals, not demonstrated product results.
+      <PageHero eyebrow="Skincare collections" title="Formulations with a focus.">
+        Hydration, smoothness and tone guide the three initial serum families. Explore their
+        original packaging and proposed cosmetic appearance goals—not demonstrated product results.
       </PageHero>
       <Section>
         <div className="grid gap-7 md:grid-cols-3">
@@ -267,16 +266,19 @@ function Collections() {
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
           Home-care serums and companion moisturizers are planned as separate formulations for
           everyday topical use—not the professional acoustic formulation repackaged for home. The
-          initial families share the professional collection’s skincare focus; Texture &amp; Polish
-          and premium Glass Skin are planned over time.
+          families share the professional collection’s skincare focus.
         </p>
         <p className="mt-4 max-w-3xl text-muted-foreground">
           An optional battery-powered booster wand remains a development concept for use with the
           proposed home-care serums. Compatibility and performance have not been established.
         </p>
-        <Button asChild variant="link" className="mt-5 h-auto max-w-full justify-start whitespace-normal px-0 text-left">
+        <Button
+          asChild
+          variant="link"
+          className="mt-5 h-auto max-w-full justify-start whitespace-normal px-0 text-left"
+        >
           <Link to="/opportunity">
-            Explore the professional and home-care plan <ArrowRight aria-hidden />
+            See the proposed take-home offering <ArrowRight aria-hidden />
           </Link>
         </Button>
       </Section>

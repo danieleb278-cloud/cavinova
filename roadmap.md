@@ -20,3 +20,10 @@
 - [x] Apply exact homepage headline, supporting copy and qualified campaign thesis
 - [x] Carry ingredient discovery, protective barrier and proposed delivery-platform narrative into Science, Professionals and Investors; preserve imagery and financial assumptions
 - [x] Verified all four pages at desktop/mobile widths, exact homepage copy, original image loading, unique metadata, mobile navigation and science stages; 55 tests passed and automatic build passed; no publication
+
+## Editorial distinction
+
+- [x] Keep campaign statement on Home only; give all seven pages distinct editorial headlines and purposes
+- [x] Trim duplicate introductions, redundant professional goal cards and repeated Experience system image; preserve assets, founders and interactions
+- [x] Replace generic links with destination-specific labels; retain reviewed photographic compositions
+- [x] Verified all seven pages at desktop/mobile widths, distinct headlines, campaign on Home only, original imagery, founder profiles, quiz, mechanism and workflow-to-science link; 55 tests passed; automatic build passed; no publication

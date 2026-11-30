@@ -99,15 +99,15 @@ function Science() {
       <div className="bg-hero">
         <Section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
-            <Eyebrow>From ingredient discovery to delivery innovation</Eyebrow>
+            <Eyebrow>Mechanism &amp; evidence</Eyebrow>
             <h1 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
-              The science beneath the surface.
+              What can sound change at the skin barrier?
             </h1>
             <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
               <p>
-                Skincare’s search for breakthrough ingredients remains important. Cavinova asks a
-                complementary question: how might the science of delivery help us make thoughtful
-                use of those ingredients?
+                Understanding delivery starts with the barrier—not with a promise of deeper
+                penetration. This page separates published findings from the mechanism Cavinova
+                proposes to investigate.
               </p>
               <p>
                 The skin’s outer barrier protects against external substances and can limit the
@@ -124,13 +124,12 @@ function Science() {
               </p>
               <p>
                 Ingredients still matter, and conventional skincare can provide benefits. Delivery
-                is one factor in efficacy, not its sole determinant; our delivery-first brand thesis
-                is not evidence of superiority.
+                is one factor in efficacy, not its sole determinant.
               </p>
             </div>
             <Button asChild className="mt-6 min-h-11 rounded-full text-base">
               <a href="#research-at-a-glance">
-                Explore the Science <ArrowRight aria-hidden />
+                Read the study findings <ArrowRight aria-hidden />
               </a>
             </Button>
           </div>

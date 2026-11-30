@@ -8,7 +8,7 @@ export const Route = createFileRoute("/platform")({
   head: () =>
     seo(
       "The Cavinova Experience — An Integrated Facial Concept",
-      "Explore one proposed Cavinova professional facial combining responsive microbubbles, ultrasound and a targeted serum with the original system design.",
+      "Follow the proposed Cavinova facial workflow: serum preparation, reservoir attachment, coordinated application and guided professional settings.",
     ),
   component: Platform,
 });
@@ -35,9 +35,9 @@ const features = [
 function Platform() {
   return (
     <>
-      <PageHero eyebrow="The Cavinova experience" title="One treatment. Three elements in harmony.">
-        Acoustically responsive microbubbles, ultrasound and a targeted serum come together in one
-        proposed professional facial.
+      <PageHero eyebrow="The Cavinova experience" title="From preparation to the treatment room.">
+        Select a serum focus, prepare the reservoir and follow a proposed guided application. Here’s
+        how the delivery concept could translate into one professional facial.
       </PageHero>
       <Section>
         <figure>
@@ -57,10 +57,15 @@ function Platform() {
           <h2 className="mt-3 text-4xl sm:text-5xl">Thoughtful from preparation to application.</h2>
           <div className="mt-10 divide-y">
             {features.map((f, i) => (
-              <article key={f.title} className="grid items-center gap-8 py-8 md:grid-cols-2">
-                <figure className={i % 2 ? "md:order-2" : ""}>
-                  <ImageLightbox src={f.src} title={f.alt} />
-                </figure>
+              <article
+                key={f.title}
+                className={`grid items-center gap-8 py-8 ${i < 2 ? "md:grid-cols-2" : "max-w-3xl"}`}
+              >
+                {i < 2 && (
+                  <figure className={i % 2 ? "md:order-2" : ""}>
+                    <ImageLightbox src={f.src} title={f.alt} />
+                  </figure>
+                )}
                 <div>
                   <Eyebrow>0{i + 1} · Proposed workflow</Eyebrow>
                   <h3 className="mt-3 text-3xl">{f.title}</h3>
@@ -84,11 +89,13 @@ function Platform() {
         <div className="mt-7 flex flex-wrap gap-3">
           <Button asChild>
             <Link to="/collections">
-              Explore skincare collections <ArrowRight aria-hidden />
+              Compare serum formulation goals <ArrowRight aria-hidden />
             </Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/science">Understand the proposed science</Link>
+            <Link to="/science" hash="mechanism">
+              See the illustrative mechanism
+            </Link>
           </Button>
         </div>
       </Section>

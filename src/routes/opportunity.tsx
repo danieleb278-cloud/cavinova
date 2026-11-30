@@ -128,22 +128,18 @@ function Opportunity() {
         <Section>
           <Eyebrow>For professionals</Eyebrow>
           <h1 className="mt-4 max-w-5xl text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
-            A signature facial. A new focus on delivery.
+            A considered addition to your treatment menu.
           </h1>
           <div className="mt-5 max-w-3xl space-y-3 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Your clients already care about what goes into their skincare. Cavinova explores the
-              next question: how it is delivered. Our proposed signature facial uses acoustically
-              responsive microbubbles with ultrasound and targeted serum to investigate a
-              delivery-focused professional experience.
+              Assess Cavinova’s proposed delivery-focused facial through the practical questions
+              that matter to your spa: preparation, staff workflow, replenishment and service
+              economics.
             </p>
             <p>
-              Ingredients remain central to the treatment concept. The protective skin barrier can
-              limit topical ingredient transport, which also depends on the ingredient, formulation
-              and skin conditions.
-              <Cite ids={["A"]} /> This is not a claim that conventional facials fail or that
-              delivery alone determines results. The initial professional focus is independent spas
-              in New Jersey and the surrounding region.
+              The initial professional focus is independent spas in New Jersey and the surrounding
+              region. Three serum options are planned within one facial; the calculator below lets
+              you assess your own operating assumptions.
             </p>
             <p>
               Cavinova is a proposed, pre-commercial system. Workflow, compatibility, tolerability,
@@ -151,30 +147,9 @@ function Opportunity() {
               available.
             </p>
           </div>
-          <ul className="mt-6 grid gap-3 md:grid-cols-3" aria-label="Platform design goals">
-            {[
-              [
-                "One integrated facial",
-                "Three initial serum families personalize one proposed treatment.",
-              ],
-              [
-                "Considered workflow",
-                "Guided settings and streamlined preparation are design goals to test.",
-              ],
-              [
-                "Independent-spa first",
-                "A proposed New Jersey and regional starting focus, before broader expansion.",
-              ],
-            ].map(([title, description]) => (
-              <li key={title} className="rounded-lg border bg-card/85 p-4 sm:p-5">
-                <p className="font-semibold">{title}</p>
-                <p className="mt-1 leading-relaxed text-muted-foreground">{description}</p>
-              </li>
-            ))}
-          </ul>
           <Button asChild className="mt-6 min-h-11 rounded-full">
             <Link to="/platform">
-              Explore the Cavinova System <ArrowRight aria-hidden />
+              Review the proposed facial workflow <ArrowRight aria-hidden />
             </Link>
           </Button>
           <div className="mt-7 overflow-hidden rounded-lg border shadow-soft">
@@ -253,7 +228,7 @@ function Opportunity() {
           </div>
           <Button asChild className="mt-6 min-h-11 rounded-full">
             <Link to="/platform">
-              Explore the Cavinova System <ArrowRight aria-hidden />
+              See preparation and application <ArrowRight aria-hidden />
             </Link>
           </Button>
         </div>
@@ -288,9 +263,9 @@ function Opportunity() {
           </div>
           <div className="mt-8 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
             <p>
-              Delivery innovation is the goal; the coordinated workflow is how we propose to explore
-              it. Published lab studies inform Cavinova’s approach to ultrasound and microbubbles.
-              <Cite ids={["C", "P"]} /> Cavinova's formulation and proposed system still need
+              Preparation and dispensing are operational design goals, not established time savings.
+              Published lab studies inform the delivery concept.
+              <Cite ids={["C", "P"]} /> Cavinova’s formulation and proposed system still need
               testing.
             </p>
           </div>
@@ -298,7 +273,7 @@ function Opportunity() {
             to="/science"
             className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary underline-offset-4"
           >
-            See how the science works <ArrowRight aria-hidden className="h-4 w-4" />
+            Read the mechanism and evidence <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
           <ReferencesLink />
         </Section>
@@ -442,7 +417,7 @@ function Opportunity() {
               </Link>
             </Button>
             <Button asChild variant="outline" className="min-h-11 rounded-full">
-              <Link to="/platform">Explore the Product Concept</Link>
+              <Link to="/investors">Review the business model</Link>
             </Button>
           </div>
         </div>

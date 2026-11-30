@@ -24,26 +24,19 @@ function Investors() {
       <Section>
         <Eyebrow>For investors · Planning, not performance</Eyebrow>
         <h1 className="mt-6 max-w-4xl text-5xl leading-tight sm:text-6xl">
-          A delivery-platform thesis.
-          <br />A disciplined path to proof.
+          Validate the platform.
+          <br />
+          Build the business.
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-          Skincare has long pursued the next breakthrough ingredient. Cavinova explores a different
-          frontier: delivery innovation. Our investor thesis is the potential for a delivery
-          platform across targeted formulations, subject to formulation-specific and system-level
-          validation—not the mere combination of three components.
+          Cavinova’s investment thesis is delivery-platform potential across targeted formulations.
+          Scale would depend on formulation-specific validation, manufacturability and provider
+          adoption—not simply on expanding the serum collection.
         </p>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-          The proposed approach pairs acoustically responsive microbubbles with ultrasound and
-          professional serum. Ingredients still matter; the protective skin barrier and formulation
-          properties make delivery a research question, not a promise. Compatibility, safety,
-          performance and commercial potential must be evaluated for each configuration before
-          broader platform claims can be made.
-        </p>
-        <p className="mt-5 max-w-3xl text-muted-foreground">
-          “The next breakthrough in skincare isn’t an ingredient. It’s delivery.” is our brand
-          thesis—not proof of scientific superiority, universal compatibility or better results than
-          conventional skincare. Delivery alone does not determine efficacy.
+          The proposed model connects equipment placement, professional consumables and separate
+          wholesale home care. Compatibility, safety, performance and unit economics must be
+          evaluated before broader platform or commercial claims can be made.
         </p>
         <p className="mt-5 max-w-3xl text-sm text-muted-foreground">
           A pre-commercial Rutgers MBS Capstone venture. All stages, revenue streams and capital

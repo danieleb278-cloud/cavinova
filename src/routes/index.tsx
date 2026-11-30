@@ -42,7 +42,7 @@ function Home() {
           </p>
           <Button asChild className="mt-8 min-h-12 px-6">
             <Link to="/platform">
-              The Cavinova experience <ArrowRight aria-hidden />
+              Follow the proposed facial <ArrowRight aria-hidden />
             </Link>
           </Button>
           <p className="mt-5 text-xs text-muted-foreground">
@@ -82,7 +82,7 @@ function Home() {
             </p>
             <Button asChild variant="link" className="px-0">
               <Link to="/science">
-                Explore our science <ArrowRight aria-hidden />
+                Read the delivery research <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>
@@ -111,7 +111,7 @@ function Home() {
           </figure>
           <Button asChild variant="link" className="mt-5 px-0">
             <Link to="/collections">
-              Discover the collections <ArrowRight aria-hidden />
+              View the serum collection <ArrowRight aria-hidden />
             </Link>
           </Button>
         </Section>
@@ -127,7 +127,7 @@ function Home() {
             </p>
             <Button asChild variant="link" className="mt-4 px-0">
               <Link to="/opportunity">
-                The professional perspective <ArrowRight aria-hidden />
+                Assess workflow and service economics <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>
@@ -140,7 +140,7 @@ function Home() {
             </p>
             <Button asChild variant="link" className="mt-4 px-0">
               <Link to="/investors">
-                Explore the venture plan <ArrowRight aria-hidden />
+                Review the platform business model <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>
