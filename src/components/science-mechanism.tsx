@@ -1,32 +1,5 @@
-import { useId } from "react";
-import "./science-mechanism.css";
-
-const bubbles = [
-  [145, 225, 19],
-  [218, 200, 27],
-  [286, 224, 16],
-  [357, 191, 37],
-  [438, 219, 21],
-  [510, 200, 30],
-  [582, 225, 16],
-];
-
-const particles = [
-  [164, 246, 4],
-  [238, 236, 5],
-  [305, 244, 4],
-  [337, 226, 4],
-  [390, 238, 6],
-  [456, 246, 4],
-  [477, 231, 5],
-  [553, 241, 4],
-] as const;
-
-const pathways = [
-  { x: 238, exit: 328 },
-  { x: 390, exit: 332 },
-  { x: 553, exit: 336 },
-];
+import { useEffect, useId, useRef, useState } from "react";
+import macro from "@/assets/microbubble-editorial.png.asset.json";
 
 export function ScienceMechanism({
   step,
@@ -38,182 +11,64 @@ export function ScienceMechanism({
   description: string;
 }) {
   const id = useId();
-  const paint = (name: string) => `url(#${id}-${name})`;
-
+  const host = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    let cancelled = false;
+    let dispose: (() => void) | undefined;
+    const lost = (event: Event) => {
+      event.preventDefault();
+      dispose?.();
+      dispose = undefined;
+      setFailed(true);
+    };
+    element.addEventListener("webglcontextlost", lost, true);
+    import("./science-scene.client")
+      .then(({ mountScienceScene }) => {
+        if (cancelled) return;
+        try {
+          dispose = mountScienceScene(element, step);
+        } catch {
+          element.querySelector("canvas")?.remove();
+          setFailed(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+      element.removeEventListener("webglcontextlost", lost, true);
+      dispose?.();
+    };
+  }, [step]);
   return (
-    <svg
-      viewBox="0 0 720 410"
+    <div
       role="img"
-      aria-labelledby={`${id}-title ${id}-desc`}
-      className="block h-auto w-full"
+      aria-labelledby={`${id}-title ${id}-description`}
+      className="relative aspect-[16/10] w-full overflow-hidden bg-background"
     >
-      <title id={`${id}-title`}>{title}</title>
-      <desc id={`${id}-desc`}>{description}</desc>
-      <defs>
-        <linearGradient id={`${id}-background`} x2="1" y2="1" gradientUnits="objectBoundingBox">
-          <stop stopColor="#fff4f7" />
-          <stop offset="1" stopColor="#dcf4f0" />
-        </linearGradient>
-        <linearGradient id={`${id}-skin`} x1="0" x2="0" y2="1">
-          <stop stopColor="#f8cbd0" />
-          <stop offset="1" stopColor="#eaa6b1" />
-        </linearGradient>
-        <linearGradient id={`${id}-deep`} x1="0" x2="0" y2="1">
-          <stop stopColor="#9ddbd4" />
-          <stop offset="1" stopColor="#cceee8" />
-        </linearGradient>
-        <linearGradient id={`${id}-serum`} x1="0" x2="0" y2="1">
-          <stop stopColor="#fff0f5" stopOpacity=".68" />
-          <stop offset="1" stopColor="#f296b4" stopOpacity=".77" />
-        </linearGradient>
-        <radialGradient id={`${id}-bubble`} cx=".32" cy=".24" r=".75">
-          <stop stopColor="#fff" />
-          <stop offset=".36" stopColor="#fce3ee" />
-          <stop offset=".84" stopColor="#ed92b5" />
-          <stop offset="1" stopColor="#ce648e" />
-        </radialGradient>
-      </defs>
-      <rect width="720" height="410" fill={paint("background")} />
-      <path d="M0 326 Q180 314 360 327 T720 325 V410 H0Z" fill={paint("deep")} />
-      <g fill="none" stroke="#69b3ae" strokeOpacity=".48" strokeWidth="2">
-        {Array.from({ length: 9 }, (_, i) => (
-          <ellipse key={i} cx={i * 91 - 3} cy={i % 2 ? 383 : 366} rx="48" ry="28" />
-        ))}
-      </g>
-      <path
-        d="M0 267 Q180 258 360 266 T720 266 V326 Q540 340 360 327 T0 326Z"
-        fill={paint("skin")}
+      <span id={`${id}-title`} className="sr-only">
+        {title} — illustrative 3D mechanism
+      </span>
+      <span id={`${id}-description`} className="sr-only">
+        {description} Stylized skin surface, translucent microbubbles and serum ingredients. Not
+        actual microscopy or clinical evidence.
+      </span>
+      <img
+        src={macro.url}
+        alt=""
+        aria-hidden
+        className="absolute inset-0 h-full w-full object-cover"
       />
-      <g stroke="#fff5f7" strokeOpacity=".75" fill="#fbe4e6" fillOpacity=".55">
-        {[272, 290, 308].map((y, row) =>
-          Array.from({ length: 10 }, (_, column) => (
-            <rect
-              key={`${row}-${column}`}
-              x={column * 82 - (row % 2 ? 42 : 5)}
-              y={y}
-              width="78"
-              height="14"
-              rx="7"
-            />
-          )),
-        )}
-      </g>
-      <path
-        d="M0 265 C97 261 114 240 175 249 S242 244 306 249 S414 245 461 249 S554 241 595 250 S676 255 720 265 V268 Q540 276 360 268 T0 269Z"
-        fill={paint("serum")}
-        stroke="#eaa3bb"
-        strokeWidth="1.5"
-      />
-
-      {step >= 1 && (
-        <g data-science-layer="waves" fill="none" stroke="#299e9c" strokeLinecap="round">
-          {[0, 1, 2, 3].map((band) => (
-            <path
-              key={band}
-              className="science-wave"
-              style={{ animationDelay: `${band * 100}ms` }}
-              opacity={0.75 - band * 0.12}
-              strokeWidth={4 - band * 0.45}
-              d={`M${268 - band * 29} ${41 + band * 24} Q360 ${111 + band * 26} ${452 + band * 29} ${41 + band * 24}`}
-            />
-          ))}
-        </g>
+      <div ref={host} className="absolute inset-0" />
+      {failed && (
+        <p className="absolute inset-x-0 bottom-0 bg-background/95 px-4 py-3 text-sm text-muted-foreground">
+          3D view unavailable on this device. Editorial microbubble illustration shown instead.
+        </p>
       )}
-
-      <g data-science-layer="bubbles" fill={paint("bubble")} stroke="#d47a9e" strokeWidth="1.5">
-        {bubbles.map(([x, y, radius], index) => (
-          <g key={x} transform={`translate(${x} ${y})`}>
-            <g
-              className={
-                step >= 1 ? (step === 1 ? "science-bubble-soft" : "science-bubble") : undefined
-              }
-              style={{ animationDelay: `${index * 65}ms` }}
-            >
-              <circle r={radius} />
-              <ellipse
-                cx={-(radius ?? 0) * 0.32}
-                cy={-(radius ?? 0) * 0.42}
-                rx={(radius ?? 0) * 0.27}
-                ry={(radius ?? 0) * 0.13}
-                fill="#fff"
-                stroke="none"
-                opacity=".83"
-                transform="rotate(-30)"
-              />
-            </g>
-          </g>
-        ))}
-      </g>
-
-      {step >= 2 && (
-        <g data-science-layer="ripples" fill="none" stroke="#278f90" strokeWidth="2">
-          {[218, 357, 510].map((x, index) => (
-            <g key={x} transform={`translate(${x} 251)`}>
-              <ellipse
-                className="science-ripple"
-                style={{ animationDelay: `${index * 150}ms` }}
-                rx="38"
-                ry="8"
-                opacity=".65"
-              />
-              <ellipse rx="52" ry="12" opacity=".32" />
-            </g>
-          ))}
-        </g>
-      )}
-
-      {step === 3 && (
-        <g
-          data-science-layer="delivery-guides"
-          fill="none"
-          stroke="#fff0f3"
-          strokeWidth="6"
-          strokeLinecap="round"
-        >
-          {pathways.map(({ x, exit }) => (
-            <path
-              key={x}
-              className="science-pathway"
-              opacity=".75"
-              d={`M${x} 269 q-6 10 -3 18 t6 16 q2 8 -3 ${exit - 305}`}
-            />
-          ))}
-        </g>
-      )}
-      <g data-science-layer="ingredients" fill="#c4497b" stroke="#fff4f8" strokeWidth="1.5">
-        {particles.map(([x, y, radius], index) => {
-          const pathway = step === 3 ? pathways.find((path) => path.x === x) : undefined;
-          const finalY = pathway?.exit ?? y;
-          return (
-            <circle
-              key={x}
-              cx={x}
-              cy={finalY}
-              r={radius}
-              className={pathway ? "science-ingredient" : undefined}
-              style={
-                pathway
-                  ? ({
-                      "--science-travel": `${y - finalY}px`,
-                      "--science-bend-in": `${287 - finalY}px`,
-                      "--science-bend-out": `${303 - finalY}px`,
-                      animationDelay: `${index * 110}ms`,
-                    } as React.CSSProperties)
-                  : undefined
-              }
-            />
-          );
-        })}
-      </g>
-      <g fill="#28545a" fontFamily="system-ui, sans-serif" fontSize="21" fontWeight="600">
-        <text x="21" y="35">
-          Concept illustration
-        </text>
-        <text x="21" y="356">
-          Outer skin barrier
-        </text>
-        <path d="M135 335 153 316" fill="none" stroke="#28545a" strokeWidth="1.5" />
-      </g>
-    </svg>
+    </div>
   );
 }

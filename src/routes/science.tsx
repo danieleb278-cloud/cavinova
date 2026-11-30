@@ -6,6 +6,7 @@ import { Artwork } from "@/components/artwork";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 import { ScienceMechanism } from "@/components/science-mechanism";
+import skinPhoto from "@/assets/skin-serum-editorial.png.asset.json";
 
 export const Route = createFileRoute("/science")({
   staticData: { sitemap: true },
@@ -126,13 +127,18 @@ function Science() {
               </a>
             </Button>
           </div>
-          <img
-            src="/images/home/acoustic-waves.webp"
-            alt="Concept illustration of turquoise sound waves approaching pink microbubbles at the skin surface."
-            width={1672}
-            height={941}
-            className="w-full rounded-lg border shadow-soft"
-          />
+          <figure>
+            <img
+              src={skinPhoto.url}
+              alt="Conceptual editorial close-up of a transparent serum droplet on naturally textured skin"
+              width={1536}
+              height={1024}
+              className="h-auto w-full"
+            />
+            <figcaption className="mt-3 text-xs text-muted-foreground">
+              Generated editorial imagery · Not a treatment result
+            </figcaption>
+          </figure>
         </Section>
       </div>
 
@@ -198,8 +204,8 @@ function Science() {
           <p className="mt-4 text-muted-foreground">
             Explore the proposed mechanism, one step at a time.
           </p>
-          <div className="mt-8 grid gap-6 rounded-lg border bg-secondary/35 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-            <figure className="min-w-0 self-start overflow-hidden rounded-lg border bg-card">
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+            <figure className="min-w-0 self-start overflow-hidden">
               <ScienceMechanism
                 key={step}
                 step={step}
@@ -207,8 +213,9 @@ function Science() {
                 description={active.description}
               />
               <figcaption className="border-t px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-                Conceptual mechanism illustration based on published scientific principles. Not a
-                simulation or demonstration of Cavinova-specific treatment performance.
+                Illustrative 3D mechanism · Not actual microscopy, clinical evidence or a simulation
+                of Cavinova-specific treatment performance. Dimensions and motion are conceptual,
+                not measured.
               </figcaption>
             </figure>
             <div className="min-w-0 self-center">

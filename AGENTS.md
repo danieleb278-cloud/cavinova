@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -7,9 +8,11 @@
 >
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
+
 <!-- LOVABLE:END -->
 
 ## Rules
+
 - Scientific citations use shared reference metadata and reusable inline/page reference components so links stay consistent across pages.
 - Public development priorities come from one shared list so Home and Development stay consistent; Opportunity and Development remain separate public routes with inline cross-links and explicit sitemap inclusion.
 - Opportunity scenario inputs and derived equipment-location counts live in one shared module with numerical regression tests so public planning arithmetic cannot drift or inherit retired funnel inputs.
@@ -25,3 +28,5 @@
 - Public venture planning uses `venture-plans` as the shared source for capital, roadmap and five-family inventory; numerical tests prevent inconsistent plans across pages.
 - The public calculator uses `professional-economics`, with unknown costs left null until supplied by the visitor; legacy market/economics modules are archival and must not feed public calculations.
 - Keep the serum-preference quiz on Collections and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.
+
+- Load the Three.js science scene dynamically after hydration, with a photographic fallback and reduced-motion support; WebGL must never execute during SSR or prevent access to stage explanations.

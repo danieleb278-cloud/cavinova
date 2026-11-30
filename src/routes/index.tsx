@@ -6,6 +6,7 @@ import { Cite, References } from "@/components/references";
 import { ImageLightbox } from "@/components/image-lightbox";
 import heroRender from "@/assets/luxury-skincare-device-still-life-updated.png.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
+import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () =>
@@ -20,8 +21,8 @@ function Home() {
     <>
       <section className="editorial-hero relative isolate overflow-hidden">
         <img
-          src="/images/home/acoustic-waves.webp"
-          alt="Illustrative macro view of responsive microbubbles at the skin surface beneath acoustic waves"
+          src={microbubblePhoto.url}
+          alt="Editorial 3D-style visualization of translucent microbubbles suspended in serum"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           fetchPriority="high"
         />
@@ -47,7 +48,7 @@ function Home() {
             </Link>
           </Button>
           <p className="mt-5 text-xs text-muted-foreground">
-            Concept illustration · Not evidence of product performance
+            Illustrative visualization · Not actual microscopy or evidence of product performance
           </p>
         </div>
       </section>
