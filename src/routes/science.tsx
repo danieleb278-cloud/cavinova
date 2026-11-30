@@ -9,6 +9,7 @@ import { ApprovedScienceAnimation } from "@/components/approved-science-animatio
 import { mechanismStages } from "@/lib/mechanism-animation";
 import microbubblePhoto from "@/assets/iridescent-vesicle-pearl-bubble.png.asset.json";
 import scienceHero from "@/assets/science-iridescent-microbubble-waves.png.asset.json";
+import skinBarrier from "@/assets/labeled-skin-barrier.png.asset.json";
 
 export const Route = createFileRoute("/science")({
   staticData: { sitemap: true },
@@ -118,24 +119,39 @@ function Science() {
       </div>
 
       <div id="skin-barrier" className="science-barrier-band scroll-mt-24">
-        <Section>
-          <Eyebrow>The skin barrier</Eyebrow>
-          <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
-            Understanding the Skin Barrier
-          </h2>
-          <div className="mt-5 max-w-4xl space-y-3 leading-relaxed text-muted-foreground">
-            <p>
-              Think of the skin’s outermost layer as a bricks-and-mortar wall: tightly packed cells
-              are the bricks, and the lipids between them are the mortar. Together, they help
-              protect the skin and limit the passage of many topical ingredients.
-              <Cite ids={["A"]} order={scienceReferences} />
-            </p>
-            <p>
-              Applying an ingredient is not the same as moving it through this barrier. Passage
-              depends on the ingredient’s molecular properties, its formulation and the skin’s
-              condition.
-              <Cite ids={["A", "K"]} order={scienceReferences} />
-            </p>
+        <Section className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
+          <figure className="min-w-0">
+            <img
+              src={skinBarrier.url}
+              alt="Illustrated skin barrier cross-section labeling the stratum corneum, skin cells (corneocytes), and lipids (natural fats)."
+              width={1672}
+              height={941}
+              className="h-auto w-full rounded-lg border shadow-soft"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-xs text-muted-foreground">
+              Concept illustration · Not microscopy
+            </figcaption>
+          </figure>
+          <div className="min-w-0">
+            <Eyebrow>The skin barrier</Eyebrow>
+            <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
+              Understanding the Skin Barrier
+            </h2>
+            <div className="mt-5 max-w-4xl space-y-3 leading-relaxed text-muted-foreground">
+              <p>
+                Think of the skin’s outermost layer as a bricks-and-mortar wall: tightly packed
+                cells are the bricks, and the lipids between them are the mortar. Together, they
+                help protect the skin and limit the passage of many topical ingredients.
+                <Cite ids={["A"]} order={scienceReferences} />
+              </p>
+              <p>
+                Applying an ingredient is not the same as moving it through this barrier. Passage
+                depends on the ingredient’s molecular properties, its formulation and the skin’s
+                condition.
+                <Cite ids={["A", "K"]} order={scienceReferences} />
+              </p>
+            </div>
           </div>
         </Section>
       </div>
