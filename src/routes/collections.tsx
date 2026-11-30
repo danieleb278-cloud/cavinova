@@ -38,7 +38,7 @@ const serums = [
       "Formulation goal: smoother-looking skin and the appearance of fine lines and firmness.",
     ideal: "Fine lines, loss of firmness, and uneven-looking texture.",
     focus: "Fine lines and firmness; smoother-looking skin.",
-    accent: "bg-accent",
+    accent: "bg-accent/35",
     bar: "bg-rose-deep",
     icon: Waves,
   },
@@ -185,7 +185,7 @@ function Collections() {
         </div>
       </Section>
       <SerumMatch />
-      <div className="bg-accent/40">
+      <div className="bg-muted/40">
         <Section>
           <Eyebrow>Coming next</Eyebrow>
           <h2 className="mt-3 text-4xl sm:text-5xl">Two more serum families planned</h2>

@@ -46,7 +46,7 @@ export function Header() {
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="border-b border-transparent px-2.5 py-3 text-xs text-muted-foreground transition hover:text-primary"
+              className={`border-b border-transparent px-2.5 py-3 text-xs transition hover:text-primary ${n.to === "/investors" ? "font-semibold text-primary" : "text-muted-foreground"}`}
               activeProps={{ className: "border-primary text-primary font-semibold" }}
             >
               {n.label}
@@ -71,7 +71,7 @@ export function Header() {
               key={n.to}
               to={n.to}
               onClick={() => setOpen(false)}
-              className="py-2 text-sm"
+              className={`py-2 text-sm ${n.to === "/investors" ? "font-semibold text-primary" : ""}`}
               activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "text-primary font-medium" }}
             >

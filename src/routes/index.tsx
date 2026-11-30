@@ -55,40 +55,42 @@ function Home() {
           </p>
         </div>
       </section>
-      <Section>
-        <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
-          <div>
-            <Eyebrow>Our approach</Eyebrow>
-            <h2 className="mt-4 text-4xl sm:text-5xl">
-              The next breakthrough in skincare isn’t an ingredient. It’s delivery.
-            </h2>
+      <div className="editorial-dark bg-background text-foreground">
+        <Section>
+          <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
+            <div>
+              <Eyebrow>Our approach</Eyebrow>
+              <h2 className="mt-4 text-4xl sm:text-5xl">
+                The next breakthrough in skincare isn’t an ingredient. It’s delivery.
+              </h2>
+            </div>
+            <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                Great ingredients deserve a delivery approach built around them. Cavinova explores
+                how responsive microbubbles could help bring targeted skincare ingredients into
+                contact with the skin.
+              </p>
+              <p>
+                The skin’s outer barrier protects us—and limits the passage of many topical
+                ingredients. Delivery depends on the ingredient, formulation and skin conditions.
+                <Cite ids={["A"]} />
+              </p>
+              <p>
+                Our approach combines serum with acoustically responsive microbubbles and
+                ultrasound. Under suitable conditions, ultrasound makes the bubbles move—a response
+                we’re investigating for topical ingredient delivery.
+                <Cite ids={["P"]} />
+              </p>
+              <Button asChild variant="link" className="px-0">
+                <Link to="/science">
+                  Read the delivery research <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+            </div>
           </div>
-          <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>
-              Great ingredients deserve a delivery approach built around them. Cavinova explores how
-              responsive microbubbles could help bring targeted skincare ingredients into contact
-              with the skin.
-            </p>
-            <p>
-              The skin’s outer barrier protects us—and limits the passage of many topical
-              ingredients. Delivery depends on the ingredient, formulation and skin conditions.
-              <Cite ids={["A"]} />
-            </p>
-            <p>
-              Our approach combines serum with acoustically responsive microbubbles and ultrasound.
-              Under suitable conditions, ultrasound makes the bubbles move—a response we’re
-              investigating for topical ingredient delivery.
-              <Cite ids={["P"]} />
-            </p>
-            <Button asChild variant="link" className="px-0">
-              <Link to="/science">
-                Read the delivery research <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </Section>
-      <div className="bg-accent/35">
+        </Section>
+      </div>
+      <div className="bg-background">
         <Section>
           <Eyebrow>The integrated experience</Eyebrow>
           <h2 className="mt-4 text-4xl sm:text-5xl">

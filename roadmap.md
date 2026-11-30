@@ -42,3 +42,10 @@
 - [x] Apply ivory, teal, sage, dusty rose, champagne and charcoal; reduce pink, gradients and oversized rounded framing
 - [x] Recover compatible original workflow detail without restoring obsolete claims or treatment assumptions
 - [x] Verified all nine pages at 1440px, 390px and 320px, original imagery, metadata, quiz/reset, lightbox zoom, science stage 4/canvas, calculator and mobile navigation; 62 tests pass, automatic build OK; unpublished
+
+## Original brand palette correction
+
+- [x] Restore exact approved colors with dominant ivory, substantial teal bands and restrained pink
+- [x] Refine existing investor page and prominent desktop/mobile investor navigation; preserve planning figures
+- [x] Selectively refresh weaker spa imagery while retaining strong photography and original product assets
+- [x] Verified nine pages at 1440px/390px/320px, exact brand tokens, original images, quiz, lightbox, science, calculator and investor navigation/inquiry destination; 62 tests pass; no publication

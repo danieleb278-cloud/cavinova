@@ -9,6 +9,7 @@ import { ProfessionalCalculator } from "@/components/professional-calculator";
 import { Cite, References, ReferencesLink } from "@/components/references";
 import boosterWandAsset from "@/assets/take-home-booster-wand.png.asset.json";
 import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
+import spaEditorial from "@/assets/professional-spa-editorial.jpg";
 
 export const Route = createFileRoute("/opportunity")({
   staticData: { sitemap: true },
@@ -146,24 +147,18 @@ function Opportunity() {
               See the facial workflow <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <div className="mt-7 overflow-hidden rounded-md border">
-            <div className="sm:hidden">
-              <Artwork
-                src={landscape}
-                height={650}
-                frame={[560, 0, 740, 240]}
-                alt="A skincare professional attending to a client."
-              />
-            </div>
-            <div className="hidden sm:block">
-              <Artwork
-                src={landscape}
-                height={650}
-                frame={[0, 0, 1536, 240]}
-                alt="A skincare professional attending to a client in a contemporary treatment room."
-              />
-            </div>
-          </div>
+          <figure className="mt-8">
+            <img
+              src={spaEditorial}
+              alt="Editorial spa scene with a professional applying serum by hand to a reclining client"
+              width={1536}
+              height={1024}
+              className="block h-auto w-full"
+            />
+            <figcaption className="mt-3 text-xs text-muted-foreground">
+              Generated editorial spa imagery · Not a Cavinova treatment or result
+            </figcaption>
+          </figure>
         </Section>
       </div>
 
@@ -224,7 +219,7 @@ function Opportunity() {
         </div>
       </Section>
 
-      <div id="innovation" className="scroll-mt-24 bg-secondary/40">
+      <div id="innovation" className="editorial-dark scroll-mt-24 bg-background text-foreground">
         <Section>
           <Eyebrow>The innovation</Eyebrow>
           <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">Better Together.</h2>

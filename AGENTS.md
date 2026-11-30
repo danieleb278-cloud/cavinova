@@ -32,3 +32,5 @@
 - Load the Three.js science scene dynamically after hydration, with a photographic fallback and reduced-motion support; WebGL must never execute during SSR or prevent access to stage explanations.
 
 - Keep serum suggestion votes in `serum-preferences`, with routine context separate from concern/finish choices and no efficacy percentages; regression tests protect suggestion and tie behavior.
+
+- Full-width dark editorial bands and the investor page share scoped semantic theme overrides in global CSS so headings, body copy and controls remain legible without per-component color overrides.

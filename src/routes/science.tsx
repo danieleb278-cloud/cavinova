@@ -56,7 +56,7 @@ const findings = [
     description:
       "A published review reports a small fraction of the applied dose reaching the skin in conventional dermatological formulations.",
     source: "Topical",
-    accent: "bg-accent/55",
+    accent: "bg-muted/55",
   },
   {
     value: "2.1×",

@@ -45,30 +45,30 @@
 :root {
   --radius: 0.375rem;
   --background: #f8f5f2;
-  --foreground: #292d2d;
-  --card: #fffcfa;
-  --card-foreground: #292d2d;
-  --popover: #fffcfa;
-  --popover-foreground: #292d2d;
+  --foreground: #173f42;
+  --card: #f8f5f2;
+  --card-foreground: #173f42;
+  --popover: #f8f5f2;
+  --popover-foreground: #173f42;
   --primary: #173f42;
   --primary-foreground: #f8f5f2;
-  --secondary: #b9ccc6;
+  --secondary: color-mix(in oklab, #78aaa5 22%, #f8f5f2);
   --secondary-foreground: #173f42;
-  --muted: #e8dfd5;
-  --muted-foreground: #52605b;
-  --accent: #e8dfd5;
+  --muted: color-mix(in oklab, #173f42 6%, #f8f5f2);
+  --muted-foreground: color-mix(in oklab, #173f42 80%, #f8f5f2);
+  --accent: #f3dfe3;
   --accent-foreground: #173f42;
   --destructive: oklch(0.48 0.18 25);
   --destructive-foreground: #f8f5f2;
-  --border: #d7d9d2;
-  --input: #a8b9b5;
+  --border: color-mix(in oklab, #173f42 18%, #f8f5f2);
+  --input: color-mix(in oklab, #173f42 38%, #f8f5f2);
   --ring: #173f42;
-  --blush: #e8dfd5;
-  --rose: #c49b9f;
-  --rose-deep: #80575c;
-  --teal: #b9ccc6;
+  --blush: #f3dfe3;
+  --rose: #d995aa;
+  --rose-deep: color-mix(in oklab, #d995aa 50%, #173f42);
+  --teal: #78aaa5;
   --teal-deep: #173f42;
-  --mint: #b9ccc6;
+  --mint: color-mix(in oklab, #78aaa5 22%, #f8f5f2);
   --mist: #f8f5f2;
   --lightbox-backdrop: rgb(12 29 31 / 94%);
   --lightbox-foreground: #f8f5f2;
@@ -76,18 +76,19 @@
   --gradient-rosegold: none;
   --shadow-soft: 0 4px 16px -12px color-mix(in oklab, var(--foreground) 16%, transparent);
 }
-.investor-theme {
+.investor-theme,
+.editorial-dark {
   --background: #173f42;
   --foreground: #f8f5f2;
-  --primary: #e8dfd5;
+  --primary: #f8f5f2;
   --primary-foreground: #173f42;
-  --card: #234d4f;
+  --card: #173f42;
   --card-foreground: #f8f5f2;
-  --muted-foreground: #cadbd6;
-  --border: #577a78;
-  --teal-deep: #bcdcd6;
-  --ring: #b9ccc6;
-  --accent: #315a5c;
+  --muted-foreground: color-mix(in oklab, #f8f5f2 82%, #78aaa5);
+  --border: color-mix(in oklab, #78aaa5 45%, #173f42);
+  --teal-deep: #78aaa5;
+  --ring: #78aaa5;
+  --accent: color-mix(in oklab, #78aaa5 20%, #173f42);
   --accent-foreground: #f8f5f2;
 }
 .editorial-hero::before {

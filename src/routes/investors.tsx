@@ -41,6 +41,15 @@ function Investors() {
           All capital sources, revenue streams and milestones below are plans—not secured funding or
           completed results.
         </p>
+        <Button
+          asChild
+          variant="outline"
+          className="mt-7 min-h-12 border-teal bg-transparent px-6 text-foreground hover:bg-accent"
+        >
+          <Link to="/contact" search={{ interest: "investment" }}>
+            Request investor information <ArrowRight aria-hidden />
+          </Link>
+        </Button>
       </Section>
       <Section className="border-t">
         <Eyebrow>Business model</Eyebrow>
@@ -93,8 +102,11 @@ function Investors() {
         </div>
       </Section>
       <Section className="border-t">
-        <Eyebrow>Planned opening capital</Eyebrow>
-        <h2 className="mt-4 text-5xl">{dollars(openingCapital.total)}</h2>
+        <Eyebrow>Planning figures · Not secured funding</Eyebrow>
+        <h2 className="mt-4 text-3xl sm:text-4xl">Planned opening capital</h2>
+        <p className="mt-5 font-serif text-6xl text-primary sm:text-7xl">
+          {dollars(openingCapital.total)}
+        </p>
         <p className="mt-4 max-w-3xl text-muted-foreground">
           A $90,000 planning target—not secured funding or a funding ask. Initial work would fund a
           device prototype, two experimental serum formulations and early system testing.
