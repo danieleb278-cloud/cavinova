@@ -107,7 +107,7 @@ export function ProfessionalCalculator() {
               {currency(result.grossRevenue)}
             </dd>
             <dd className="mt-2 text-xs text-muted-foreground">
-              Before all costs. An arithmetic scenario, not a revenue forecast.
+              Before costs. Based on your inputs—not a forecast.
             </dd>
           </div>
           <div className="py-5">
@@ -116,20 +116,20 @@ export function ProfessionalCalculator() {
               {result.contribution === null ? "Enter your costs" : currency(result.contribution)}
             </dd>
             <dd className="mt-2 text-xs text-muted-foreground">
-              Revenue minus consumables, service labor and allocated overhead. Not net profit;
-              excludes taxes, financing and costs not entered.
+              Revenue minus entered supplies, labor and overhead. Not net profit; taxes, financing
+              and other costs are excluded.
             </dd>
           </div>
           <div className="py-5">
             <dt className="text-sm">Simple equipment purchase payback</dt>
             <dd className="mt-2 font-serif text-3xl" data-testid="payback">
               {result.paybackMonths === null
-                ? "Not established"
+                ? "Enter equipment and costs"
                 : `${result.paybackMonths.toFixed(1)} months`}
             </dd>
             <dd className="mt-2 text-xs text-muted-foreground">
-              Purchase cost ÷ positive monthly contribution. Requires an equipment estimate and
-              complete costs; assumes unchanged volume and costs. Not a return guarantee.
+              Equipment cost ÷ positive monthly contribution. Requires all cost inputs and assumes
+              steady volume and costs—not guaranteed payback.
             </dd>
           </div>
           <div className="pt-5">

@@ -27,3 +27,11 @@
 - [x] Trim duplicate introductions, redundant professional goal cards and repeated Experience system image; preserve assets, founders and interactions
 - [x] Replace generic links with destination-specific labels; retain reviewed photographic compositions
 - [x] Verified all seven pages at desktop/mobile widths, distinct headlines, campaign on Home only, original imagery, founder profiles, quiz, mechanism and workflow-to-science link; 55 tests passed; automatic build passed; no publication
+
+## Direct commercial copy
+
+- [x] Audit nine public pages, shared copy and benchmark tone; preserve photography, assets and structure
+- [x] Revised all nine public pages and active shared copy; added exact top notice and retained concise safety, efficacy, IP and planning disclosures
+- [x] Replaced five overlapping quiz questions and percentages with concern, finish and routine preferences; seven suggestion regression tests added
+- [x] Verified all nine routes at 1440px, 390px and 320px: top notice, navigation, unique metadata, images, citation links, lightboxes, science, quiz ties/reset, calculator and simulated investor inquiry; 62 tests passed; automatic build passed; nothing published
+- Live contact persistence was not tested: simulated submission preserved stored category mapping without writing a real inquiry.

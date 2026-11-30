@@ -66,7 +66,7 @@ export function ScienceMechanism({
       <div ref={host} className="absolute inset-0" />
       {failed && (
         <p className="absolute inset-x-0 bottom-0 bg-background/95 px-4 py-3 text-sm text-muted-foreground">
-          3D view unavailable on this device. Editorial microbubble illustration shown instead.
+          3D view unavailable on this device. An illustrative microbubble image is shown instead.
         </p>
       )}
     </div>

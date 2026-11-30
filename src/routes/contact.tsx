@@ -22,11 +22,11 @@ export const Route = createFileRoute("/contact")({
 const EMAIL = "contact.cavinova@gmail.com";
 // Store categories accepted by the existing submission policy and preserve the selected topic in the message.
 const categories = [
-  { label: "Investor resource inquiry", stored: "General Information" },
+  { label: "Investor information", stored: "General Information" },
   { label: "Strategic partnership", stored: "Technology & Licensing Discussion" },
   { label: "Research collaboration", stored: "Academic / Capstone Inquiry" },
-  { label: "Professional industry inquiry", stored: "Aesthetic Provider Feedback" },
-  { label: "General inquiry", stored: "General Information" },
+  { label: "Professional skincare", stored: "Aesthetic Provider Feedback" },
+  { label: "General question", stored: "General Information" },
 ] as const;
 const field = "w-full rounded-xl border bg-card px-4 py-3 text-sm outline-none focus:border-ring";
 
@@ -58,7 +58,7 @@ function Contact() {
     }
     const message = topic + parsed.data.message;
     if (message.length > 2000) {
-      setErr("Please shorten your message for the selected inquiry category.");
+      setErr("Please shorten your message for the selected topic.");
       return;
     }
     setErr("");
@@ -84,10 +84,9 @@ function Contact() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let’s explore what’s possible.">
-        We welcome conversations with researchers, aesthetic professionals, commercialization
-        partners, and prospective investors interested in Cavinova’s technology and potential
-        applications.
+      <PageHero eyebrow="Contact" title="Get in touch">
+        Ask about the facial concept, research, business plan or professional opportunities. Choose
+        a topic and send the team a message.
       </PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <form
@@ -95,7 +94,7 @@ function Contact() {
           className="space-y-5 rounded-lg border bg-card p-5 shadow-soft sm:p-8"
         >
           <div>
-            <p className="mb-2 text-sm font-semibold">Inquiry category</p>
+            <p className="mb-2 text-sm font-semibold">Topic</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {categories.map((option) => (
                 <Button
@@ -144,13 +143,13 @@ function Contact() {
           </div>
           <div className="space-y-2">
             <label htmlFor="inquiry-organization" className="block text-sm font-semibold">
-              Organization / institution (optional)
+              Organization (optional)
             </label>
             <input
               id="inquiry-organization"
               autoComplete="organization"
               className={field}
-              placeholder="Organization / institution (optional)"
+              placeholder="Organization (optional)"
               value={f.org}
               onChange={(e) => setF({ ...f, org: e.target.value })}
               maxLength={150}
@@ -189,14 +188,11 @@ function Contact() {
               <CheckCircle2 className="h-4 w-4" /> Your inquiry has been submitted.
             </p>
           ) : (
-            <p className="text-xs text-muted-foreground">
-              Your inquiry is submitted through this website. You can also contact the team directly
-              at {EMAIL}.
-            </p>
+            <p className="text-xs text-muted-foreground">Send a message here or email {EMAIL}.</p>
           )}
           <p className="text-xs text-muted-foreground">
-            We collect your name, email and message to respond to inquiries, along with your chosen
-            category and optional organization. Your submission is not displayed publicly.
+            We use your contact details and message to respond. Your chosen topic and optional
+            organization are included; submissions are not displayed publicly.
           </p>
           <Button
             type="submit"
@@ -220,8 +216,8 @@ function Contact() {
           </a>
           <div className="rounded-3xl border border-dashed border-rose/50 bg-accent/60 p-6 text-sm text-muted-foreground">
             <Info className="mb-2 h-5 w-5 text-primary" />
-            Cavinova is a pre-commercial academic venture. This form is for exploratory
-            conversations.
+            Questions about the system, serums or business plan? Choose a topic so we can understand
+            what you need.
           </div>
         </aside>
       </Section>

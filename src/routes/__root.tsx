@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Header, Footer } from "@/components/site";
+import { Header, Footer, ConceptBanner } from "@/components/site";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "rWHqhu9MhAAblbEZdVupQorCMm1ZoFS6CrsYkBD1G48" },
-      { title: "Cavinova — Research-Stage Academic Project" },
+      { title: "Cavinova — Skincare Delivery Innovation" },
       {
         name: "description",
         content:
-          "Cavinova is a Rutgers MBS capstone concept exploring how ultrasound and acoustically responsive microbubbles could improve delivery of active skincare ingredients through the skin barrier.",
+          "Cavinova explores skincare delivery through responsive microbubbles, ultrasound and targeted serums. A Rutgers MBS Capstone venture concept in development.",
       },
     ],
     links: [
@@ -124,6 +124,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ConceptBanner />
       <Header />
       <a
         href="#main-content"

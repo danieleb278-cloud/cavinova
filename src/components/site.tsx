@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { ImagePlus, Menu, X, FlaskConical } from "lucide-react";
+import { ImagePlus, Menu, X } from "lucide-react";
 import handheld from "@/assets/Cavinova_Customizable_Treatment_System.png.asset.json";
 import consoleSys from "@/assets/Cavinova_Customizable_Treatment_System_1.png.asset.json";
 import monogram from "@/assets/cavinova_emblem.png.asset.json";
@@ -24,10 +24,9 @@ const nav = [
 export function ConceptBanner() {
   return (
     <div className="bg-secondary text-secondary-foreground">
-      <p className="mx-auto max-w-7xl px-4 py-2 text-center text-xs tracking-wide">
-        <FlaskConical className="mr-1.5 inline h-3.5 w-3.5 text-teal-deep" />
-        Conceptual Venture • Rutgers MBS Capstone — pre-commercial academic exploration. No products
-        are for sale.
+      <p className="mx-auto max-w-7xl px-4 py-2 text-center text-xs leading-relaxed">
+        Cavinova is a Rutgers MBS Capstone venture concept. Products are in development and not
+        available for purchase.
       </p>
     </div>
   );
@@ -108,13 +107,12 @@ export function Footer() {
             ))}
           </div>
           <p className="border-t pt-4 text-xs leading-relaxed">
-            <strong className="text-foreground">Disclosure:</strong> Cavinova is a proposed venture
-            developed for the Rutgers University MBS Capstone program. Technologies and products
-            presented are conceptual and under evaluation. Cavinova does not own or license the
-            referenced intellectual property (U.S. Patent Application Publication No.
-            US20250073439A1, associated with inventor John H. Shadduck). No products are available,
-            no regulatory approval has been obtained, and Cavinova clinical efficacy has not been
-            established.
+            <strong className="text-foreground">Disclosure:</strong> Cavinova is a hypothetical,
+            pre-commercial venture developed for the Rutgers University MBS Capstone. Products and
+            technologies are concepts under evaluation, not available for purchase. Cavinova safety
+            and efficacy have not been established, and no regulatory approval has been obtained.
+            Cavinova does not own or license U.S. Patent Application Publication US20250073439A1,
+            associated with inventor John H. Shadduck.
           </p>
           <p className="text-xs">
             © {new Date().getFullYear()} Cavinova (conceptual) · New Jersey, USA
@@ -207,7 +205,7 @@ export function Placeholder({
 export function ConceptLabel() {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-card px-3 py-1 text-xs font-semibold text-primary">
-      Conceptual Product Visualization — Not a Commercial Product
+      Product concept rendering
     </span>
   );
 }

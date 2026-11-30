@@ -30,3 +30,5 @@
 - Keep the serum-preference quiz on Collections and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.
 
 - Load the Three.js science scene dynamically after hydration, with a photographic fallback and reduced-motion support; WebGL must never execute during SSR or prevent access to stage explanations.
+
+- Keep serum suggestion votes in `serum-preferences`, with routine context separate from concern/finish choices and no efficacy percentages; regression tests protect suggestion and tie behavior.

@@ -7,27 +7,27 @@ export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "The Cavinova Experience — An Integrated Facial Concept",
-      "Follow the proposed Cavinova facial workflow: serum preparation, reservoir attachment, coordinated application and guided professional settings.",
+      "The Cavinova Experience — One Customizable Facial",
+      "See the Cavinova facial concept: prepare the serum, activate ultrasound and select touchscreen settings for your client’s skincare focus.",
     ),
   component: Platform,
 });
 const features = [
   {
-    title: "Prepare with intention",
-    body: "Combine a selected professional serum with the proposed microbubble dose in the reservoir shortly before use. Formulation stability, preparation and hygiene remain development priorities.",
+    title: "Prepare the serum",
+    body: "Mix the selected serum and microbubble dose in the reservoir just before the facial.",
     src: "/images/platform/reservoirs-and-serums.png",
     alt: "Original Cavinova reservoir and three serum bottle concept rendering",
   },
   {
-    title: "Bring sound and serum together",
-    body: "The handpiece is designed to coordinate ultrasound exposure and serum application. Acoustic response, dispensing and device-specific compatibility need engineering and testing.",
+    title: "Ultrasound activation",
+    body: "The handpiece is designed to apply the serum mixture alongside ultrasound, bringing activation and application into the same step.",
     src: "/images/platform/rear-vial-dispensing.png",
     alt: "Original Cavinova rear-reservoir handpiece and dispensing concept",
   },
   {
-    title: "Support a considered workflow",
-    body: "The touchscreen concept explores guided serum selection and treatment settings. The proposed professional service is 30 minutes; settings and operating parameters are not yet validated.",
+    title: "Touchscreen controls",
+    body: "Select a serum option and guided treatment settings on the touchscreen. The planned service is 30 minutes; operating settings still need validation.",
     src: "/images/platform/rear-vial-system.png",
     alt: "Original Cavinova touchscreen system, handpiece and serum packaging concept",
   },
@@ -35,9 +35,9 @@ const features = [
 function Platform() {
   return (
     <>
-      <PageHero eyebrow="The Cavinova experience" title="From preparation to the treatment room.">
-        Select a serum focus, prepare the reservoir and follow a proposed guided application. Here’s
-        how the delivery concept could translate into one professional facial.
+      <PageHero eyebrow="The Cavinova experience" title="One customizable facial">
+        Choose a serum for your client’s skin concerns. The proposed system combines preparation,
+        application and guided controls in one professional service.
       </PageHero>
       <Section>
         <figure>
@@ -46,15 +46,15 @@ function Platform() {
             title="Original Cavinova professional system concept rendering"
           />
           <figcaption className="mt-3 text-xs text-muted-foreground">
-            Original concept rendering; not a manufactured prototype. Screen options are
-            illustrative, not validated specifications.
+            Product concept rendering—not a manufactured prototype. Screen settings are
+            illustrative; the workflow and performance still need testing.
           </figcaption>
         </figure>
       </Section>
       <div className="bg-secondary/30">
         <Section>
-          <Eyebrow>The treatment journey</Eyebrow>
-          <h2 className="mt-3 text-4xl sm:text-5xl">Thoughtful from preparation to application.</h2>
+          <Eyebrow>The facial</Eyebrow>
+          <h2 className="mt-3 text-4xl sm:text-5xl">How it works</h2>
           <div className="mt-10 divide-y">
             {features.map((f, i) => (
               <article
@@ -77,24 +77,22 @@ function Platform() {
         </Section>
       </div>
       <Section>
-        <Eyebrow>Personalized, not fragmented</Eyebrow>
-        <h2 className="mt-3 text-4xl sm:text-5xl">
-          Choose a focus. Keep the integrated experience.
-        </h2>
+        <Eyebrow>Serum options</Eyebrow>
+        <h2 className="mt-3 text-4xl sm:text-5xl">Choose your serum</h2>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-          Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone are the three initial
-          serum families—not three different treatments. Their appearance goals guide formulation
-          development and still require testing.
+          Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone focus on moisture,
+          fine lines and uneven-looking tone. These are formulation goals within one facial, not
+          proven benefits.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Button asChild>
             <Link to="/collections">
-              Compare serum formulation goals <ArrowRight aria-hidden />
+              Find your serum <ArrowRight aria-hidden />
             </Link>
           </Button>
           <Button asChild variant="outline">
             <Link to="/science" hash="mechanism">
-              See the illustrative mechanism
+              How the science works
             </Link>
           </Button>
         </div>

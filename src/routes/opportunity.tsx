@@ -15,7 +15,7 @@ export const Route = createFileRoute("/opportunity")({
   head: () =>
     seo(
       "For Professionals — Cavinova",
-      "Explore Cavinova’s delivery-focused professional facial concept, proposed starter package, separate home-care plan and adjustable service economics.",
+      "See Cavinova’s facial workflow, starter package and home-care plans, and calculate service revenue using your own operating costs.",
     ),
   component: Opportunity,
 });
@@ -71,11 +71,11 @@ const treatments = [
   },
   {
     title: "Infusion & Hydradermabrasion",
-    lead: "A service centered on cleansing and exfoliation.",
+    lead: "Cleansing and exfoliation.",
     body: "Treatments such as Hydrafacial combine exfoliation, suction-based extraction, and topical serums for a refreshed, hydrated look.",
     advantageTitle: "Make Ingredient Delivery the Priority.",
     advantageBody:
-      "Cavinova’s proposed facial is built around the application of targeted skincare formulations, giving spas a distinct service to add alongside cleansing and extraction.",
+      "A delivery-focused facial designed to sit alongside cleansing and extraction services.",
     sources: ["H"],
     x: 405,
   },
@@ -85,17 +85,17 @@ const treatments = [
     body: "Microneedling uses controlled punctures and is used for concerns such as fine lines and certain scars. Redness, swelling, and sensitivity can follow. Provider requirements vary by procedure and jurisdiction.",
     advantageTitle: "Advanced Skincare. No Needles Required.",
     advantageBody:
-      "Cavinova is designed as a needle-free professional facial with options focused on hydration, radiance, smoother- and firmer-looking skin, and a more even-looking tone.",
+      "A needle-free facial concept with formulation goals for hydration, smoothness and more even-looking tone.",
     sources: ["M"],
     x: 776,
   },
   {
     title: "Energy-Based Aesthetics",
-    lead: "Powerful technology designed for different treatment goals.",
+    lead: "Technology for different treatment goals.",
     body: "Laser, radiofrequency, and focused ultrasound are used for a range of aesthetic goals. Depending on the procedure, these can include resurfacing, heating, or tissue remodeling.",
     advantageTitle: "Advanced Technology. Focused on Skincare.",
     advantageBody:
-      "Cavinova brings acoustic technology to a professional facial centered on targeted formulations and cosmetic appearance goals.",
+      "Acoustic technology designed around serum application and cosmetic skincare goals.",
     sources: ["U"],
     x: 1150,
   },
@@ -128,28 +128,22 @@ function Opportunity() {
         <Section>
           <Eyebrow>For professionals</Eyebrow>
           <h1 className="mt-4 max-w-5xl text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
-            A considered addition to your treatment menu.
+            Expand your treatment menu
           </h1>
           <div className="mt-5 max-w-3xl space-y-3 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Assess Cavinova’s proposed delivery-focused facial through the practical questions
-              that matter to your spa: preparation, staff workflow, replenishment and service
-              economics.
+              Build a signature facial around your clients’ skin concerns. Explore the preparation
+              steps, staff workflow, restocking plans and service economics.
             </p>
             <p>
-              The initial professional focus is independent spas in New Jersey and the surrounding
-              region. Three serum options are planned within one facial; the calculator below lets
-              you assess your own operating assumptions.
+              The planned first market is independent spas in New Jersey and nearby areas. Three
+              serum options customize one facial.
             </p>
-            <p>
-              Cavinova is a proposed, pre-commercial system. Workflow, compatibility, tolerability,
-              ingredient delivery and cosmetic results still require testing; no products are
-              available.
-            </p>
+            <p>The facial workflow, delivery and skin tolerability are still in development.</p>
           </div>
           <Button asChild className="mt-6 min-h-11 rounded-full">
             <Link to="/platform">
-              Review the proposed facial workflow <ArrowRight aria-hidden />
+              See the facial workflow <ArrowRight aria-hidden />
             </Link>
           </Button>
           <div className="mt-7 overflow-hidden rounded-lg border shadow-soft">
@@ -217,18 +211,14 @@ function Opportunity() {
             </h2>
             <div className="mt-5 space-y-3 leading-relaxed text-muted-foreground">
               <p>
-                Cavinova’s goal is to give spas a way to build a signature service around the
-                skincare goals clients care about, with three professional serum options and a
-                needle-free workflow.
+                Personalize a signature service with three serum options and a needle-free workflow.
               </p>
-              <p className="font-semibold text-foreground">
-                More serum options within one integrated facial. A distinct experience to explore.
-              </p>
+              <p className="font-semibold text-foreground">One facial. Three skincare focuses.</p>
             </div>
           </div>
           <Button asChild className="mt-6 min-h-11 rounded-full">
             <Link to="/platform">
-              See preparation and application <ArrowRight aria-hidden />
+              See how the facial works <ArrowRight aria-hidden />
             </Link>
           </Button>
         </div>
@@ -263,10 +253,10 @@ function Opportunity() {
           </div>
           <div className="mt-8 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
             <p>
-              Preparation and dispensing are operational design goals, not established time savings.
-              Published lab studies inform the delivery concept.
-              <Cite ids={["C", "P"]} /> Cavinova’s formulation and proposed system still need
+              The handpiece is designed to combine serum dispensing and ultrasound application.
+              Independent lab research informs the concept; Cavinova performance still needs
               testing.
+              <Cite ids={["C", "P"]} />
             </p>
           </div>
           <Link
@@ -282,15 +272,14 @@ function Opportunity() {
       <Section>
         <Heading eyebrow="Cavinova at Home" title="Skincare that goes home with your clients">
           <p>
-            The proposed take-home collection uses separately developed home-care serums and
-            companion moisturizers—not the professional acoustic formulations repackaged for home.
-            It starts with three pairings inspired by the in-spa options: Hydrate & Glow, Smooth &
-            Firm, and Brighten & Even Tone. Two more pairings, Texture & Polish and premium Glass
-            Skin, are planned over time.
+            Pair a home-care serum with its companion moisturizer. The planned starting families are
+            Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, with Texture &amp;
+            Polish and premium Glass Skin to follow. Home-care formulas are developed separately
+            from the professional acoustic serums.
           </p>
           <p>
-            Spas can recommend a matching routine at checkout and explore continuity between the
-            professional service and a home-care routine.
+            The retail plan gives spas a matching routine to recommend at checkout, connecting the
+            facial with everyday skincare.
           </p>
         </Heading>
         <div className="mt-7 space-y-3">
@@ -346,11 +335,10 @@ function Opportunity() {
               Try all three serums before stocking up.
             </h2>
             <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">
-              The proposed starter package brings together the Cavinova professional system, one
-              trial bottle each of Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even
-              Tone, and nine individually packaged microbubble doses. The goal is to let your team
-              evaluate the three serum options in the treatment room before choosing which to keep
-              on hand. Package contents remain proposed.
+              The planned starter package includes the professional system, one trial bottle each of
+              Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, plus nine
+              individually packaged microbubble doses. It’s designed to let your team try each serum
+              before choosing full-size stock.
             </p>
           </div>
           <figure className="mt-8 overflow-hidden border-y border-border">
@@ -360,9 +348,8 @@ function Opportunity() {
             <div>
               <h3 className="text-base font-semibold">Easy to restock</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                We’re planning online reordering for professional serums and treatment supplies,
-                with proposed refill bundles and optional scheduled shipments. Savings and
-                fulfillment terms have not been established.
+                Online reordering, refill bundles and optional scheduled shipments are planned for
+                serums and treatment supplies. Terms are still being developed.
               </p>
             </div>
             <div>
@@ -383,16 +370,15 @@ function Opportunity() {
       </Section>
 
       <Section>
-        <Heading eyebrow="Professional planning tool" title="Explore the service economics.">
+        <Heading eyebrow="Professional planning tool" title="Calculate your service economics">
           <p>
-            The starting scenario uses a proposed $129, 30-minute service and 25 monthly treatments
-            at a mature location. These are planning assumptions, not an established price, volume
-            forecast or availability promise.
+            Start with the proposed $129, 30-minute facial and 25 monthly treatments at a mature
+            location. Adjust the inputs for your spa. This is a planning scenario, not a price quote
+            or volume forecast.
           </p>
           <p>
-            Cost inputs are deliberately blank: enter your own estimates. Zero is a valid assumption
-            only if you intend to exclude that cost. No Cavinova equipment or consumable costs have
-            been verified.
+            Enter your cost estimates; Cavinova equipment and supply costs are not verified. Use
+            zero only when you mean to exclude a cost.
           </p>
         </Heading>
         <ProfessionalCalculator />
@@ -400,20 +386,16 @@ function Opportunity() {
 
       <Section>
         <div className="border-t pt-8">
-          <Heading
-            eyebrow="Investment & strategic interest"
-            title="Interested in exploring Cavinova's potential?"
-          >
+          <Heading eyebrow="Investors &amp; partners" title="Let’s talk about your business">
             <p>
-              We welcome conversations with prospective investors, strategic partners, and industry
-              collaborators interested in evaluating a science-driven professional skincare
-              opportunity.
+              Contact the team about investment interest, business partnerships or professional
+              feedback.
             </p>
           </Heading>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild className="min-h-11 rounded-full">
               <Link to="/contact" search={{ interest: "investment" }}>
-                Discuss the Opportunity <ArrowRight aria-hidden />
+                Contact the team <ArrowRight aria-hidden />
               </Link>
             </Button>
             <Button asChild variant="outline" className="min-h-11 rounded-full">

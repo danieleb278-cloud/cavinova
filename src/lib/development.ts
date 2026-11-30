@@ -1,6 +1,20 @@
 export const developmentPriorities = [
-  { title: "Formulation and packaging", description: "Assess whether candidate microbubbles stay stable during storage, mixing and dispensing." },
-  { title: "Device-specific feasibility", description: "Measure acoustic output and bubble response for a particular device, applicator and formulation." },
-  { title: "Delivery and safety", description: "Plan comparisons against topical application alone and ultrasound without microbubbles, and identify skin-safety questions." },
-  { title: "Professional workflow", description: "Gather feedback on preparation, handling and fit with existing practice." },
+  {
+    title: "Formulation and packaging",
+    description: "Test microbubble stability during storage, mixing and dispensing.",
+  },
+  {
+    title: "Device-specific feasibility",
+    description:
+      "Measure ultrasound output and bubble response for each device, applicator and formula.",
+  },
+  {
+    title: "Delivery and safety",
+    description:
+      "Compare topical application, ultrasound alone and ultrasound with microbubbles; assess skin safety.",
+  },
+  {
+    title: "Professional workflow",
+    description: "Ask professionals to evaluate preparation, handling and treatment-room fit.",
+  },
 ] as const;

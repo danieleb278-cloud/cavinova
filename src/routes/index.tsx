@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     seo(
       "Cavinova — The Science of Skincare Delivery",
-      "From ingredient discovery to delivery innovation: Cavinova explores acoustically responsive microbubbles for a proposed professional skincare treatment.",
+      "Discover Cavinova’s delivery-focused facial concept, with responsive microbubbles and serum options for hydration, smoothness and tone.",
     ),
   component: Home,
 });
@@ -42,27 +42,27 @@ function Home() {
           </p>
           <Button asChild className="mt-8 min-h-12 px-6">
             <Link to="/platform">
-              Follow the proposed facial <ArrowRight aria-hidden />
+              Discover the facial <ArrowRight aria-hidden />
             </Link>
           </Button>
           <p className="mt-5 text-xs text-muted-foreground">
-            Illustrative visualization · Not actual microscopy or evidence of product performance
+            Illustrative microbubble image · Not actual microscopy or clinical evidence
           </p>
         </div>
       </section>
       <Section>
         <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
           <div>
-            <Eyebrow>Our brand thesis</Eyebrow>
+            <Eyebrow>Our approach</Eyebrow>
             <h2 className="mt-4 text-4xl sm:text-5xl">
               The next breakthrough in skincare isn’t an ingredient. It’s delivery.
             </h2>
           </div>
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Skincare has long looked to ingredient discovery for its next chapter. Ingredients
-              still matter. Cavinova’s thesis is to explore how thoughtfully formulated skincare is
-              delivered—not to replace the search for effective ingredients.
+              Great ingredients deserve a delivery approach built around them. Cavinova explores how
+              responsive microbubbles could help bring targeted skincare ingredients into contact
+              with the skin.
             </p>
             <p>
               The skin’s outer barrier protects us—and limits the passage of many topical
@@ -70,15 +70,10 @@ function Home() {
               <Cite ids={["A"]} />
             </p>
             <p>
-              Cavinova proposes acoustically responsive microbubbles used with ultrasound and
-              targeted serum. Under suitable acoustic conditions, microbubbles can respond to
-              ultrasound. Published laboratory research informs our delivery hypothesis.
+              Our approach combines serum with acoustically responsive microbubbles and ultrasound.
+              Under suitable conditions, ultrasound makes the bubbles move—a response we’re
+              investigating for topical ingredient delivery.
               <Cite ids={["P"]} />
-            </p>
-            <p className="text-sm">
-              This is a brand thesis, not proven superiority. Conventional skincare can provide
-              benefits; delivery alone does not determine efficacy. Cavinova-specific delivery,
-              safety and cosmetic performance remain unestablished.
             </p>
             <Button asChild variant="link" className="px-0">
               <Link to="/science">
@@ -96,9 +91,8 @@ function Home() {
             <br />A personal skincare focus.
           </h2>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            Three initial serum families offer different cosmetic appearance goals within the same
-            proposed treatment. The original Cavinova system and packaging remain at the heart of
-            the concept.
+            Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone offer three
+            formulation goals within one customizable facial.
           </p>
           <figure className="mt-8">
             <ImageLightbox
@@ -106,7 +100,7 @@ function Home() {
               title="Original Cavinova product lineup concept: handpiece, reservoirs and three serum bottles"
             />
             <figcaption className="mt-3 text-xs text-muted-foreground">
-              Concept product rendering · No products are available for sale
+              Product concept rendering
             </figcaption>
           </figure>
           <Button asChild variant="link" className="mt-5 px-0">
@@ -120,27 +114,26 @@ function Home() {
         <div className="grid gap-10 md:grid-cols-2">
           <div className="border-t pt-6">
             <Eyebrow>For professionals</Eyebrow>
-            <h2 className="mt-4 text-3xl">A signature service, thoughtfully planned.</h2>
+            <h2 className="mt-4 text-3xl">Expand your treatment menu</h2>
             <p className="mt-4 text-muted-foreground">
-              Explore the proposed workflow, starter package, separate home-care collection and
-              adjustable service economics.
+              See the facial workflow, starter package, home-care collection and service calculator.
             </p>
             <Button asChild variant="link" className="mt-4 px-0">
               <Link to="/opportunity">
-                Assess workflow and service economics <ArrowRight aria-hidden />
+                For your spa <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>
           <div className="border-t pt-6">
             <Eyebrow>For investors</Eyebrow>
-            <h2 className="mt-4 text-3xl">An idea with a disciplined path forward.</h2>
+            <h2 className="mt-4 text-3xl">A platform built for growth</h2>
             <p className="mt-4 text-muted-foreground">
-              Explore delivery-platform potential across formulations, subject to validation,
-              alongside the independent-spa-first strategy and conditional 60-month roadmap.
+              Review the business model, regional market entry and 60-month development plan. Growth
+              depends on validation and demand.
             </p>
             <Button asChild variant="link" className="mt-4 px-0">
               <Link to="/investors">
-                Review the platform business model <ArrowRight aria-hidden />
+                See the business plan <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>

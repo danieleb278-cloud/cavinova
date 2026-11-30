@@ -23,7 +23,11 @@ export function Cite({ ids, order }: CitationProps) {
         const target = `reference-${id}`;
         return (
           <span key={id} className="inline-flex items-baseline">
-            {index > 0 && <span aria-hidden className="ml-px">,&nbsp;</span>}
+            {index > 0 && (
+              <span aria-hidden className="ml-px">
+                ,&nbsp;
+              </span>
+            )}
             <a
               href={`#${target}`}
               onClick={() => revealReference(target)}
@@ -46,7 +50,7 @@ export function ReferencesLink() {
       onClick={() => revealReference("page-references")}
       className="inline-flex min-h-11 items-center font-semibold underline decoration-primary underline-offset-4 sm:ml-5"
     >
-      Research references
+      View sources
     </a>
   );
 }

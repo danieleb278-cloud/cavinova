@@ -19,19 +19,19 @@ const team = [
   {
     n: "Danielle Bosworth",
     r: "Project Manager & Business Plan Lead",
-    b: "Danielle combines graduate training in Product Design at Rutgers University with extensive experience in the professional beauty industry. As a licensed cosmetologist, her background includes salon management, B2B sales, product education, and professional treatment systems. Her experience provides a practical understanding of how aesthetic technologies are introduced, adopted, and used by beauty professionals. At Cavinova, Danielle leads project coordination, business plan development, and commercialization strategy, connecting the team's technical research with customer needs, market opportunities, and product development decisions.",
+    b: "Danielle brings Rutgers graduate training in Product Design and extensive professional beauty experience. A licensed cosmetologist, she has worked in salon management, B2B sales, product education and professional treatment systems. She understands how beauty professionals learn, adopt and use aesthetic technologies. At Cavinova, she leads project coordination, business planning and commercialization strategy, connecting technical research with customer needs, market opportunities and product decisions.",
     img: danielle.url,
   },
   {
     n: "Victoria DeMeola",
     r: "Technology & R&D Lead",
-    b: "Victoria brings a scientific background in biotechnology, genomics, molecular diagnostics, and laboratory operations. Her experience provides a foundation for evaluating emerging technologies and understanding the research required to translate scientific discoveries into practical applications. At Cavinova, Victoria leads the technical evaluation of the proposed ultrasound-assisted delivery system, investigating its underlying scientific principles, potential applications, and development requirements. Her work helps identify the technical challenges, testing needs, and research priorities necessary to assess the technology's feasibility.",
+    b: "Victoria’s background spans biotechnology, genomics, molecular diagnostics and laboratory operations. She evaluates emerging technologies and the research needed to turn scientific findings into practical applications. At Cavinova, she leads the technical review of ultrasound-assisted delivery, examining the science, possible uses and development requirements. Her work identifies technical challenges, testing needs and research priorities for feasibility evaluation.",
     img: victoria.url,
   },
   {
     n: "Qiwei Miao",
     r: "Market Strategy & Financial Planning Lead",
-    b: "Qiwei brings expertise in biology and personal care science, including experience with L'Oréal's Research and Innovation organization. Her background includes cosmetic formulation research, product stability testing, competitive analysis, and the evaluation of product claims. At Cavinova, she applies this expertise to assess the professional skincare market, evaluate competing technologies, and identify opportunities for differentiation. Her understanding of cosmetic formulation and product performance helps connect the proposed technology's scientific potential with the practical expectations of professional skincare providers and their clients.",
+    b: "Qiwei brings biology and personal care science expertise, including experience with L’Oréal’s Research and Innovation organization. Her work includes cosmetic formulation research, stability testing, competitive analysis and product-claim evaluation. At Cavinova, she assesses the professional skincare market and competing technologies, looking for ways the concept could stand apart. She connects formulation and product-performance knowledge with the expectations of skincare providers and their clients.",
     img: qiwei.url,
   },
 ];
@@ -39,34 +39,32 @@ const team = [
 function Team() {
   return (
     <>
-      <PageHero eyebrow="About us" title="The people behind the question.">
+      <PageHero eyebrow="About us" title="Meet the Cavinova team">
         Professional beauty experience meets scientific curiosity in this Rutgers University Master
         of Business and Science Capstone venture.
       </PageHero>
       <Section className="border-b">
         <Eyebrow>Why this project</Eyebrow>
-        <h2 className="mt-3 text-3xl">Connect the treatment room with the research question.</h2>
+        <h2 className="mt-3 text-3xl">Why we started Cavinova</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          Cavinova’s motivation is to examine delivery innovation through both scientific and
-          professional lenses. The team brings beauty-industry experience, technical evaluation and
-          formulation knowledge to the same question: what would it take to turn a promising
-          mechanism into a practical skincare experience?
+          We’re interested in what delivery innovation could mean for professional skincare. Our
+          team combines beauty-industry experience, formulation knowledge and technical research to
+          connect the science with real treatment-room needs.
         </p>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          The capstone is a place to test assumptions and identify what still needs evidence—not to
-          treat an idea as a finished product.
+          The capstone lets us test the idea, challenge assumptions and plan the evidence needed to
+          develop it.
         </p>
       </Section>
       <Section className="border-b">
         <Eyebrow>Our stage</Eyebrow>
-        <h2 className="mt-3 text-3xl">A concept with questions to answer.</h2>
+        <h2 className="mt-3 text-3xl">Where we are today</h2>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">
-          Cavinova is a hypothetical, pre-commercial Rutgers MBS Capstone venture, not an operating
-          product company. The integrated facial, serums and home-care products are concepts under
-          evaluation. No clinical efficacy, regulatory approval or product availability is
-          established. Cavinova does not own or license U.S. Patent Application Publication
-          US20250073439A1, associated with inventor John H. Shadduck. Founder experience is
-          background, not an endorsement or partnership with a former employer or Rutgers.
+          Cavinova is a hypothetical, pre-commercial Rutgers MBS Capstone venture—not an operating
+          product company. Safety and efficacy are not established, products are not available, and
+          no regulatory approval has been obtained. We do not own or license U.S. Patent Application
+          Publication US20250073439A1, associated with inventor John H. Shadduck. Founder experience
+          does not imply endorsement or partnership with Rutgers or former employers.
         </p>
       </Section>
       <Section>
@@ -96,14 +94,18 @@ function Team() {
         </div>
       </Section>
       <Section>
-        <Eyebrow>Advisory &amp; external development strategy</Eyebrow>
+        <Eyebrow>Development support</Eyebrow>
         <h2 className="mt-3 text-4xl">Planned partnerships</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-4">
           {[
             [Cog, "Medical-device engineering", "Transducer and handpiece design partners."],
-            [Scale, "Regulatory affairs", "Pathway strategy and submissions advisors."],
-            [FlaskConical, "Clinical CROs", "Safety and efficacy study execution."],
-            [Factory, "Contract manufacturing", "Device and serum CMOs under quality systems."],
+            [Scale, "Regulatory affairs", "Regulatory pathway and submission advice."],
+            [FlaskConical, "Clinical CROs", "Organizations to run safety and efficacy studies."],
+            [
+              Factory,
+              "Contract manufacturing",
+              "Device and serum manufacturing under quality systems.",
+            ],
           ].map(([I, t, d]) => {
             const Icon = I as typeof Cog;
             return (

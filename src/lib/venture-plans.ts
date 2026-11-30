@@ -3,17 +3,17 @@ export const commercialRoadmap = [
   {
     phase: "Feasibility",
     months: [1, 12],
-    goal: "Evaluate formulation stability, acoustic response, ingredient delivery, tolerability, intellectual-property access and the applicable regulatory pathway.",
+    goal: "Test stability, ultrasound response, delivery and skin tolerability; review IP access and regulatory requirements.",
   },
   {
     phase: "Professional pilot",
     months: [13, 24],
-    goal: "Subject to feasibility and required permissions, evaluate the integrated workflow with independent New Jersey and regional spas.",
+    goal: "If feasibility and required permissions are met, evaluate the facial workflow with independent New Jersey and regional spas.",
   },
   {
     phase: "Manufacturing readiness",
     months: [25, 36],
-    goal: "Develop quality processes, supplier qualification, packaging validation and a manufacturing plan informed by pilot findings.",
+    goal: "Use pilot findings to plan manufacturing, qualify suppliers and validate packaging and quality processes.",
   },
   {
     phase: "Conditional launch",
@@ -23,7 +23,7 @@ export const commercialRoadmap = [
   {
     phase: "Measured expansion",
     months: [49, 60],
-    goal: "Evaluate broader regional reach, qualified med spas and cosmetic dermatology, and later chain partnerships; expand the serum families toward five.",
+    goal: "Assess regional growth, qualified med spas and cosmetic dermatology, then chain partnerships; develop a five-family serum collection.",
   },
 ] as const;
 export const serumFamilies = [
@@ -31,21 +31,21 @@ export const serumFamilies = [
     name: "Hydrate & Glow",
     category: "Hydration & radiance",
     image: "/images/platform/hydrate-and-glow-pump.png",
-    focus: "Moisture, suppleness, and a dewy-looking finish.",
+    focus: "Dryness and dehydration; a fresh, dewy-looking finish.",
     stage: "initial",
   },
   {
     name: "Smooth & Firm",
     category: "Smoothness & firmness",
     image: "/images/platform/smooth-and-firm-pump.png",
-    focus: "The appearance of fine lines, firmness, and texture.",
+    focus: "Fine lines and loss of firmness; smoother-looking skin.",
     stage: "initial",
   },
   {
     name: "Brighten & Even Tone",
     category: "Brightness & even tone",
     image: "/images/platform/brighten-and-even-tone-pump.png",
-    focus: "Radiance and a more even-looking tone.",
+    focus: "Dullness and uneven-looking tone; a brighter-looking finish.",
     stage: "initial",
   },
   {
@@ -57,7 +57,7 @@ export const serumFamilies = [
   {
     name: "Glass Skin",
     category: "Premium radiance",
-    focus: "A premium family exploring a luminous, glass-skin-inspired appearance.",
+    focus: "A luminous, glass-skin-inspired finish.",
     stage: "future",
   },
 ] as const;
