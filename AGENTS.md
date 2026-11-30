@@ -33,7 +33,7 @@
 - Keep proposed reservoir volume/duration pairs and workflow descriptions in `professional-workflow` with numerical tests so public workflow specifications stay aligned.
 - The provider locator is a browser-memory-only illustration with no provider records, persistence or submission requests so it cannot collect interest registrations.
 
-- Science keeps its hero, barrier, combined research and integrated mechanism in four sections; the restored SVG shows pathways before ingredient movement, with stage-synchronized explanations and reduced-motion CSS, so research illustration stays distinct from concept performance. Retain archived Three.js without loading it.
+- Science keeps four sections and uses stage-local playback of the approved reference artwork with synchronized explanations, channels before delivery and reduced-motion stills; this preserves visual fidelity without implying simulation or concept performance. Retain legacy SVG and Three.js without loading them.
 
 - Keep serum suggestion votes in `serum-preferences`, with routine context separate from concern/finish choices and no efficacy percentages; regression tests protect suggestion and tie behavior.
 

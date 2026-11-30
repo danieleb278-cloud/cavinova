@@ -143,3 +143,9 @@
 - [x] Insert concise skin-barrier explanation and consolidate anatomy, acoustic context and four-stage animation into one How It Works section
 - [x] Verify original assets, all stages, source links, desktop/mobile layout and unchanged other pages; six regression tests pass and automatic build OK; not published
 - No original anatomical cutaway was found; reused the stored microbubble concept visual with gas-core/lipid-shell text, explicitly labeled as not a cutaway. Original research attribution is retained.
+
+## Approved reference mechanism animation
+
+- [x] Replace the previous center visualization with interactive playback of the supplied dimensional artwork
+- [x] Synchronize four independently selectable stages, smooth transitions, continuous motion and reduced-motion support
+- [x] Verified all four stages, explanations, pause/resume/restart and reduced motion at 1440px/920px/390px; six tests pass, build OK, research unchanged; not published

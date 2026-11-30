@@ -5,7 +5,8 @@ import { Section, Eyebrow, seo } from "@/components/site";
 import { Artwork } from "@/components/artwork";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
-import { ScienceMechanism } from "@/components/science-mechanism";
+import { ApprovedScienceAnimation } from "@/components/approved-science-animation";
+import { mechanismStages } from "@/lib/mechanism-animation";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
 
 export const Route = createFileRoute("/science")({
@@ -18,28 +19,7 @@ export const Route = createFileRoute("/science")({
   component: Science,
 });
 
-const steps = [
-  {
-    title: "Topical Application",
-    description:
-      "Serum places microbubbles and separate active ingredient particles at the skin surface. The bubbles are not shown carrying ingredients inside them; the skin barrier still limits passage at this stage.",
-  },
-  {
-    title: "Ultrasound-Induced Oscillation",
-    description:
-      "Under suitable conditions, ultrasound makes responsive microbubbles expand and contract. This oscillation creates local mechanical effects; the response depends on bubble properties and acoustic settings.",
-  },
-  {
-    title: "Temporary Barrier Pathways",
-    description:
-      "In underlying delivery research, ultrasound-related mechanical effects can temporarily influence the outer barrier, creating pathways for transport under studied conditions. The illustration simplifies this process; it does not establish barrier changes or recovery for Cavinova.",
-  },
-  {
-    title: "Ingredient Movement",
-    description:
-      "Selected ingredients can move through the affected barrier in underlying experimental research. Movement depends on the compound, formulation and study conditions; it does not demonstrate Cavinova permeability, safety or efficacy.",
-  },
-] as const;
+const steps = mechanismStages;
 
 const scienceReferences = ["Topical", "Hyaluronic", "C", "Tone", "B", "P", "A", "K", "D"] as const;
 const comparison = "/images/opportunity/delivery-comparison.webp";
@@ -255,12 +235,7 @@ function Science() {
             </aside>
             <div className="min-w-0">
               <figure className="min-w-0 self-start overflow-hidden rounded-lg border bg-card">
-                <ScienceMechanism
-                  key={step}
-                  step={step}
-                  title={active.title}
-                  description={active.description}
-                />
+                <ApprovedScienceAnimation step={step} />
                 <figcaption className="border-t px-4 py-3 text-xs leading-relaxed text-muted-foreground">
                   Research mechanism illustration · Microbubbles and active ingredients are
                   separate. Not a simulation or demonstration of Cavinova performance.

@@ -1,0 +1,53 @@
+.approved-mechanism {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--blush);
+}
+.approved-mechanism-art {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+.approved-mechanism-frame { position: absolute; inset: 0; overflow: hidden; }
+.approved-mechanism-frame img {
+  position: absolute;
+  width: 400%;
+  max-width: none;
+  height: 300%;
+  left: 0;
+  top: 0;
+  object-fit: fill;
+  transform: translate(calc(var(--frame-x, 0) * -25%), calc(var(--frame-y, 0) * -33.333333%));
+}
+.approved-mechanism-frame[data-frame="1"] { --frame-x: 1; }
+.approved-mechanism-frame[data-frame="2"] { --frame-x: 2; }
+.approved-mechanism-frame[data-frame="3"] { --frame-x: 3; }
+.approved-mechanism-frame[data-frame="4"] { --frame-y: 1; }
+.approved-mechanism-frame[data-frame="5"] { --frame-x: 1; --frame-y: 1; }
+.approved-mechanism-frame[data-frame="6"] { --frame-x: 2; --frame-y: 1; }
+.approved-mechanism-frame[data-frame="7"] { --frame-x: 3; --frame-y: 1; }
+.approved-mechanism-frame[data-frame="8"] { --frame-y: 2; }
+.approved-mechanism-frame[data-frame="9"] { --frame-x: 1; --frame-y: 2; }
+.approved-mechanism-frame[data-frame="10"] { --frame-x: 2; --frame-y: 2; }
+.approved-mechanism-frame[data-frame="11"] { --frame-x: 3; --frame-y: 2; }
+.approved-mechanism-motion { position: absolute; right: 0.75rem; top: 0.75rem; background: var(--background); }
+.approved-mechanism-channels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.approved-mechanism-channels path {
+  fill: none;
+  stroke: var(--science-acoustic);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .approved-mechanism-current { animation: mechanism-frame-dissolve 280ms ease-in-out both; }
+  .approved-mechanism[data-motion="playing"] .approved-mechanism-art { animation: mechanism-soft-drift 5s ease-in-out infinite alternate; }
+  .approved-mechanism[data-motion="playing"] .approved-mechanism-channels path { animation: mechanism-channel-glow 2.4s ease-in-out infinite; }
+}
+@keyframes mechanism-frame-dissolve { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mechanism-soft-drift { from { transform: scale(1); } to { transform: scale(1.008); } }
+@keyframes mechanism-channel-glow { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.42; } }
