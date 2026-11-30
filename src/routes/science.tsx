@@ -8,6 +8,7 @@ import { Cite, References } from "@/components/references";
 import { ApprovedScienceAnimation } from "@/components/approved-science-animation";
 import { mechanismStages } from "@/lib/mechanism-animation";
 import microbubblePhoto from "@/assets/iridescent-vesicle-pearl-bubble.png.asset.json";
+import scienceHero from "@/assets/science-iridescent-microbubble-waves.png.asset.json";
 
 export const Route = createFileRoute("/science")({
   staticData: { sitemap: true },
@@ -108,8 +109,8 @@ function Science() {
           </div>
           <figure>
             <img
-              src="/images/home/acoustic-waves.webp"
-              alt="Concept illustration of turquoise sound waves approaching pink microbubbles at the skin surface."
+              src={scienceHero.url}
+              alt="Concept illustration of lavender ultrasound waves approaching an iridescent microbubble, with turquoise ingredient particles above peach skin structures."
               width={1672}
               height={941}
               className="w-full rounded-lg border shadow-soft"
