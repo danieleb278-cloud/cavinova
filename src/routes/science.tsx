@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 import { ApprovedScienceAnimation } from "@/components/approved-science-animation";
 import { mechanismStages } from "@/lib/mechanism-animation";
-import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
+import microbubblePhoto from "@/assets/iridescent-vesicle-pearl-bubble.png.asset.json";
 
 export const Route = createFileRoute("/science")({
   staticData: { sitemap: true },
@@ -198,14 +198,14 @@ function Science() {
               <figure className="mt-4">
                 <img
                   src={microbubblePhoto.url}
-                  alt="Existing concept visualization of translucent microbubbles suspended in serum, not a structural cutaway."
+                  alt="Illustrative iridescent microbubble with a pearl-like pink shell on a peach serum surface."
                   width={1536}
                   height={1024}
                   className="h-auto w-full rounded-md"
                   loading="lazy"
                 />
                 <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Existing generated concept visual · Not microscopy or an anatomical cutaway
+                  Concept illustration · Not microscopy or an anatomical cutaway
                 </figcaption>
               </figure>
               <dl className="mt-4 space-y-3 text-sm leading-relaxed">
