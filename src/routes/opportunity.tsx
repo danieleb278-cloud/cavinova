@@ -15,7 +15,7 @@ export const Route = createFileRoute("/opportunity")({
   head: () =>
     seo(
       "For Professionals — Cavinova",
-      "Explore Cavinova’s proposed integrated professional facial, original starter package, separate home-care plan and adjustable service economics.",
+      "Explore Cavinova’s delivery-focused professional facial concept, proposed starter package, separate home-care plan and adjustable service economics.",
     ),
   component: Opportunity,
 });
@@ -128,13 +128,22 @@ function Opportunity() {
         <Section>
           <Eyebrow>For professionals</Eyebrow>
           <h1 className="mt-4 max-w-5xl text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
-            A signature facial. A considered addition.
+            A signature facial. A new focus on delivery.
           </h1>
           <div className="mt-5 max-w-3xl space-y-3 text-lg leading-relaxed text-muted-foreground">
             <p>
-              One integrated treatment brings acoustically responsive microbubbles, ultrasound and a
-              targeted serum together. The initial professional focus is independent spas in New
-              Jersey and the surrounding region.
+              Your clients already care about what goes into their skincare. Cavinova explores the
+              next question: how it is delivered. Our proposed signature facial uses acoustically
+              responsive microbubbles with ultrasound and targeted serum to investigate a
+              delivery-focused professional experience.
+            </p>
+            <p>
+              Ingredients remain central to the treatment concept. The protective skin barrier can
+              limit topical ingredient transport, which also depends on the ingredient, formulation
+              and skin conditions.
+              <Cite ids={["A"]} /> This is not a claim that conventional facials fail or that
+              delivery alone determines results. The initial professional focus is independent spas
+              in New Jersey and the surrounding region.
             </p>
             <p>
               Cavinova is a proposed, pre-commercial system. Workflow, compatibility, tolerability,
@@ -279,7 +288,8 @@ function Opportunity() {
           </div>
           <div className="mt-8 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
             <p>
-              Published lab studies inform Cavinova’s approach to ultrasound and microbubbles.
+              Delivery innovation is the goal; the coordinated workflow is how we propose to explore
+              it. Published lab studies inform Cavinova’s approach to ultrasound and microbubbles.
               <Cite ids={["C", "P"]} /> Cavinova's formulation and proposed system still need
               testing.
             </p>

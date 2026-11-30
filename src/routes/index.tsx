@@ -11,8 +11,8 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Cavinova — Beyond the Surface",
-      "A professional skincare concept bringing acoustically responsive microbubbles, ultrasound and targeted serum together in one integrated facial.",
+      "Cavinova — The Science of Skincare Delivery",
+      "From ingredient discovery to delivery innovation: Cavinova explores acoustically responsive microbubbles for a proposed professional skincare treatment.",
     ),
   component: Home,
 });
@@ -32,15 +32,13 @@ function Home() {
             alt="Cavinova — Advanced Acoustic Aesthetics"
             className="mb-10 h-auto w-52 sm:w-64"
           />
-          <Eyebrow>Microbubble-centered skincare · In development</Eyebrow>
-          <h1 className="mt-5 text-6xl leading-none sm:text-7xl lg:text-8xl">
-            Beyond
-            <br />
-            the surface.
+          <Eyebrow>The science of delivery · In development</Eyebrow>
+          <h1 className="mt-5 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
+            It’s not just what you apply. It’s how you deliver it.
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed">
-            A new way to think about professional skincare. Cavinova explores acoustically
-            responsive microbubbles, ultrasound and targeted serum in one integrated facial.
+            For decades, skincare has searched for the next breakthrough ingredient. We’re exploring
+            a different frontier: the science of delivery.
           </p>
           <Button asChild className="mt-8 min-h-12 px-6">
             <Link to="/platform">
@@ -55,26 +53,32 @@ function Home() {
       <Section>
         <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
           <div>
-            <Eyebrow>Science in harmony with skin</Eyebrow>
+            <Eyebrow>Our brand thesis</Eyebrow>
             <h2 className="mt-4 text-4xl sm:text-5xl">
-              Small bubbles.
-              <br />A considered ambition.
+              The next breakthrough in skincare isn’t an ingredient. It’s delivery.
             </h2>
           </div>
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              Skincare has long looked to ingredient discovery for its next chapter. Ingredients
+              still matter. Cavinova’s thesis is to explore how thoughtfully formulated skincare is
+              delivered—not to replace the search for effective ingredients.
+            </p>
             <p>
               The skin’s outer barrier protects us—and limits the passage of many topical
               ingredients. Delivery depends on the ingredient, formulation and skin conditions.
               <Cite ids={["A"]} />
             </p>
             <p>
-              Under suitable acoustic conditions, microbubbles can respond to ultrasound. Published
-              laboratory research informs our hypothesis: a carefully coordinated formulation and
-              device could support topical ingredient delivery.
+              Cavinova proposes acoustically responsive microbubbles used with ultrasound and
+              targeted serum. Under suitable acoustic conditions, microbubbles can respond to
+              ultrasound. Published laboratory research informs our delivery hypothesis.
               <Cite ids={["P"]} />
             </p>
             <p className="text-sm">
-              Cavinova-specific delivery, safety and cosmetic performance remain unestablished.
+              This is a brand thesis, not proven superiority. Conventional skincare can provide
+              benefits; delivery alone does not determine efficacy. Cavinova-specific delivery,
+              safety and cosmetic performance remain unestablished.
             </p>
             <Button asChild variant="link" className="px-0">
               <Link to="/science">
@@ -131,8 +135,8 @@ function Home() {
             <Eyebrow>For investors</Eyebrow>
             <h2 className="mt-4 text-3xl">An idea with a disciplined path forward.</h2>
             <p className="mt-4 text-muted-foreground">
-              Review the development thesis, independent-spa-first strategy and conditional 60-month
-              roadmap.
+              Explore delivery-platform potential across formulations, subject to validation,
+              alongside the independent-spa-first strategy and conditional 60-month roadmap.
             </p>
             <Button asChild variant="link" className="mt-4 px-0">
               <Link to="/investors">

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/science")({
   head: () =>
     seo(
       "Our Science — Cavinova",
-      "Explore published research on ultrasound-assisted ingredient delivery and its potential for professional skincare.",
+      "Explore the protective skin barrier, ingredient and formulation considerations, and research informing Cavinova’s proposed microbubble-assisted delivery approach.",
     ),
   component: Science,
 });
@@ -99,26 +99,33 @@ function Science() {
       <div className="bg-hero">
         <Section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
-            <Eyebrow>The science behind Cavinova</Eyebrow>
+            <Eyebrow>From ingredient discovery to delivery innovation</Eyebrow>
             <h1 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
               The science beneath the surface.
             </h1>
             <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
               <p>
-                Skincare ingredients have come a long way. But getting them into the skin remains
-                one of formulation science’s biggest challenges.
+                Skincare’s search for breakthrough ingredients remains important. Cavinova asks a
+                complementary question: how might the science of delivery help us make thoughtful
+                use of those ingredients?
               </p>
               <p>
-                Research has shown that many conventional topical formulations deliver only a small
-                fraction of their applied ingredients into the skin.
-                <Cite ids={["Topical"]} order={scienceReferences} />
+                The skin’s outer barrier protects against external substances and can limit the
+                passage of topical ingredients. Transport depends on molecular properties,
+                formulation and skin conditions—not simply on how a product is applied.
+                <Cite ids={["A", "K"]} order={scienceReferences} />
               </p>
               <p>
                 Independent studies investigate how ultrasound and responsive microbubbles can
-                influence skin permeability under specific conditions. Cavinova’s integrated
-                treatment is a proposed application of those principles, not a clinically proven
-                product.
+                influence skin permeability under specific conditions. Cavinova’s proposed
+                acoustically responsive microbubble approach explores those principles as a delivery
+                strategy, not a clinically proven product.
                 <Cite ids={["Hyaluronic", "C"]} order={scienceReferences} />
+              </p>
+              <p>
+                Ingredients still matter, and conventional skincare can provide benefits. Delivery
+                is one factor in efficacy, not its sole determinant; our delivery-first brand thesis
+                is not evidence of superiority.
               </p>
             </div>
             <Button asChild className="mt-6 min-h-11 rounded-full text-base">

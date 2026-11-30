@@ -8,7 +8,7 @@ export const Route = createFileRoute("/investors")({
   head: () =>
     seo(
       "For Investors — Cavinova Venture & Development Plan",
-      "Cavinova’s proposed revenue streams, regional spa entry, planned opening capital and conditional 60-month commercial roadmap.",
+      "Cavinova’s delivery-platform thesis across formulations, subject to validation, with proposed revenue streams, regional entry and a conditional development roadmap.",
     ),
   component: Investors,
 });
@@ -24,14 +24,26 @@ function Investors() {
       <Section>
         <Eyebrow>For investors · Planning, not performance</Eyebrow>
         <h1 className="mt-6 max-w-4xl text-5xl leading-tight sm:text-6xl">
-          A beauty-tech thesis.
+          A delivery-platform thesis.
           <br />A disciplined path to proof.
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-          Cavinova explores a professional skincare platform built around responsive microbubbles,
-          ultrasound and targeted formulations. The thesis is to pair an integrated signature facial
-          with a continuing professional and home-care relationship—not to claim results before they
-          are established.
+          Skincare has long pursued the next breakthrough ingredient. Cavinova explores a different
+          frontier: delivery innovation. Our investor thesis is the potential for a delivery
+          platform across targeted formulations, subject to formulation-specific and system-level
+          validation—not the mere combination of three components.
+        </p>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+          The proposed approach pairs acoustically responsive microbubbles with ultrasound and
+          professional serum. Ingredients still matter; the protective skin barrier and formulation
+          properties make delivery a research question, not a promise. Compatibility, safety,
+          performance and commercial potential must be evaluated for each configuration before
+          broader platform claims can be made.
+        </p>
+        <p className="mt-5 max-w-3xl text-muted-foreground">
+          “The next breakthrough in skincare isn’t an ingredient. It’s delivery.” is our brand
+          thesis—not proof of scientific superiority, universal compatibility or better results than
+          conventional skincare. Delivery alone does not determine efficacy.
         </p>
         <p className="mt-5 max-w-3xl text-sm text-muted-foreground">
           A pre-commercial Rutgers MBS Capstone venture. All stages, revenue streams and capital

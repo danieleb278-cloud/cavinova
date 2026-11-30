@@ -14,3 +14,9 @@
 - [x] Add realistic editorial skin/serum and translucent-microbubble imagery; identify generated/conceptual imagery
 - [x] Refine the mechanism into a browser-only 3D illustration with existing stages, citations and reduced-motion support
 - [x] Verified desktop/mobile imagery, all four stages, visible 3D motion, reduced-motion stillness, navigation and 55 passing tests; automatic build passed; no publication
+
+## Founder delivery narrative
+
+- [x] Apply exact homepage headline, supporting copy and qualified campaign thesis
+- [x] Carry ingredient discovery, protective barrier and proposed delivery-platform narrative into Science, Professionals and Investors; preserve imagery and financial assumptions
+- [x] Verified all four pages at desktop/mobile widths, exact homepage copy, original image loading, unique metadata, mobile navigation and science stages; 55 tests passed and automatic build passed; no publication
