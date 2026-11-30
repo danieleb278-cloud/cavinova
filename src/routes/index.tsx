@@ -135,12 +135,12 @@ function Home() {
             <Eyebrow>For investors</Eyebrow>
             <h2 className="mt-4 text-3xl">A platform built for growth</h2>
             <p className="mt-4 text-muted-foreground">
-              Review the business model, regional market entry and 60-month development plan. Growth
-              depends on validation and demand.
+              Explore the delivery-led opportunity, professional aesthetic market and planned
+              equipment, recurring supplies and wholesale home-care model.
             </p>
             <Button asChild variant="link" className="mt-4 px-0">
               <Link to="/investors">
-                See the business plan <ArrowRight aria-hidden />
+                Explore the investor opportunity <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>

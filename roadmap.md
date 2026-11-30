@@ -49,3 +49,10 @@
 - [x] Refine existing investor page and prominent desktop/mobile investor navigation; preserve planning figures
 - [x] Selectively refresh weaker spa imagery while retaining strong photography and original product assets
 - [x] Verified nine pages at 1440px/390px/320px, exact brand tokens, original images, quiz, lightbox, science, calculator and investor navigation/inquiry destination; 62 tests pass; no publication
+
+## Targeted public investor editorial revision
+
+- [x] Preserve homepage bubble hero/copy, original assets, current design and science content
+- [x] Rewrite investor opportunity, company-estimated market, proposed revenue/outreach/retention model and materials CTA; remove detailed public plans
+- [x] Redirect legacy Development to Science and exclude it from public sitemap; refresh only the related homepage investor teaser
+- [x] Verified investor page and materials CTA at 1440px/390px/320px, permanent Science redirect, sitemap exclusion, preserved homepage imagery/copy and science stage 4; 65 regression tests pass, automatic build OK; unpublished

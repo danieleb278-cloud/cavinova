@@ -11,13 +11,17 @@ describe("Cavinova public sitemap", () => {
       "/",
       "/collections",
       "/contact",
-      "/development",
       "/investors",
       "/opportunity",
       "/platform",
       "/science",
       "/team",
     ]);
+  });
+
+  it("excludes the retired Development page from public discovery", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(sitemapStaticPaths(router)).not.toContain("/development");
   });
 
   it("uses the published origin without invented content-change dates", () => {

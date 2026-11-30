@@ -14,7 +14,7 @@
 ## Rules
 
 - Scientific citations use shared reference metadata and reusable inline/page reference components so links stay consistent across pages.
-- Public development priorities come from one shared list so Home and Development stay consistent; Opportunity and Development remain separate public routes with inline cross-links and explicit sitemap inclusion.
+- The legacy Development URL permanently redirects to Science and is excluded from the sitemap; detailed development plans are not a public page.
 - Opportunity scenario inputs and derived equipment-location counts live in one shared module with numerical regression tests so public planning arithmetic cannot drift or inherit retired funnel inputs.
 - Contact display labels map to existing stored category values so public wording can change without weakening database validation.
 - The public sitemap uses the shared router-derived inventory with explicit staticData.sitemap decisions; omit lastmod without authoritative page-specific timestamps so future routes stay accurate.
@@ -25,11 +25,12 @@
 - The shared research visual inventory supplies reviewed Opportunity, Development and Product Concept artwork; Product Concept inline previews and lightboxes use the same reviewed asset to exclude misleading embedded claims while retaining original stored assets.
 
 - Preserve legacy public URLs for the renamed navigation sections; collections and investors have dedicated leaf routes so existing links keep working.
-- Public venture planning uses `venture-plans` as the shared source for capital, roadmap and five-family inventory; numerical tests prevent inconsistent plans across pages.
+- Public formulation inventory uses `venture-plans`; capital and roadmap exports are archival planning data and must not feed public pages.
+- Investor market estimates live in `investor-opportunity` with a numerical regression test, separate from archival plans and professional calculator assumptions, to prevent public planning drift.
 - The public calculator uses `professional-economics`, with unknown costs left null until supplied by the visitor; legacy market/economics modules are archival and must not feed public calculations.
 - Keep the serum-preference quiz on Collections and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.
 
-- Load the Three.js science scene dynamically after hydration, with a photographic fallback and reduced-motion support; WebGL must never execute during SSR or prevent access to stage explanations.
+- Load the Three.js science scene dynamically after hydration through `createClientOnlyFn`, with a photographic fallback and reduced-motion support; the explicit client boundary keeps WebGL out of server bundles.
 
 - Keep serum suggestion votes in `serum-preferences`, with routine context separate from concern/finish choices and no efficacy percentages; regression tests protect suggestion and tie behavior.
 

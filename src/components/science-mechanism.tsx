@@ -1,5 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { createClientOnlyFn } from "@tanstack/react-start";
 import macro from "@/assets/microbubble-editorial.png.asset.json";
+
+const loadScienceScene = createClientOnlyFn(() => import("./science-scene.client"));
 
 export function ScienceMechanism({
   step,
@@ -25,7 +28,7 @@ export function ScienceMechanism({
       setFailed(true);
     };
     element.addEventListener("webglcontextlost", lost, true);
-    import("./science-scene.client")
+    loadScienceScene()
       .then(({ mountScienceScene }) => {
         if (cancelled) return;
         try {
