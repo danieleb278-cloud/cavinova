@@ -28,8 +28,9 @@ export function ConceptBanner() {
   return (
     <div className="bg-secondary text-secondary-foreground">
       <p className="mx-auto max-w-7xl px-4 py-2 text-center text-xs leading-relaxed">
-        Cavinova is a Rutgers University MBS Capstone venture concept. Products are currently in
-        development and are not commercially available.
+        Cavinova is an academic commercialization project developed for the Rutgers University Master
+        of Business and Science Capstone program. The underlying intellectual property is not owned
+        by Cavinova or its team.
       </p>
     </div>
   );
@@ -110,11 +111,13 @@ export function Footer() {
             ))}
           </div>
           <p className="border-t pt-4 text-xs leading-relaxed">
-            Cavinova is a conceptual venture developed as part of the Rutgers University Master of
-            Business and Science Capstone program. Product designs, treatment protocols, software
-            features and commercial offerings represent proposed concepts. Product-specific safety,
-            efficacy and performance have not been established. Products are not currently available
-            for purchase.
+            Cavinova is a conceptual business venture created for academic purposes as part of the Rutgers
+            University Master of Business and Science Capstone program. This project explores the
+            potential commercialization of existing intellectual property that is not owned by the
+            Cavinova team. All products, services, designs, software interfaces and commercial
+            offerings presented are conceptual and are not commercially available. Product-specific
+            safety, efficacy and performance have not been established. This website does not
+            constitute an offer to sell products or solicit investment.
           </p>
           <p className="text-xs">
             © {new Date().getFullYear()} Cavinova (conceptual) · New Jersey, USA

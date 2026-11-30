@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Cavinova explores skincare delivery through responsive microbubbles, ultrasound and targeted serums. A Rutgers MBS Capstone venture concept in development.",
+          "Cavinova is a Rutgers MBS academic commercialization project exploring a conceptual skincare venture based on existing intellectual property not owned by the team.",
       },
     ],
     links: [

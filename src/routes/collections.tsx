@@ -142,8 +142,8 @@ function SerumMatch() {
                 {routine === 0
                   ? "Explore the professional facial options."
                   : routine === 1
-                    ? "Home-care serums use separate formulas for everyday topical use."
-                    : "Professional and home-care formulas are developed separately for their intended use."}
+                    ? "The home-care concept proposes separate formulas for everyday topical use."
+                    : "Professional and home-care concepts call for separate formulas for their intended use."}
               </p>
             )}
             <p className="mt-4 text-xs italic text-muted-foreground">
@@ -192,8 +192,8 @@ function Collections() {
       <SerumMatch />
       <div className="bg-muted/40">
         <Section>
-          <Eyebrow>Coming next</Eyebrow>
-          <h2 className="mt-3 text-4xl sm:text-5xl">Two more serum families planned</h2>
+          <Eyebrow>Collection expansion concept</Eyebrow>
+          <h2 className="mt-3 text-4xl sm:text-5xl">Two more serum families proposed</h2>
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {serumFamilies
               .filter((f) => f.stage === "future")
@@ -206,7 +206,7 @@ function Collections() {
               ))}
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            Expansion depends on formulation testing; no release dates are set.
+            Any future expansion would require formulation testing.
           </p>
         </Section>
       </div>
@@ -214,12 +214,12 @@ function Collections() {
         <Eyebrow>Cavinova at home</Eyebrow>
         <h2 className="mt-3 text-4xl sm:text-5xl">Skincare for your home routine</h2>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-          Home-care serums and matching moisturizers are being planned as separate formulas for
-          everyday use, inspired by the professional collection’s skincare concerns.
+          The home-care business concept proposes serums and matching moisturizers with separate
+          formulas for everyday use, inspired by the professional collection’s skincare concerns.
         </p>
         <p className="mt-4 max-w-3xl text-muted-foreground">
-          An optional battery-powered booster wand is in development for the home-care serums;
-          compatibility still needs testing.
+          An optional battery-powered booster wand is a proposed home-care concept;
+          compatibility would require testing.
         </p>
         <Button
           asChild

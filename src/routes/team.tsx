@@ -11,7 +11,7 @@ export const Route = createFileRoute("/team")({
   head: () =>
     seo(
       "About Us — Cavinova Capstone Team",
-      "Meet the Rutgers MBS Capstone founders connecting professional beauty experience, formulation science and a question about skincare delivery.",
+      "Meet the Rutgers MBS Capstone project team connecting professional beauty experience, formulation science and a question about skincare delivery.",
     ),
   component: Team,
 });
@@ -42,7 +42,7 @@ function Team() {
     <>
       <PageHero eyebrow="About us" title="Meet the Cavinova team">
         Professional beauty experience meets scientific curiosity in this Rutgers University Master
-        of Business and Science Capstone venture.
+        of Business and Science academic commercialization project.
       </PageHero>
       <Section className="border-b">
         <Eyebrow>Why this project</Eyebrow>
@@ -53,19 +53,20 @@ function Team() {
           connect the science with real treatment-room needs.
         </p>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          The capstone lets us test the idea, challenge assumptions and plan the evidence needed to
-          develop it.
+          The capstone lets us evaluate a business concept, challenge assumptions and identify
+          the evidence a future commercialization effort would need.
         </p>
       </Section>
       <Section className="border-b">
         <Eyebrow>Our stage</Eyebrow>
         <h2 className="mt-3 text-3xl">Where we are today</h2>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">
+          This academic project explores the potential commercialization of existing technology.
           No regulatory approval has been obtained. We do not own or license U.S. Patent Application
           Publication US20250073439A1, associated with inventor John H. Shadduck.
           <Cite ids={["D"]} order={["D"]} />
           {" "}The application is a technical reference, not evidence of Cavinova performance.
-          Founder experience does not imply endorsement or partnership with Rutgers or former employers.
+          Team experience does not imply endorsement or partnership with Rutgers or former employers.
         </p>
       </Section>
       <Section>
@@ -95,8 +96,8 @@ function Team() {
         </div>
       </Section>
       <Section>
-        <Eyebrow>Development support</Eyebrow>
-        <h2 className="mt-3 text-4xl">Planned partnerships</h2>
+        <Eyebrow>Potential commercialization support</Eyebrow>
+        <h2 className="mt-3 text-4xl">Potential partner categories</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-4">
           {[
             [Cog, "Medical-device engineering", "Transducer and handpiece design partners."],
@@ -119,7 +120,7 @@ function Team() {
           })}
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          No partnerships have been formally established.
+          These are partner categories considered in the academic business plan, not established relationships.
         </p>
       </Section>
       <References ids={["D"]} order={["D"]} />

@@ -42,7 +42,7 @@ const steps = [
   {
     title: "Potential Enhanced Delivery",
     description:
-      "Studies suggest these effects can support ingredient transport under specific conditions. Cavinova’s formulation and delivery performance still need testing.",
+      "Studies suggest these effects can support ingredient transport under specific conditions. Cavinova’s proposed formulations and delivery performance have not been tested.",
   },
 ] as const;
 
@@ -178,7 +178,7 @@ function Science() {
           <h2 className="text-balance text-4xl leading-tight sm:text-5xl">
             What the Research Shows
           </h2>
-          <p className="mt-4 text-xl font-medium">Findings that guide our development.</p>
+          <p className="mt-4 text-xl font-medium">Findings that inform our academic concept.</p>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
             Results depend on formulation, bubble properties, skin condition and ultrasound
             settings.
@@ -292,8 +292,8 @@ function Science() {
             A serum designed to respond to ultrasound
           </h2>
           <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
-            The goal is a formulation that responds to ultrasound during application. Testing will
-            assess delivery and cosmetic performance.
+            The concept calls for a formulation that responds to ultrasound during application.
+            Any future implementation would require testing of delivery and cosmetic performance.
           </p>
           <figure className="mt-7">
             <div className="grid gap-4 md:grid-cols-2">

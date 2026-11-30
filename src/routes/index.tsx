@@ -37,7 +37,7 @@ function Home() {
             alt="Cavinova — Advanced Acoustic Aesthetics"
             className="mb-10 h-auto w-52 sm:w-64"
           />
-          <Eyebrow>The science of delivery · In development</Eyebrow>
+          <Eyebrow>The science of delivery · Academic concept</Eyebrow>
           <h1 className="mt-5 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
             Beyond the surface
           </h1>
@@ -76,9 +76,9 @@ function Home() {
                 <Cite ids={["A", "K"]} order={homeReferences} />
               </p>
               <p>
-                Our approach combines serum with acoustically responsive microbubbles and
+                Our proposed approach combines serum with acoustically responsive microbubbles and
                 ultrasound. Under suitable conditions, ultrasound makes the bubbles move—a response
-                we’re investigating for topical ingredient delivery.
+                we’re reviewing in published research on topical ingredient delivery.
                 <Cite ids={["P"]} order={homeReferences} />
               </p>
               <Button asChild variant="link" className="px-0">
@@ -136,11 +136,11 @@ function Home() {
             <h2 className="mt-4 text-3xl">A platform built for growth</h2>
             <p className="mt-4 text-muted-foreground">
               Explore the delivery-led opportunity, professional aesthetic market and planned
-              equipment, recurring supplies and wholesale home-care model.
+              equipment, recurring supplies and wholesale home-care business concept.
             </p>
             <Button asChild variant="link" className="mt-4 px-0">
               <Link to="/investors">
-                Explore the investor opportunity <ArrowRight aria-hidden />
+                Explore the commercialization opportunity <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>

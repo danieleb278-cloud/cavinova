@@ -21,13 +21,13 @@ const features = [
   },
   {
     title: "Ultrasound activation",
-    body: "Small outlets at the edge of the flat ultrasound plate are designed to dispense the prepared serum mixture during application. Ultrasound activation and serum delivery come together in the handpiece; dispensing still needs testing.",
+    body: "Small outlets at the edge of the flat ultrasound plate are designed to dispense the prepared serum mixture during application. Ultrasound activation and serum delivery come together in the handpiece; dispensing would require testing.",
     src: "/images/platform/rear-vial-dispensing.png",
     alt: "Original Cavinova rear-reservoir handpiece and dispensing concept",
   },
   {
     title: "Touchscreen controls",
-    body: "Select a serum option and guided treatment settings on the touchscreen. The planned service is 30 minutes; operating settings still need validation.",
+    body: "Select a serum option and guided treatment settings on the touchscreen. The concept assumes a 30-minute service; operating settings would require validation.",
     src: "/images/platform/rear-vial-system.png",
     alt: "Original Cavinova touchscreen system, handpiece and serum packaging concept",
   },

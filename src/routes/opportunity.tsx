@@ -16,7 +16,7 @@ export const Route = createFileRoute("/opportunity")({
   head: () =>
     seo(
       "For Professionals — Cavinova",
-      "See Cavinova’s facial workflow, starter package and home-care plans, and calculate service revenue using your own operating costs.",
+      "Explore Cavinova’s conceptual facial workflow, proposed starter package and home-care business model, with an illustrative service-economics calculator.",
     ),
   component: Opportunity,
 });
@@ -138,8 +138,8 @@ function Opportunity() {
               steps, staff workflow, restocking plans and service economics.
             </p>
             <p>
-              The planned first market is independent spas in New Jersey and nearby areas. Three
-              serum options customize one facial.
+              The academic business concept considers independent spas in New Jersey and nearby areas.
+              Three proposed serum options would customize one facial.
             </p>
           </div>
           <Button asChild className="mt-6 min-h-11 rounded-md">
@@ -169,7 +169,7 @@ function Opportunity() {
         >
           <p>
             From traditional facials to advanced aesthetic services, spas have more options than
-            ever. Cavinova is developing a signature facial centered on targeted skincare
+            ever. The Cavinova concept proposes a signature facial centered on targeted skincare
             ingredients clients already know.
           </p>
         </Heading>
@@ -278,11 +278,11 @@ function Opportunity() {
           <p>
             Pair a home-care serum with its companion moisturizer. The planned starting families are
             Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, with Texture &amp;
-            Polish and premium Glass Skin to follow. Home-care formulas are developed separately
+            Polish and premium Glass Skin to follow. The home-care concept calls for separate formulas
             from the professional acoustic serums.
           </p>
           <p>
-            The retail plan gives spas a matching routine to recommend at checkout, connecting the
+            The proposed retail model would give spas a matching routine to recommend, connecting the
             facial with everyday skincare.
           </p>
         </Heading>
@@ -321,14 +321,14 @@ function Opportunity() {
           </figure>
           <div className="p-5 sm:p-6">
             <p className="inline-flex items-center gap-2 rounded-md border bg-secondary/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
-              <FlaskConical aria-hidden className="size-3.5" /> In development
+              <FlaskConical aria-hidden className="size-3.5" /> Proposed concept
             </p>
             <h3 className="mt-3 font-serif text-xl font-semibold leading-snug">
               Take-home booster wand
             </h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
-              We’re developing an optional, battery-powered booster pen designed for use with
-              Cavinova’s take-home serums.
+              The business concept includes an optional, battery-powered booster pen for potential use
+              with proposed Cavinova home-care serums.
             </p>
           </div>
         </aside>
@@ -339,12 +339,12 @@ function Opportunity() {
           <div className="pt-8">
             <Eyebrow>Professional Starter Package</Eyebrow>
             <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
-              Try all three serums before stocking up.
+              A proposed introduction to all three serums.
             </h2>
             <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">
-              The planned starter package includes the professional system, one trial bottle each of
+              The conceptual starter package would include the professional system, one trial bottle each of
               Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, plus nine
-              individually packaged microbubble doses. It’s designed to let your team try each serum
+              individually packaged microbubble doses. The proposed bundle would let a future provider evaluate each serum
               before choosing full-size stock.
             </p>
           </div>
@@ -358,8 +358,8 @@ function Opportunity() {
             <div>
               <h3 className="text-base font-semibold">Easy to restock</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Online reordering, refill bundles and optional scheduled shipments are planned for
-                serums and treatment supplies. Terms are still being developed.
+                The business plan proposes online reordering, refill bundles and optional scheduled
+                shipments for serums and treatment supplies.
               </p>
             </div>
             <div>
@@ -382,7 +382,7 @@ function Opportunity() {
       <Section>
         <Heading eyebrow="Professional planning tool" title="Calculate your service economics">
           <p>
-            Start with the proposed $129, 30-minute facial and 25 monthly treatments at a mature
+            Start with the proposed $129, 30-minute facial and 25 monthly treatments at a hypothetical mature
             location. Adjust the inputs for your spa. This is a planning scenario, not a price quote
             or volume forecast.
           </p>
@@ -398,8 +398,8 @@ function Opportunity() {
         <div className="border-t pt-8">
           <Heading eyebrow="Investors &amp; partners" title="Let’s talk about your business">
             <p>
-              Contact the team about investment interest, business partnerships or professional
-              feedback.
+              Contact the capstone team about academic business-plan materials, commercialization
+              analysis or professional feedback.
             </p>
           </Heading>
           <div className="mt-6 flex flex-wrap gap-3">

@@ -63,3 +63,9 @@
 - [x] Apply exact homepage-only notice and shared footer; streamline generic body caveats, retain local IP/research qualifications and add subtle rendering/treatment/interface captions
 - [x] Verified all eight content pages at 1440px/390px: exact notices/footer, citation targets and expandable references, images, metadata and width; science stage 4, lightbox, mobile navigation and investor CTA pass; 66 tests pass and automatic build OK; unpublished
 - No supporting analysis for the 35,500 company market estimate was available in the project; retain the company-estimate label without fabricating an analysis link.
+
+## Academic commercialization correction
+
+- [x] Replace homepage notice and every-page footer with exact academic/IP/no-solicitation wording
+- [x] Audit public copy and metadata; reframe active development and provider relationships as concepts, label market count a team estimate, change materials inquiry to academic project materials; preserve design, citations, imagery and financial inputs
+- [x] Verified all eight content pages at 1440px/390px: exact notice/footer, corrected copy, references, metadata, images and no overflow; live navigation, science stage 4, lightbox and project-materials CTA pass; 66 tests pass and automatic build OK; unpublished

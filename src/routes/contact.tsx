@@ -14,7 +14,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     seo(
       "Contact — Cavinova",
-      "Connect with Cavinova about investment interest, strategic partnerships, research, or professional skincare.",
+      "Contact the Cavinova capstone team about academic project materials, commercialization analysis, research, or professional feedback.",
     ),
   component: Contact,
 });
@@ -22,9 +22,9 @@ export const Route = createFileRoute("/contact")({
 const EMAIL = "contact.cavinova@gmail.com";
 // Store categories accepted by the existing submission policy and preserve the selected topic in the message.
 const categories = [
-  { label: "Investor information", stored: "General Information" },
-  { label: "Strategic partnership", stored: "Technology & Licensing Discussion" },
-  { label: "Research collaboration", stored: "Academic / Capstone Inquiry" },
+  { label: "Academic project materials", stored: "General Information" },
+  { label: "Commercialization discussion", stored: "Technology & Licensing Discussion" },
+  { label: "Research discussion", stored: "Academic / Capstone Inquiry" },
   { label: "Professional skincare", stored: "Aesthetic Provider Feedback" },
   { label: "General question", stored: "General Information" },
 ] as const;
@@ -85,7 +85,7 @@ function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact" title="Get in touch">
-        Ask about the facial concept, research, business plan or professional opportunities. Choose
+        Ask about the academic facial concept, research or business plan. Choose
         a topic and send the team a message.
       </PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
