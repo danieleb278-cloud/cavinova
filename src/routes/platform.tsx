@@ -1,171 +1,104 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { Eyebrow, Section, PageHero, seo } from "@/components/site";
+import { ArrowRight, Check } from "lucide-react";
+import { Eyebrow, Section, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
-import { ImageLightbox } from "@/components/image-lightbox";
-import { serumFamilies } from "@/lib/venture-plans";
+import { ProductImageSlot } from "@/components/product-image-slot";
+import { productReservoirs, productSerums } from "@/lib/products-presentation";
 import { SerumMatch } from "@/components/serum-match";
+
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
-  head: () =>
-    seo(
-      "Products — Cavinova Device and Skincare Collections",
-      "Explore the original Cavinova device concept, professional serum families and separate retail home-care collection for professional aesthetic providers.",
-    ),
+  head: () => seo("Products — The Cavinova System", "Explore the Cavinova system concept, proposed ultrasound controls, microbubble consumables, three professional serum families and distinct home skincare collections."),
   component: Platform,
 });
-const features = [
-  {
-    title: "Prepare the serum",
-    body: "Measure the selected serum into the reservoir, add the microbubble dose and mix just before the facial. The proposed reservoir screws into the rear of the handpiece.",
-    src: "/images/platform/reservoirs-and-serums.png",
-    alt: "Original Cavinova reservoir and three serum bottle concept rendering",
-  },
-  {
-    title: "Ultrasound activation",
-    body: "Small outlets at the edge of the flat ultrasound plate are designed to dispense the prepared serum mixture during application. Ultrasound activation and serum delivery come together in the handpiece; dispensing would require testing.",
-    src: "/images/platform/rear-vial-dispensing.png",
-    alt: "Original Cavinova rear-reservoir handpiece and dispensing concept",
-  },
-  {
-    title: "Touchscreen controls",
-    body: "The conceptual touchscreen offers serum and 30- or 60-minute duration selection, preset acoustic settings, automatic shutoff and a single start/pause control. Operating settings would require validation.",
-    src: "/images/platform/rear-vial-system.png",
-    alt: "Original Cavinova touchscreen system, handpiece and serum packaging concept",
-  },
+
+const controls = [
+  "Integrated serum dispensing",
+  "Touchscreen serum and duration selection with automatic setting selection",
+  "Start/pause control",
+  "Automatic shutoff",
 ];
+
 function Platform() {
   return (
-    <>
-      <PageHero eyebrow="Products" title="One system. Your skincare focus.">
-        Explore the proposed device, professional serum families and separate retail home-care
-        collection for professional aesthetic providers. One conceptual system would accommodate
-        interchangeable professional serum choices—not a separate machine for each family.
-      </PageHero>
-      <Section>
-        <Eyebrow>The professional device</Eyebrow>
-        <h2 className="mb-6 mt-3 text-4xl">The Cavinova treatment system</h2>
-        <figure>
-          <ImageLightbox
-            src="/images/platform/rear-vial-system.png"
-            title="Original Cavinova professional system concept rendering"
-          />
-          <figcaption className="mt-3 text-xs text-muted-foreground">
-            Conceptual product rendering · Illustrative touchscreen interface
-          </figcaption>
-        </figure>
-      </Section>
-      <div className="bg-blush">
-        <Section>
-          <Eyebrow>The facial</Eyebrow>
-          <h2 className="mt-3 text-4xl sm:text-5xl">How it works</h2>
-          <div className="mt-10 divide-y">
-            {features.map((f, i) => (
-              <article
-                key={f.title}
-                className={`grid items-center gap-8 py-8 ${i < 2 ? "md:grid-cols-2" : "max-w-3xl"}`}
-              >
-                {i < 2 && (
-                  <figure className={i % 2 ? "md:order-2" : ""}>
-                    <ImageLightbox src={f.src} title={f.alt} />
-                    <figcaption className="mt-3 text-xs text-muted-foreground">
-                      Conceptual product rendering · Proposed facial workflow
-                    </figcaption>
-                  </figure>
-                )}
-                <div>
-                  <Eyebrow>0{i + 1} · Proposed workflow</Eyebrow>
-                  <h3 className="mt-3 text-3xl">{f.title}</h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{f.body}</p>
-                </div>
-              </article>
-            ))}
+    <div className="products-page">
+      <div className="products-band products-band-blush">
+        <Section className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
+          <div className="min-w-0">
+            <Eyebrow>The Cavinova System</Eyebrow>
+            <h1 className="mt-3 text-4xl leading-tight sm:text-5xl xl:text-6xl">One system. Endless possibilities.</h1>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Intelligent ultrasound, acoustic-responsive microbubbles and targeted professional formulations, brought together in one personalized facial experience.</p>
+            <p className="mt-4 text-xs text-muted-foreground">Proposed system and formulation concepts · Not commercially available</p>
           </div>
+          <ProductImageSlot label="Combined Cavinova system" />
         </Section>
       </div>
-      <Section>
-        <Eyebrow>Serum options</Eyebrow>
-        <h2 className="mt-3 text-4xl sm:text-5xl">Choose your serum</h2>
-        <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-          Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone focus on moisture,
-          fine lines and uneven-looking tone. These are formulation goals within one facial, not
-          proven benefits. The same proposed device and handpiece would be used with each serum
-          choice, prepared separately for the selected facial.
-        </p>
-        <div className="mt-8 grid gap-7 md:grid-cols-3">
-          {serumFamilies.filter((family) => family.stage === "initial").map((family) => (
-            <article key={family.name} className="border-b pb-6">
-              {"image" in family && <figure>
-                <ImageLightbox src={family.image} title={`Original Cavinova ${family.name} professional serum concept`} />
-                <figcaption className="mt-3 text-xs text-muted-foreground">Conceptual professional serum packaging</figcaption>
-              </figure>}
-              <p className="mt-5 text-xs text-muted-foreground">{family.category}</p>
-              <h3 className="mt-2 text-2xl">{family.name}</h3>
-              <p className="mt-3 text-muted-foreground">{family.focus}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Button asChild>
-            <Link to="/platform" hash="serum-match">
-              Find your serum <ArrowRight aria-hidden />
-            </Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/opportunity" hash="innovation">
-              Explore the professional workflow
-            </Link>
-          </Button>
-        </div>
-      </Section>
-      <SerumMatch />
-      <div className="bg-blush">
-        <Section>
-          <Eyebrow>Collection expansion concept</Eyebrow>
-          <h2 className="mt-3 text-4xl sm:text-5xl">Two more serum families proposed</h2>
-          <div className="mt-8 grid gap-8 sm:grid-cols-2">
-            {serumFamilies
-              .filter((f) => f.stage === "future")
-              .map((f) => (
-                <div key={f.name} className="border-t border-rose pt-5">
-                  <Eyebrow>{f.category} · Future concept</Eyebrow>
-                  <h3 className="mt-3 text-3xl">{f.name}</h3>
-                  <p className="mt-3 text-muted-foreground">{f.focus}</p>
+
+      <div className="products-band products-band-champagne">
+        <Section className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
+          <div className="grid min-w-0 grid-cols-2 gap-3">
+            <ProductImageSlot label="Ultrasound handpiece" compact />
+            <ProductImageSlot label="Touchscreen console" compact />
+          </div>
+          <div className="min-w-0">
+            <Eyebrow>Intelligent by design</Eyebrow>
+            <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Technology designed around the treatment.</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">The Cavinova system concept pairs an ergonomic ultrasound handpiece with intelligent touchscreen controls, making personalization part of the treatment experience.</p>
+            <h3 className="mt-5 font-sans text-sm font-semibold">Proposed features</h3>
+            <p className="mt-3 text-sm font-semibold">Interchangeable snap-in reservoirs</p>
+            <dl className="mt-2 grid grid-cols-2 gap-3 border-y py-3">
+              {productReservoirs.map(({ durationMinutes, volumeMl, capacityMl }) => (
+                <div key={durationMinutes}>
+                  <dt className="font-serif text-2xl">{durationMinutes} minutes</dt>
+                  <dd className="mt-1 text-xs text-muted-foreground">{volumeMl} mL fill · {capacityMl} mL capacity</dd>
                 </div>
               ))}
+            </dl>
+            <ul className="mt-3 space-y-2">
+              {controls.map((feature) => <li key={feature} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-1 size-4 shrink-0 text-teal-deep" aria-hidden="true" />{feature}</li>)}
+            </ul>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Any future expansion would require formulation testing.
-          </p>
         </Section>
       </div>
-      <div className="bg-blush">
+
+      <div className="products-band products-band-aqua">
+        <Section className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
+          <div className="min-w-0">
+            <Eyebrow>Microbubble consumables</Eyebrow>
+            <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Small bubbles. Precisely portioned.</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Our concept pairs targeted professional serums with a preportioned freeze-dried microbubble dose, designed to be mixed before treatment.</p>
+            <Button asChild variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left"><Link to="/science">Explore the microbubble mechanism <ArrowRight aria-hidden="true" /></Link></Button>
+          </div>
+          <ProductImageSlot label="Preportioned microbubble blister" />
+        </Section>
+      </div>
+
+      <div className="products-band products-band-blush">
         <Section>
-          <Eyebrow>Separate retail home-care collection</Eyebrow>
-          <h2 className="mt-3 text-4xl">Skincare beyond the treatment room</h2>
-          <p className="mt-5 max-w-3xl text-muted-foreground">The retail concept pairs home-care serums with matching moisturizers. These would use separate everyday topical formulas, not the professional acoustic formulations.</p>
-          <div className="mt-8 grid gap-7 md:grid-cols-3">
-            {serumFamilies.filter((family) => family.stage === "initial").map((family) => (
-              <article key={family.name} className="border-t pt-5">
-                <h3 className="text-2xl">{family.name}</h3>
-                <p className="mt-3 text-muted-foreground">Proposed home-care serum and companion moisturizer</p>
-              </article>
-            ))}
+          <div className="grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
+            <div><Eyebrow>Professional skincare</Eyebrow><h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Different skin. Different needs.</h2></div>
+            <div><p className="leading-relaxed text-muted-foreground">Three targeted professional serum families, each designed around a primary skincare concern while supporting a personalized facial experience.</p><p className="mt-3 text-xs text-muted-foreground">Proposed formulation goals · Not demonstrated product benefits</p></div>
           </div>
-          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            The home-care business concept proposes serums and matching moisturizers with separate
-            formulas for everyday use, inspired by the professional collection’s skincare concerns.
-          </p>
-          <p className="mt-4 max-w-3xl text-muted-foreground">
-            An optional battery-powered booster wand is a proposed home-care concept;
-            compatibility would require testing.
-          </p>
-          <Button asChild variant="link" className="mt-5 px-0">
-            <Link to="/opportunity">See the home-care plan <ArrowRight aria-hidden /></Link>
-          </Button>
-          <Button asChild variant="link" className="mt-6 px-0"><Link to="/platform" hash="serum-match">Explore the collection goals <ArrowRight aria-hidden /></Link></Button>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {productSerums.map((family) => <article key={family.name} className="min-w-0"><ProductImageSlot label={`${family.name} professional backbar`} compact /><p className="mt-4 text-xs text-muted-foreground">Professional formulation concept</p><h3 className="mt-2 text-2xl">{family.name}</h3><p className="mt-2 text-sm text-muted-foreground">{family.goal}</p></article>)}
+          </div>
         </Section>
       </div>
-    </>
+
+      <div className="products-band products-band-champagne">
+        <Section>
+          <div className="grid gap-4 md:grid-cols-[1.1fr_0.9fr] md:gap-10">
+            <div><Eyebrow>Cavinova at home</Eyebrow><h2 className="mt-3 text-3xl leading-tight sm:text-4xl">The experience doesn’t end in the treatment room.</h2></div>
+            <p className="leading-relaxed text-muted-foreground">Complementary home skincare collections pair a targeted serum with a moisturizer, extending the personalized skincare ritual beyond the professional facial. Home formulations are distinct from professional treatment formulations.</p>
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {productSerums.map((family) => <article key={family.name} className="min-w-0"><ProductImageSlot label={`${family.name} home collection pair`} compact /><h3 className="mt-4 text-2xl">{family.name}</h3><p className="mt-2 text-sm text-muted-foreground">Targeted home serum + matching moisturizer</p><p className="mt-2 text-xs text-muted-foreground">Separate home formulation concepts</p></article>)}
+          </div>
+        </Section>
+      </div>
+      <div className="products-band products-band-aqua">
+        <SerumMatch compact />
+      </div>
+    </div>
   );
 }

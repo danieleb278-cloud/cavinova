@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Droplet, Waves, Sparkles } from "lucide-react";
 import { Section, Eyebrow } from "@/components/site";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { ProductImageSlot } from "@/components/product-image-slot";
 import { serumPreferenceQuestions as questions, suggestSerumPreferences } from "@/lib/serum-preferences";
 
 const serums = [
@@ -41,7 +44,7 @@ const serums = [
   },
 ] as const;
 
-export function SerumMatch() {
+export function SerumMatch({ compact = false }: { compact?: boolean }) {
   const [answers, setAnswers] = useState<Partial<Record<number, number>>>({});
   const selected = Object.values(answers).filter((answer) => answer !== undefined);
   const suggestions = suggestSerumPreferences(answers);
@@ -49,13 +52,13 @@ export function SerumMatch() {
 
   return (
     <Section className="scroll-mt-24">
-      <div id="serum-match" className="scroll-mt-28 border-y py-8 sm:py-10 lg:py-12">
-        <Eyebrow>Your preferences</Eyebrow>
-        <h2 className="mt-3 text-4xl sm:text-5xl">Find your serum</h2>
+      <div id="serum-match" className={`scroll-mt-28 ${compact ? "" : "border-y py-8 sm:py-10 lg:py-12"}`}>
+        <Eyebrow>{compact ? "Find your serum" : "Your preferences"}</Eyebrow>
+        <h2 className="mt-3 text-4xl sm:text-5xl">{compact ? "Discover your skincare focus." : "Find your serum"}</h2>
         <p className="mt-3 text-muted-foreground">
-          Compare formulation goals based on your skincare preferences.
+          {compact ? "Cosmetic guidance based on your preferences—not a diagnosis or a prediction of treatment results." : "Compare formulation goals based on your skincare preferences."}
         </p>
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
+        <div className={`${compact ? "mt-5 gap-5" : "mt-8 gap-8"} grid items-start lg:grid-cols-[1.15fr_1fr]`}>
           <div className="space-y-5">
             {questions.map(({ prompt: question, choices }, questionIndex) => (
               <fieldset key={question}>
@@ -109,6 +112,7 @@ export function SerumMatch() {
                     key={name}
                     className={`rounded-md border p-4 ${accent} ${suggested ? "border-primary" : "border-transparent"}`}
                   >
+                    {compact && suggested && <div className="mb-3"><ProductImageSlot label={`${name} matching collection`} compact /></div>}
                     <h4 className="flex items-center gap-2 font-sans text-sm font-semibold">
                       <Icon aria-hidden className="size-4 shrink-0 text-teal-deep" />
                       {name}
@@ -137,6 +141,13 @@ export function SerumMatch() {
             </p>
           </div>
         </div>
+        {compact && (
+          <div className="mt-6 border-t pt-5">
+            <Button asChild className="h-auto min-h-11 whitespace-normal text-left">
+              <Link to="/opportunity">Explore Cavinova for Professionals <ArrowRight className="shrink-0" aria-hidden="true" /></Link>
+            </Button>
+          </div>
+        )}
       </div>
     </Section>
   );

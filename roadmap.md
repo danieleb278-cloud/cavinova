@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## Products-only six-section redesign
+
+- [x] Rebuilt six compact alternating editorial sections with supplied copy and ten clean approved-image slots, plus matching result slots
+- [x] Preserved the questionnaire and archived displaced workflow/future-family content without editing other pages
+- [x] Verified specifications, questionnaire/reset, links and layouts at 1440/920/390/320 px; 18 tests pass, build OK; not published
+
 - [x] Preserve original product imagery, logo, founder information and working interactions
 - [x] Apply editorial palette, homepage and eight-item navigation; preserve existing URLs
 - [x] Add collections and investor pages with conditional venture plans and no forecasts

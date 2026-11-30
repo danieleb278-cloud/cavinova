@@ -39,3 +39,4 @@
 
 - Editorial bands use scoped semantic theme overrides in global CSS, including the legacy statement-band class; keep warm surfaces and accessible text consistent without per-component color overrides.
 - Our Vision is a separate aspirational leaf page using the public formulation inventory, never archival capital or roadmap exports, to keep sensory concepts separate from financial plans.
+- Products-only presentation derives initial families and reservoir fill/duration from shared inventories, with capacities tested separately; preserve displaced page content in docs so later editorial moves do not change other pages prematurely.

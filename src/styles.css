@@ -353,3 +353,39 @@
   width: 100%;
   object-fit: contain;
 }
+
+/* Products presentation is isolated from shared sections and other pages. */
+.products-page {
+  --products-blush: color-mix(in oklab, var(--blush) 65%, var(--background));
+  --products-aqua: color-mix(in oklab, var(--teal) 35%, var(--background));
+  --products-champagne: color-mix(in oklab, var(--champagne) 65%, var(--background));
+  --products-slot-surface: color-mix(in oklab, var(--card) 65%, transparent);
+  --products-gradient-blush: linear-gradient(115deg, var(--products-blush), var(--products-champagne) 55%, var(--products-aqua));
+  --products-gradient-aqua: linear-gradient(115deg, var(--products-aqua), var(--products-champagne) 55%, var(--products-blush));
+  --products-gradient-champagne: linear-gradient(115deg, var(--products-champagne), var(--products-blush) 55%, var(--products-aqua));
+}
+.products-band {
+  background: linear-gradient(180deg, var(--background), transparent 18%, transparent 82%, var(--background)), var(--products-band-gradient);
+}
+.products-band-blush { --products-band-gradient: var(--products-gradient-blush); }
+.products-band-aqua { --products-band-gradient: var(--products-gradient-aqua); }
+.products-band-champagne { --products-band-gradient: var(--products-gradient-champagne); }
+.products-band > section { padding-block: 2rem; }
+@media (min-width: 768px) {
+  .products-band > section { padding-block: 2.5rem; }
+}
+.product-image-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--products-slot-surface, var(--card));
+}
+.product-image-slot-compact { aspect-ratio: 4 / 3; }
