@@ -35,3 +35,10 @@
 - [x] Replaced five overlapping quiz questions and percentages with concern, finish and routine preferences; seven suggestion regression tests added
 - [x] Verified all nine routes at 1440px, 390px and 320px: top notice, navigation, unique metadata, images, citation links, lightboxes, science, quiz ties/reset, calculator and simulated investor inquiry; 62 tests passed; automatic build passed; nothing published
 - Live contact persistence was not tested: simulated submission preserved stored category mapping without writing a real inquiry.
+
+## Luxury refinement of the original site
+
+- [x] Inspect earlier versions and retain current strategy, copy, imagery and original product assets
+- [x] Apply ivory, teal, sage, dusty rose, champagne and charcoal; reduce pink, gradients and oversized rounded framing
+- [x] Recover compatible original workflow detail without restoring obsolete claims or treatment assumptions
+- [x] Verified all nine pages at 1440px, 390px and 320px, original imagery, metadata, quiz/reset, lightbox zoom, science stage 4/canvas, calculator and mobile navigation; 62 tests pass, automatic build OK; unpublished

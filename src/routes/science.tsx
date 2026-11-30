@@ -10,11 +10,16 @@ import skinPhoto from "@/assets/skin-serum-editorial.png.asset.json";
 
 export const Route = createFileRoute("/science")({
   staticData: { sitemap: true },
-  head: () =>
-    seo(
-      "Our Science — Cavinova",
-      "Understand the skin barrier, responsive microbubbles and published research behind Cavinova’s delivery concept.",
-    ),
+  head: () => ({
+    meta: [
+      ...seo(
+        "Our Science — Cavinova",
+        "Understand the skin barrier, responsive microbubbles and published research behind Cavinova’s delivery concept.",
+      ).meta,
+      { property: "og:image", content: skinPhoto.url },
+      { name: "twitter:image", content: skinPhoto.url },
+    ],
+  }),
   component: Science,
 });
 
@@ -120,7 +125,7 @@ function Science() {
                 <Cite ids={["Hyaluronic", "C"]} order={scienceReferences} />
               </p>
             </div>
-            <Button asChild className="mt-6 min-h-11 rounded-full text-base">
+            <Button asChild className="mt-6 min-h-11 rounded-md text-base">
               <a href="#research-at-a-glance">
                 Read the study findings <ArrowRight aria-hidden />
               </a>
@@ -149,7 +154,7 @@ function Science() {
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {findings.map(({ value, title, description, source, accent }) => (
-              <article key={title} className={`rounded-lg border p-5 shadow-soft sm:p-7 ${accent}`}>
+              <article key={title} className={`border-t p-5 sm:p-7 ${accent}`}>
                 <p className="font-serif text-5xl leading-none text-teal-deep sm:text-6xl">
                   {value}
                 </p>
@@ -177,7 +182,7 @@ function Science() {
             Results depend on formulation, bubble properties, skin condition and ultrasound
             settings. These studies inform development; they do not establish Cavinova efficacy.
           </p>
-          <div className="mt-8 grid divide-y overflow-hidden rounded-lg border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="mt-8 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
             {research.map(({ title, description, sources }) => (
               <article key={title} className="p-5 sm:p-7">
                 <h3 className="text-2xl">
@@ -290,7 +295,7 @@ function Science() {
           </p>
           <figure className="mt-7">
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="overflow-hidden rounded-lg border bg-card">
+              <div className="overflow-hidden rounded-md border bg-card">
                 <Artwork
                   src={comparison}
                   height={374}
@@ -306,7 +311,7 @@ function Science() {
                   </p>
                 </div>
               </div>
-              <div className="overflow-hidden rounded-lg border bg-card">
+              <div className="overflow-hidden rounded-md border bg-card">
                 <Artwork
                   src={comparison}
                   height={374}
@@ -327,7 +332,7 @@ function Science() {
               Illustrative comparison—not measured Cavinova results.
             </figcaption>
           </figure>
-          <aside className="mt-6 max-w-4xl rounded-lg border bg-card p-5 sm:p-6">
+          <aside className="mt-6 max-w-4xl border-t pt-5 sm:pt-6">
             <h3 className="text-2xl">Why bubble size matters</h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
               In a published pigskin lab study, a tracer dye penetrated <strong>37% deeper</strong>{" "}

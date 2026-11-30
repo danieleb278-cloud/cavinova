@@ -191,7 +191,7 @@ export function Placeholder({
 }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-rose/50 bg-accent/40 p-8 text-center ${className}`}
+      className={`flex flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border bg-muted/40 p-8 text-center ${className}`}
     >
       <span className="grid h-12 w-12 place-items-center rounded-full bg-card text-primary shadow-soft">
         <ImagePlus className="h-5 w-5" />
@@ -204,7 +204,7 @@ export function Placeholder({
 
 export function ConceptLabel() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-card px-3 py-1 text-xs font-semibold text-primary">
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
       Product concept rendering
     </span>
   );
@@ -227,7 +227,7 @@ export function Diagram({
 }) {
   return (
     <figure
-      className={`overflow-hidden rounded-3xl border bg-card shadow-soft ${proportionalPreview ? "flex h-full flex-col" : ""}`}
+      className={`overflow-hidden rounded-md border bg-card ${proportionalPreview ? "flex h-full flex-col" : ""}`}
     >
       <div
         className={`flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3 ${proportionalPreview ? "md:min-h-20" : ""}`}

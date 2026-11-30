@@ -63,10 +63,7 @@ function SerumMatch() {
 
   return (
     <Section className="scroll-mt-24">
-      <div
-        id="serum-match"
-        className="scroll-mt-28 rounded-[2rem] border bg-secondary/30 p-5 sm:p-8 lg:p-12"
-      >
+      <div id="serum-match" className="scroll-mt-28 border-y py-8 sm:py-10 lg:py-12">
         <Eyebrow>Your preferences</Eyebrow>
         <h2 className="mt-3 text-4xl sm:text-5xl">Find your serum</h2>
         <p className="mt-3 text-muted-foreground">
@@ -91,7 +88,7 @@ function SerumMatch() {
                           setAnswers((current) => ({ ...current, [questionIndex]: choiceIndex }))
                         }
                       />
-                      <span className="flex min-h-11 items-center rounded-2xl border border-border bg-card px-3 py-2 text-sm hover:bg-card peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
+                      <span className="flex min-h-11 items-center rounded-md border border-border bg-card px-3 py-2 text-sm hover:bg-muted peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
                         {choice}
                       </span>
                     </label>
@@ -100,7 +97,7 @@ function SerumMatch() {
               </fieldset>
             ))}
           </div>
-          <div className="rounded-3xl border bg-card p-4 shadow-soft sm:p-6 lg:sticky lg:top-28">
+          <div className="border-t pt-5 lg:sticky lg:top-28 lg:border-t-0 lg:border-l lg:pl-8">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-2xl">Serums to explore</h3>
               <Button
@@ -124,7 +121,7 @@ function SerumMatch() {
                 return (
                   <div
                     key={name}
-                    className={`rounded-2xl border p-4 ${accent} ${suggested ? "border-primary" : "border-transparent"}`}
+                    className={`rounded-md border p-4 ${accent} ${suggested ? "border-primary" : "border-transparent"}`}
                   >
                     <h4 className="flex items-center gap-2 font-sans text-sm font-semibold">
                       <Icon aria-hidden className="size-4 shrink-0 text-teal-deep" />
@@ -171,7 +168,7 @@ function Collections() {
           {serumFamilies
             .filter((family) => family.stage === "initial")
             .map((family) => (
-              <article key={family.name} className="overflow-hidden rounded-lg border bg-card">
+              <article key={family.name} className="overflow-hidden border-b bg-card">
                 {"image" in family && (
                   <ImageLightbox
                     src={family.image}

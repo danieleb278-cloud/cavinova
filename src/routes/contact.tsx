@@ -28,7 +28,7 @@ const categories = [
   { label: "Professional skincare", stored: "Aesthetic Provider Feedback" },
   { label: "General question", stored: "General Information" },
 ] as const;
-const field = "w-full rounded-xl border bg-card px-4 py-3 text-sm outline-none focus:border-ring";
+const field = "w-full rounded-md border bg-card px-4 py-3 text-sm outline-none focus:border-ring";
 
 const inquirySchema = z.object({
   name: z.string().trim().min(1, "Please add your name.").max(100),
@@ -89,10 +89,7 @@ function Contact() {
         a topic and send the team a message.
       </PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-        <form
-          onSubmit={submit}
-          className="space-y-5 rounded-lg border bg-card p-5 shadow-soft sm:p-8"
-        >
+        <form onSubmit={submit} className="space-y-5 border-t pt-6">
           <div>
             <p className="mb-2 text-sm font-semibold">Topic</p>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -103,7 +100,7 @@ function Contact() {
                   key={option.label}
                   aria-pressed={category === option}
                   onClick={() => setCategory(option)}
-                  className={`h-auto justify-start whitespace-normal rounded-xl border px-4 py-3 text-left text-sm ${category === option ? "border-primary bg-accent text-primary" : ""}`}
+                  className={`h-auto justify-start whitespace-normal rounded-md border px-4 py-3 text-left text-sm ${category === option ? "border-primary bg-accent text-primary" : ""}`}
                 >
                   {option.label}
                 </Button>
@@ -197,7 +194,7 @@ function Contact() {
           <Button
             type="submit"
             disabled={busy || sent}
-            className="flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60"
+            className="flex items-center gap-2 rounded-md bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
             {sent ? "Inquiry submitted" : busy ? "Submitting…" : "Submit inquiry"}
@@ -206,7 +203,7 @@ function Contact() {
         <aside className="space-y-5">
           <a
             href={`mailto:${EMAIL}?subject=${encodeURIComponent("Cavinova Inquiry")}`}
-            className="flex items-center gap-3 rounded-3xl border bg-card p-6 hover:border-primary"
+            className="flex items-center gap-3 border-y py-6 hover:border-primary"
           >
             <Mail className="h-6 w-6 text-primary" />
             <div>
@@ -214,7 +211,7 @@ function Contact() {
               <p className="text-sm text-muted-foreground">{EMAIL}</p>
             </div>
           </a>
-          <div className="rounded-3xl border border-dashed border-rose/50 bg-accent/60 p-6 text-sm text-muted-foreground">
+          <div className="border-l border-secondary pl-6 text-sm text-muted-foreground">
             <Info className="mb-2 h-5 w-5 text-primary" />
             Questions about the system, serums or business plan? Choose a topic so we can understand
             what you need.

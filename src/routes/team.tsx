@@ -72,7 +72,7 @@ function Team() {
           {team.map((m) => (
             <article
               key={m.n}
-              className="grid overflow-hidden rounded-lg border bg-card shadow-soft transition duration-300 hover:-translate-y-1 sm:grid-cols-[240px_4px_1fr] md:grid-cols-[280px_4px_1fr]"
+              className="grid overflow-hidden border-b bg-card sm:grid-cols-[240px_2px_1fr] md:grid-cols-[280px_2px_1fr]"
             >
               <img
                 src={m.img}
@@ -83,7 +83,7 @@ function Team() {
                 decoding="async"
                 className="aspect-[4/5] w-full object-cover object-top sm:aspect-auto sm:h-full"
               />
-              <div className="h-1 bg-rosegold sm:h-auto sm:w-1" />
+              <div className="h-px bg-secondary sm:h-auto sm:w-0.5" />
               <div className="p-6 md:p-8">
                 <h3 className="text-2xl">{m.n}</h3>
                 <p className="mt-1 text-sm font-semibold text-primary">{m.r}</p>
@@ -109,7 +109,7 @@ function Team() {
           ].map(([I, t, d]) => {
             const Icon = I as typeof Cog;
             return (
-              <div key={t as string} className="rounded-lg border bg-card p-6">
+              <div key={t as string} className="border-t py-6">
                 <Icon className="h-6 w-6 text-teal-deep" />
                 <h3 className="mt-3 text-xl">{t as string}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d as string}</p>

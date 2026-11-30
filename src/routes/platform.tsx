@@ -15,13 +15,13 @@ export const Route = createFileRoute("/platform")({
 const features = [
   {
     title: "Prepare the serum",
-    body: "Mix the selected serum and microbubble dose in the reservoir just before the facial.",
+    body: "Measure the selected serum into the reservoir, add the microbubble dose and mix just before the facial. The proposed reservoir screws into the rear of the handpiece.",
     src: "/images/platform/reservoirs-and-serums.png",
     alt: "Original Cavinova reservoir and three serum bottle concept rendering",
   },
   {
     title: "Ultrasound activation",
-    body: "The handpiece is designed to apply the serum mixture alongside ultrasound, bringing activation and application into the same step.",
+    body: "Small outlets at the edge of the flat ultrasound plate are designed to dispense the prepared serum mixture during application. Ultrasound activation and serum delivery come together in the handpiece; dispensing still needs testing.",
     src: "/images/platform/rear-vial-dispensing.png",
     alt: "Original Cavinova rear-reservoir handpiece and dispensing concept",
   },

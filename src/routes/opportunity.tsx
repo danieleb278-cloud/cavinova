@@ -141,12 +141,12 @@ function Opportunity() {
             </p>
             <p>The facial workflow, delivery and skin tolerability are still in development.</p>
           </div>
-          <Button asChild className="mt-6 min-h-11 rounded-full">
+          <Button asChild className="mt-6 min-h-11 rounded-md">
             <Link to="/platform">
               See the facial workflow <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <div className="mt-7 overflow-hidden rounded-lg border shadow-soft">
+          <div className="mt-7 overflow-hidden rounded-md border">
             <div className="sm:hidden">
               <Artwork
                 src={landscape}
@@ -182,7 +182,7 @@ function Opportunity() {
           {treatments.map(({ title, lead, body, advantageTitle, advantageBody, sources, x }) => (
             <article
               key={title}
-              className="flex flex-col overflow-hidden rounded-lg border bg-card"
+              className="flex flex-col overflow-hidden rounded-md border bg-card"
             >
               <Artwork src={landscape} height={650} frame={[x, 260, 358, 154]} alt="" />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -192,7 +192,7 @@ function Opportunity() {
                   {body}
                   <Cite ids={sources} />
                 </p>
-                <div className="mt-auto rounded-lg bg-secondary/55 p-4">
+                <div className="mt-auto border-t border-secondary pt-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
                     The Cavinova Advantage
                   </p>
@@ -216,7 +216,7 @@ function Opportunity() {
               <p className="font-semibold text-foreground">One facial. Three skincare focuses.</p>
             </div>
           </div>
-          <Button asChild className="mt-6 min-h-11 rounded-full">
+          <Button asChild className="mt-6 min-h-11 rounded-md">
             <Link to="/platform">
               See how the facial works <ArrowRight aria-hidden />
             </Link>
@@ -232,7 +232,7 @@ function Opportunity() {
             <ImageLightbox src={workflowImage} title={workflowAlt} />
           </figure>
           <div className="mt-6 md:hidden">
-            <figure className="overflow-hidden rounded-lg border bg-card">
+            <figure className="overflow-hidden rounded-md border bg-card">
               <img
                 src={workflowImage}
                 alt={workflowAlt}
@@ -297,7 +297,7 @@ function Opportunity() {
                 .map(({ name, icon: Icon }) => (
                   <span
                     key={name}
-                    className={`inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm ${
+                    className={`inline-flex items-center gap-2 rounded-md border bg-card px-3 py-1.5 text-sm ${
                       stage === "starting" ? "" : "border-dashed"
                     }`}
                   >
@@ -308,12 +308,12 @@ function Opportunity() {
             </div>
           ))}
         </div>
-        <aside className="mt-6 max-w-3xl overflow-hidden rounded-lg border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
+        <aside className="mt-6 max-w-3xl overflow-hidden rounded-md border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
           <figure className="overflow-hidden border-b border-border sm:border-b-0 sm:border-r">
             <ImageLightbox src={boosterWand} title={boosterWandAlt} />
           </figure>
           <div className="p-5 sm:p-6">
-            <p className="inline-flex items-center gap-2 rounded-full border bg-secondary/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
+            <p className="inline-flex items-center gap-2 rounded-md border bg-secondary/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
               <FlaskConical aria-hidden className="size-3.5" /> In development
             </p>
             <h3 className="mt-3 font-serif text-xl font-semibold leading-snug">
@@ -393,12 +393,12 @@ function Opportunity() {
             </p>
           </Heading>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild className="min-h-11 rounded-full">
+            <Button asChild className="min-h-11 rounded-md">
               <Link to="/contact" search={{ interest: "investment" }}>
                 Contact the team <ArrowRight aria-hidden />
               </Link>
             </Button>
-            <Button asChild variant="outline" className="min-h-11 rounded-full">
+            <Button asChild variant="outline" className="min-h-11 rounded-md">
               <Link to="/investors">Review the business model</Link>
             </Button>
           </div>
