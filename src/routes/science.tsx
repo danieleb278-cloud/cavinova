@@ -139,7 +139,7 @@ function Science() {
         <Section>
           <Eyebrow>The Research at a Glance</Eyebrow>
           <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
-            Preliminary Studies. Promising Results.
+            Preliminary Research. Promising Results.
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {findings.map(({ value, title, description, source, accent }) => (
@@ -158,32 +158,9 @@ function Science() {
               </article>
             ))}
           </div>
-          <p className="mt-5 max-w-3xl text-sm italic leading-relaxed text-muted-foreground">
-            The penetration figures come from independent preclinical studies with different
-            formulations and conditions—not human treatment results or Cavinova system testing.
-            The topical percentage is a review-reported range, not a universal absorption rate.
-          </p>
-        </Section>
-      </div>
-
-      <div id="lab-study" className="scroll-mt-24 bg-secondary/40">
-        <Section>
-          <h2 className="text-balance text-4xl leading-tight sm:text-5xl">
-            What the Research Shows
-          </h2>
-          <p className="mt-4 text-xl font-medium">
-            Decades of research. A new opportunity for professional skincare.
-          </p>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            Ultrasound-assisted delivery has been studied across a range of topical formulations and
-            active ingredients. Under studied conditions, acoustic energy and responsive microbubbles
-            can enhance skin permeability and support the movement of selected ingredients into
-            the skin. Results depend on formulation, bubble properties and ultrasound settings.
-            <Cite ids={["B", "C", "P"]} order={scienceReferences} />
-          </p>
-          <div className="mt-8 grid divide-y overflow-hidden rounded-lg border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div id="lab-study" className="mt-8 grid scroll-mt-24 gap-6 border-t pt-6 md:grid-cols-3">
             {research.map(({ title, description, sources }) => (
-              <article key={title} className="p-5 sm:p-7">
+              <article key={title}>
                 <h3 className="text-2xl">
                   {title}
                   <Cite ids={sources} order={scienceReferences} />
@@ -192,6 +169,11 @@ function Science() {
               </article>
             ))}
           </div>
+          <p className="mt-5 max-w-3xl text-sm italic leading-relaxed text-muted-foreground">
+            The penetration figures come from independent preclinical studies with different
+            formulations and conditions—not human treatment results or Cavinova system testing.
+            The topical percentage is a review-reported range, not a universal absorption rate.
+          </p>
         </Section>
       </div>
 

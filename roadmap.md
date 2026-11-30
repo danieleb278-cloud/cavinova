@@ -102,3 +102,9 @@
 - [x] Retain only approved global warm palette changes; preserve logo and illustration colors
 - [x] Restore Science page and animation component exactly to the state before the superseded request
 - [ ] Verify original Science interaction, desktop/mobile colors and disclosure; do not publish
+
+
+## Merge Science research sections
+
+- [x] Combine research under one heading with number cards first and cited research descriptions beneath; preserve qualifications and all other sections
+- [x] Verified merged content, desktop/mobile layout, citations and original mechanism; five regression tests pass, automatic build OK; unpublished
