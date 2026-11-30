@@ -5,9 +5,19 @@ import { routeTree } from "@/routeTree.gen";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Cavinova public sitemap", () => {
-  it("includes Opportunity and Development among the seven public pages", () => {
+  it("includes the new investor and collection pages while preserving original public URLs", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(sitemapStaticPaths(router)).toEqual(["/", "/contact", "/development", "/opportunity", "/platform", "/science", "/team"]);
+    expect(sitemapStaticPaths(router)).toEqual([
+      "/",
+      "/collections",
+      "/contact",
+      "/development",
+      "/investors",
+      "/opportunity",
+      "/platform",
+      "/science",
+      "/team",
+    ]);
   });
 
   it("uses the published origin without invented content-change dates", () => {

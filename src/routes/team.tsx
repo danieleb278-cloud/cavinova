@@ -7,7 +7,11 @@ import victoria from "@/assets/victoria_demeola.png.asset.json";
 
 export const Route = createFileRoute("/team")({
   staticData: { sitemap: true },
-  head: () => seo("Capstone Team — Cavinova", "Meet the interdisciplinary Rutgers MBS Capstone team behind the Cavinova concept."),
+  head: () =>
+    seo(
+      "About Us — Cavinova Capstone Team",
+      "Meet the interdisciplinary Rutgers MBS Capstone team behind the Cavinova concept.",
+    ),
   component: Team,
 });
 
@@ -35,13 +39,28 @@ const team = [
 function Team() {
   return (
     <>
-      <PageHero eyebrow="Capstone Team" title="Interdisciplinary by design">Rutgers University Master of Business and Science — Capstone team.</PageHero>
+      <PageHero eyebrow="About us" title="Beauty experience. Scientific curiosity.">
+        The interdisciplinary Rutgers University Master of Business and Science Capstone team behind
+        Cavinova.
+      </PageHero>
+      <Section className="border-b">
+        <Eyebrow>Our stage</Eyebrow>
+        <h2 className="mt-3 text-3xl">A concept with questions to answer.</h2>
+        <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">
+          Cavinova is a hypothetical, pre-commercial Rutgers MBS Capstone venture, not an operating
+          product company. The integrated facial, serums and home-care products are concepts under
+          evaluation. No clinical efficacy, regulatory approval or product availability is
+          established. Cavinova does not own or license U.S. Patent Application Publication
+          US20250073439A1, associated with inventor John H. Shadduck. Founder experience is
+          background, not an endorsement or partnership with a former employer or Rutgers.
+        </p>
+      </Section>
       <Section>
         <div className="mx-auto flex max-w-4xl flex-col gap-6">
           {team.map((m) => (
             <article
               key={m.n}
-              className="grid overflow-hidden rounded-3xl border bg-card shadow-soft transition duration-300 hover:-translate-y-1 sm:grid-cols-[240px_4px_1fr] md:grid-cols-[280px_4px_1fr]"
+              className="grid overflow-hidden rounded-lg border bg-card shadow-soft transition duration-300 hover:-translate-y-1 sm:grid-cols-[240px_4px_1fr] md:grid-cols-[280px_4px_1fr]"
             >
               <img
                 src={m.img}
@@ -66,12 +85,25 @@ function Team() {
         <Eyebrow>Advisory &amp; external development strategy</Eyebrow>
         <h2 className="mt-3 text-4xl">Planned partnerships</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-4">
-          {[[Cog, "Medical-device engineering", "Transducer and handpiece design partners."], [Scale, "Regulatory affairs", "Pathway strategy and submissions advisors."], [FlaskConical, "Clinical CROs", "Safety and efficacy study execution."], [Factory, "Contract manufacturing", "Device and serum CMOs under quality systems."]].map(([I, t, d]) => {
+          {[
+            [Cog, "Medical-device engineering", "Transducer and handpiece design partners."],
+            [Scale, "Regulatory affairs", "Pathway strategy and submissions advisors."],
+            [FlaskConical, "Clinical CROs", "Safety and efficacy study execution."],
+            [Factory, "Contract manufacturing", "Device and serum CMOs under quality systems."],
+          ].map(([I, t, d]) => {
             const Icon = I as typeof Cog;
-            return <div key={t as string} className="rounded-3xl border bg-card p-6"><Icon className="h-6 w-6 text-teal-deep" /><h3 className="mt-3 text-xl">{t as string}</h3><p className="mt-2 text-sm text-muted-foreground">{d as string}</p></div>;
+            return (
+              <div key={t as string} className="rounded-lg border bg-card p-6">
+                <Icon className="h-6 w-6 text-teal-deep" />
+                <h3 className="mt-3 text-xl">{t as string}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{d as string}</p>
+              </div>
+            );
           })}
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">No partnerships have been formally established.</p>
+        <p className="mt-4 text-xs text-muted-foreground">
+          No partnerships have been formally established.
+        </p>
       </Section>
     </>
   );

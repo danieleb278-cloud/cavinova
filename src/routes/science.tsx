@@ -11,7 +11,7 @@ export const Route = createFileRoute("/science")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Science & Technology — Cavinova",
+      "Our Science — Cavinova",
       "Explore published research on ultrasound-assisted ingredient delivery and its potential for professional skincare.",
     ),
   component: Science,
@@ -46,8 +46,9 @@ const comparison = "/images/opportunity/delivery-comparison.webp";
 const findings = [
   {
     value: "1–5%",
-    title: "Of the applied dose reaches the skin",
-    description: "Research reports that many conventional dermatological formulations deliver only a small fraction of their active ingredients into the skin",
+    title: "Reported topical bioavailability",
+    description:
+      "Research reports that many conventional dermatological formulations deliver only a small fraction of their active ingredients into the skin",
     source: "Topical",
     accent: "bg-accent/55",
   },
@@ -60,8 +61,9 @@ const findings = [
   },
   {
     value: "37%",
-    title: "Vitamin C Derivative Permeation",
-    description: "Greater penetration depth for a vitamin C derivative",
+    title: "Bubble-size comparison in pigskin",
+    description:
+      "Greater tracer-dye penetration depth with 3.5-micrometer versus 1.4-micrometer bubbles in a pigskin laboratory study",
     source: "C",
     accent: "bg-muted/50",
   },
@@ -71,7 +73,7 @@ const research = [
   {
     title: "Enhanced Skin Permeability",
     description:
-      "Ultrasound-generated mechanical effects can temporarily alter the skin’s outer barrier, creating pathways for improved topical ingredient transport.",
+      "Under studied conditions, ultrasound-generated mechanical effects can temporarily influence the skin’s outer barrier and the transport of selected compounds.",
     sources: ["Topical", "Hyaluronic"],
   },
   {
@@ -90,7 +92,7 @@ const research = [
 
 function Science() {
   const [step, setStep] = useState(0);
-  const active = steps[step]!;
+  const active = steps[step] ?? steps[0];
   return (
     <>
       <div className="bg-hero">
@@ -98,7 +100,7 @@ function Science() {
           <div>
             <Eyebrow>The science behind Cavinova</Eyebrow>
             <h1 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
-              The Science of Better Delivery
+              The science beneath the surface.
             </h1>
             <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
               <p>
@@ -111,9 +113,10 @@ function Science() {
                 <Cite ids={["Topical"]} order={scienceReferences} />
               </p>
               <p>
-                Cavinova builds on a growing body of scientific research demonstrating how
-                ultrasound and acoustically responsive microbubbles can enhance skin permeability
-                and improve the delivery of selected active ingredients.
+                Independent studies investigate how ultrasound and responsive microbubbles can
+                influence skin permeability under specific conditions. Cavinova’s integrated
+                treatment is a proposed application of those principles, not a clinically proven
+                product.
                 <Cite ids={["Hyaluronic", "C"]} order={scienceReferences} />
               </p>
             </div>
@@ -128,7 +131,7 @@ function Science() {
             alt="Concept illustration of turquoise sound waves approaching pink microbubbles at the skin surface."
             width={1672}
             height={941}
-            className="w-full rounded-3xl border shadow-soft"
+            className="w-full rounded-lg border shadow-soft"
           />
         </Section>
       </div>
@@ -141,10 +144,7 @@ function Science() {
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {findings.map(({ value, title, description, source, accent }) => (
-              <article
-                key={title}
-                className={`rounded-3xl border p-5 shadow-soft sm:p-7 ${accent}`}
-              >
+              <article key={title} className={`rounded-lg border p-5 shadow-soft sm:p-7 ${accent}`}>
                 <p className="font-serif text-5xl leading-none text-teal-deep sm:text-6xl">
                   {value}
                 </p>
@@ -172,12 +172,12 @@ function Science() {
             Decades of research. A new opportunity for professional skincare.
           </p>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            Ultrasound-assisted delivery has been studied across a range of topical formulations and
-            active ingredients. Research demonstrates how acoustic energy, particularly when
-            combined with microbubbles, can enhance skin permeability and support the movement of
-            selected ingredients into the skin.
+            Ultrasound-assisted delivery has been studied across different formulations and
+            experimental conditions. These findings inform questions about microbubble response and
+            topical ingredient transport; they do not establish Cavinova efficacy. Results depend on
+            formulation, bubble properties, skin condition and acoustic settings.
           </p>
-          <div className="mt-8 grid divide-y overflow-hidden rounded-3xl border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="mt-8 grid divide-y overflow-hidden rounded-lg border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
             {research.map(({ title, description, sources }) => (
               <article key={title} className="p-5 sm:p-7">
                 <h3 className="text-2xl">
@@ -198,8 +198,8 @@ function Science() {
           <p className="mt-4 text-muted-foreground">
             Explore the proposed mechanism, one step at a time.
           </p>
-          <div className="mt-8 grid gap-6 rounded-3xl border bg-secondary/35 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-            <figure className="min-w-0 self-start overflow-hidden rounded-2xl border bg-card">
+          <div className="mt-8 grid gap-6 rounded-lg border bg-secondary/35 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+            <figure className="min-w-0 self-start overflow-hidden rounded-lg border bg-card">
               <ScienceMechanism
                 key={step}
                 step={step}
@@ -290,7 +290,7 @@ function Science() {
           </p>
           <figure className="mt-7">
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="overflow-hidden rounded-3xl border bg-card">
+              <div className="overflow-hidden rounded-lg border bg-card">
                 <Artwork
                   src={comparison}
                   height={374}
@@ -306,7 +306,7 @@ function Science() {
                   </p>
                 </div>
               </div>
-              <div className="overflow-hidden rounded-3xl border bg-card">
+              <div className="overflow-hidden rounded-lg border bg-card">
                 <Artwork
                   src={comparison}
                   height={374}
@@ -327,7 +327,7 @@ function Science() {
               Conceptual comparison. Cavinova-specific performance still needs testing.
             </figcaption>
           </figure>
-          <aside className="mt-6 max-w-4xl rounded-2xl border bg-card p-5 sm:p-6">
+          <aside className="mt-6 max-w-4xl rounded-lg border bg-card p-5 sm:p-6">
             <h3 className="text-2xl">Why bubble size matters</h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
               In a published pigskin lab study, a tracer dye penetrated <strong>37% deeper</strong>{" "}

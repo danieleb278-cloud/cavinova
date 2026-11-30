@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DevelopmentRouteImport } from './routes/development'
+import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as OpportunityRouteImport } from './routes/opportunity'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as ScienceRouteImport } from './routes/science'
@@ -23,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -31,6 +38,11 @@ const ContactRoute = ContactRouteImport.update({
 const DevelopmentRoute = DevelopmentRouteImport.update({
   id: '/development',
   path: '/development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestorsRoute = InvestorsRouteImport.update({
+  id: '/investors',
+  path: '/investors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpportunityRoute = OpportunityRouteImport.update({
@@ -61,8 +73,10 @@ const TeamRoute = TeamRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/development': typeof DevelopmentRoute
+  '/investors': typeof InvestorsRoute
   '/opportunity': typeof OpportunityRoute
   '/platform': typeof PlatformRoute
   '/science': typeof ScienceRoute
@@ -71,8 +85,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/development': typeof DevelopmentRoute
+  '/investors': typeof InvestorsRoute
   '/opportunity': typeof OpportunityRoute
   '/platform': typeof PlatformRoute
   '/science': typeof ScienceRoute
@@ -82,8 +98,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/development': typeof DevelopmentRoute
+  '/investors': typeof InvestorsRoute
   '/opportunity': typeof OpportunityRoute
   '/platform': typeof PlatformRoute
   '/science': typeof ScienceRoute
@@ -94,8 +112,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/collections'
     | '/contact'
     | '/development'
+    | '/investors'
     | '/opportunity'
     | '/platform'
     | '/science'
@@ -104,8 +124,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/collections'
     | '/contact'
     | '/development'
+    | '/investors'
     | '/opportunity'
     | '/platform'
     | '/science'
@@ -114,8 +136,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/collections'
     | '/contact'
     | '/development'
+    | '/investors'
     | '/opportunity'
     | '/platform'
     | '/science'
@@ -125,8 +149,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
   DevelopmentRoute: typeof DevelopmentRoute
+  InvestorsRoute: typeof InvestorsRoute
   OpportunityRoute: typeof OpportunityRoute
   PlatformRoute: typeof PlatformRoute
   ScienceRoute: typeof ScienceRoute
@@ -143,6 +169,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -155,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/development'
       fullPath: '/development'
       preLoaderRoute: typeof DevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investors': {
+      id: '/investors'
+      path: '/investors'
+      fullPath: '/investors'
+      preLoaderRoute: typeof InvestorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/opportunity': {
@@ -197,8 +237,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
   DevelopmentRoute: DevelopmentRoute,
+  InvestorsRoute: InvestorsRoute,
   OpportunityRoute: OpportunityRoute,
   PlatformRoute: PlatformRoute,
   ScienceRoute: ScienceRoute,

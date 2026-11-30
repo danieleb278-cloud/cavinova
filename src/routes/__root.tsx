@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { ConceptBanner, Header, Footer } from "@/components/site";
+import { Header, Footer } from "@/components/site";
 
 function NotFoundComponent() {
   return (
@@ -82,13 +82,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "rWHqhu9MhAAblbEZdVupQorCMm1ZoFS6CrsYkBD1G48" },
       { title: "Cavinova — Research-Stage Academic Project" },
-      { name: "description", content: "Cavinova is a Rutgers MBS capstone concept exploring how ultrasound and acoustically responsive microbubbles could improve delivery of active skincare ingredients through the skin barrier." },
+      {
+        name: "description",
+        content:
+          "Cavinova is a Rutgers MBS capstone concept exploring how ultrasound and acoustically responsive microbubbles could improve delivery of active skincare ingredients through the skin barrier.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
   }),
@@ -117,9 +124,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ConceptBanner />
       <Header />
-      <main>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-card focus:p-3"
+      >
+        Skip to content
+      </a>
+      <main id="main-content">
         <Outlet />
       </main>
       <Footer />

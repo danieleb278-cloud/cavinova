@@ -20,3 +20,8 @@
 - Before placing an uploaded brand mark, convert it to a transparent, tightly cropped CDN asset (remove the white background via a border-connected flood fill, then un-premultiply against white). Why: opaque white-background uploads show a rectangular seam against the site's tinted glass surfaces; keep the original upload pointer in `src/assets` for reference.
 
 - The shared research visual inventory supplies reviewed Opportunity, Development and Product Concept artwork; Product Concept inline previews and lightboxes use the same reviewed asset to exclude misleading embedded claims while retaining original stored assets.
+
+- Preserve legacy public URLs for the renamed navigation sections; collections and investors have dedicated leaf routes so existing links keep working.
+- Public venture planning uses `venture-plans` as the shared source for capital, roadmap and five-family inventory; numerical tests prevent inconsistent plans across pages.
+- The public calculator uses `professional-economics`, with unknown costs left null until supplied by the visitor; legacy market/economics modules are archival and must not feed public calculations.
+- Keep the serum-preference quiz on Collections and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.

@@ -1,154 +1,147 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow, Section, seo } from "@/components/site";
+import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
+import { ImageLightbox } from "@/components/image-lightbox";
 import heroRender from "@/assets/luxury-skincare-device-still-life-updated.png.asset.json";
-
+import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Cavinova — A New Premium Facial for Spas",
-      "Cavinova is developing a premium facial system that pairs controlled ultrasound and a microbubble serum for day spas and med spas.",
+      "Cavinova — Beyond the Surface",
+      "A professional skincare concept bringing acoustically responsive microbubbles, ultrasound and targeted serum together in one integrated facial.",
     ),
   component: Home,
 });
-
-const images = "/images/home";
-const button =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition";
-
-const comparison = [
-  {
-    title: "Topical Application",
-    file: "skin-barrier.webp",
-    alt: "Illustration of topical ingredients resting mostly on the outer layer of the skin.",
-    caption: "The stratum corneum limits the passage of many topical ingredients.",
-  },
-  {
-    title: "The Delivery Opportunity",
-    file: "delivery-opportunity.webp",
-    alt: "Concept illustration of ultrasound waves above skin and selected ingredients moving through the outer layer.",
-    caption:
-      "Ultrasound-assisted approaches are being investigated for temporarily increasing skin permeability.",
-  },
-];
-
 function Home() {
   return (
     <>
-      <section className="bg-hero">
-        <div className="mx-auto grid max-w-7xl items-center gap-9 px-4 py-12 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-20">
-          <div className="min-w-0">
-            <Eyebrow>Professional skincare</Eyebrow>
-            <h1 className="mt-5 max-w-xl text-balance text-4xl leading-[1.08] sm:text-5xl xl:text-6xl">
-              Great skincare deserves better delivery.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              The beauty industry has spent decades perfecting what goes into skincare. We're
-              changing how it gets there.
-              <br />
-              <br />
-              Cavinova combines intelligent ultrasound technology with acoustically responsive
-              microbubbles and targeted serums to enhance ingredient delivery into the skin.
-              <br />
-              <br />
-              One intelligent system. Three targeted treatments. A new approach to professional
-              skincare.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/platform"
-                className={`${button} bg-primary text-primary-foreground hover:opacity-90`}
-              >
-                Discover Cavinova <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
-              <Link to="/opportunity" className={`${button} border bg-card hover:border-primary`}>
-                {"\u00a0Bring Cavinova to Your Spa"}
-              </Link>
-            </div>
-          </div>
+      <section className="editorial-hero relative isolate overflow-hidden">
+        <img
+          src="/images/home/acoustic-waves.webp"
+          alt="Illustrative macro view of responsive microbubbles at the skin surface beneath acoustic waves"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          fetchPriority="high"
+        />
+        <div className="relative mx-auto max-w-7xl px-6 py-14 sm:px-10 lg:py-20">
           <img
-            src={heroRender.url}
-            alt="Concept render of a proposed Cavinova handheld ultrasound handpiece with fluid cartridges and three labeled serum bottles arranged on stone pedestals."
-            width={1672}
-            height={941}
-            fetchPriority="high"
-            className="h-auto w-full rounded-3xl border shadow-soft"
+            src={wordmark.url}
+            alt="Cavinova — Advanced Acoustic Aesthetics"
+            className="mb-10 h-auto w-52 sm:w-64"
           />
+          <Eyebrow>Microbubble-centered skincare · In development</Eyebrow>
+          <h1 className="mt-5 text-6xl leading-none sm:text-7xl lg:text-8xl">
+            Beyond
+            <br />
+            the surface.
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed">
+            A new way to think about professional skincare. Cavinova explores acoustically
+            responsive microbubbles, ultrasound and targeted serum in one integrated facial.
+          </p>
+          <Button asChild className="mt-8 min-h-12 px-6">
+            <Link to="/platform">
+              The Cavinova experience <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+          <p className="mt-5 text-xs text-muted-foreground">
+            Concept illustration · Not evidence of product performance
+          </p>
         </div>
       </section>
-
       <Section>
-        <Eyebrow>The delivery challenge</Eyebrow>
-        <div className="mt-4 grid gap-6 lg:grid-cols-2 lg:gap-12">
-          <h2 className="text-balance text-4xl leading-tight sm:text-5xl">Great ingredients. One big problem.</h2>
-          <div className="space-y-4 leading-relaxed text-muted-foreground">
-            <p>
-              Your skin is your body's largest organ, and one of its most important jobs is to protect you.
-            </p>
-            <p>
-              But the same barrier that keeps harmful substances out also makes it difficult for many beneficial skincare ingredients to get in.
-            </p>
-            <p>
-              Hyaluronic acid. Vitamin C. Niacinamide. These are ingredients we've known and trusted for years. Their benefits are well established, yet their ability to penetrate the skin can still be limited.
-            </p>
-            <p>
-              What if the next big breakthrough in skincare isn't a new ingredient, but a better way to deliver the ones we already love?
-            </p>
+        <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <Eyebrow>Science in harmony with skin</Eyebrow>
+            <h2 className="mt-4 text-4xl sm:text-5xl">
+              Small bubbles.
+              <br />A considered ambition.
+            </h2>
           </div>
-        </div>
-        <div className="mt-9 grid gap-6 md:grid-cols-2">
-          {comparison.map(({ title, file, alt, caption }) => (
-            <figure key={file} className="min-w-0 overflow-hidden rounded-3xl border bg-card">
-              <img
-                src={`${images}/${file}`}
-                alt={alt}
-                width={1448}
-                height={1086}
-                loading="lazy"
-                className="block h-auto w-full"
-              />
-              <figcaption className="border-t p-5 sm:p-6">
-                <h3 className="text-2xl">{title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">
-                  {caption}
-                  <Cite ids={file === "skin-barrier.webp" ? ["A"] : ["G"]} />
-                </p>
-              </figcaption>
-            </figure>
-          ))}
+          <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              The skin’s outer barrier protects us—and limits the passage of many topical
+              ingredients. Delivery depends on the ingredient, formulation and skin conditions.
+              <Cite ids={["A"]} />
+            </p>
+            <p>
+              Under suitable acoustic conditions, microbubbles can respond to ultrasound. Published
+              laboratory research informs our hypothesis: a carefully coordinated formulation and
+              device could support topical ingredient delivery.
+              <Cite ids={["P"]} />
+            </p>
+            <p className="text-sm">
+              Cavinova-specific delivery, safety and cosmetic performance remain unestablished.
+            </p>
+            <Button asChild variant="link" className="px-0">
+              <Link to="/science">
+                Explore our science <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </div>
         </div>
       </Section>
-
-      <div className="bg-secondary/40">
+      <div className="bg-accent/35">
         <Section>
-          <Eyebrow>The solution</Eyebrow>
-          <h2 className="mt-4 max-w-3xl text-balance text-4xl leading-tight sm:text-5xl">
-            The Missing Piece
+          <Eyebrow>The integrated experience</Eyebrow>
+          <h2 className="mt-4 text-4xl sm:text-5xl">
+            One professional facial.
+            <br />A personal skincare focus.
           </h2>
-          <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
-            <p>
-              We've spent years improving what's inside the bottle. Now we're addressing what
-              happens after it touches the skin.
-            </p>
-            <p>
-              Cavinova takes a new approach to ingredient delivery, helping unlock the full
-              potential of skincare ingredients we already know and trust.
-            </p>
-          </div>
-          <Link
-            to="/science"
-            className={`mt-8 ${button} bg-primary text-primary-foreground hover:opacity-90`}
-          >
-            Discover the Technology <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
+          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
+            Three initial serum families offer different cosmetic appearance goals within the same
+            proposed treatment. The original Cavinova system and packaging remain at the heart of
+            the concept.
+          </p>
+          <figure className="mt-8">
+            <ImageLightbox
+              src={heroRender.url}
+              title="Original Cavinova product lineup concept: handpiece, reservoirs and three serum bottles"
+            />
+            <figcaption className="mt-3 text-xs text-muted-foreground">
+              Concept product rendering · No products are available for sale
+            </figcaption>
+          </figure>
+          <Button asChild variant="link" className="mt-5 px-0">
+            <Link to="/collections">
+              Discover the collections <ArrowRight aria-hidden />
+            </Link>
+          </Button>
         </Section>
       </div>
-
-      <div id="homepage-references" className="scroll-mt-24 [&_ul]:space-y-3 [&_ul]:text-base">
-        <References ids={["A", "G"]} />
-      </div>
+      <Section>
+        <div className="grid gap-10 md:grid-cols-2">
+          <div className="border-t pt-6">
+            <Eyebrow>For professionals</Eyebrow>
+            <h2 className="mt-4 text-3xl">A signature service, thoughtfully planned.</h2>
+            <p className="mt-4 text-muted-foreground">
+              Explore the proposed workflow, starter package, separate home-care collection and
+              adjustable service economics.
+            </p>
+            <Button asChild variant="link" className="mt-4 px-0">
+              <Link to="/opportunity">
+                The professional perspective <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </div>
+          <div className="border-t pt-6">
+            <Eyebrow>For investors</Eyebrow>
+            <h2 className="mt-4 text-3xl">An idea with a disciplined path forward.</h2>
+            <p className="mt-4 text-muted-foreground">
+              Review the development thesis, independent-spa-first strategy and conditional 60-month
+              roadmap.
+            </p>
+            <Button asChild variant="link" className="mt-4 px-0">
+              <Link to="/investors">
+                Explore the venture plan <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </Section>
+      <References ids={["A", "P"]} />
     </>
   );
 }

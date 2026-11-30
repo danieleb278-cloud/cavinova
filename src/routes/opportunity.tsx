@@ -5,6 +5,7 @@ import { Eyebrow, Section, seo } from "@/components/site";
 import { Artwork } from "@/components/artwork";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { Button } from "@/components/ui/button";
+import { ProfessionalCalculator } from "@/components/professional-calculator";
 import { Cite, References, ReferencesLink } from "@/components/references";
 import boosterWandAsset from "@/assets/take-home-booster-wand.png.asset.json";
 import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
@@ -13,8 +14,8 @@ export const Route = createFileRoute("/opportunity")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Opportunity — Cavinova",
-      "See how Cavinova plans to help spas introduce a premium ultrasound and microbubble facial with a repeatable service and refill model.",
+      "For Professionals — Cavinova",
+      "Explore Cavinova’s proposed integrated professional facial, original starter package, separate home-care plan and adjustable service economics.",
     ),
   component: Opportunity,
 });
@@ -43,17 +44,18 @@ const mobileInnovation = [
   },
   {
     title: "Dispense during the facial",
-    description: "The handpiece is designed to dispense the mixture at the edge of the ultrasound plate.",
+    description:
+      "The handpiece is designed to dispense the mixture at the edge of the ultrasound plate.",
   },
 ];
 
-// Take-home lineup: three pairings inspired by the in-spa serums, two planned over time.
+// Three initial home-care families and two future development concepts.
 export const takeHomePairings = [
   { name: "Hydrate & Glow", stage: "starting", icon: Droplet },
   { name: "Smooth & Firm", stage: "starting", icon: Waves },
   { name: "Brighten & Even Tone", stage: "starting", icon: Sparkles },
   { name: "Texture & Polish", stage: "planned", icon: Layers },
-  { name: "Signature Radiance", stage: "planned", icon: Sparkles },
+  { name: "Glass Skin", stage: "planned", icon: Sparkles },
 ] as const;
 
 const treatments = [
@@ -124,28 +126,38 @@ function Opportunity() {
     <>
       <div className="bg-hero">
         <Section>
-          <Eyebrow>Why Cavinova?</Eyebrow>
+          <Eyebrow>For professionals</Eyebrow>
           <h1 className="mt-4 max-w-5xl text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
-            A different approach to professional skincare.
+            A signature facial. A considered addition.
           </h1>
           <div className="mt-5 max-w-3xl space-y-3 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Not every skincare innovation requires a new active ingredient or another complex
-              treatment system.
+              One integrated treatment brings acoustically responsive microbubbles, ultrasound and a
+              targeted serum together. The initial professional focus is independent spas in New
+              Jersey and the surrounding region.
             </p>
             <p>
-              Cavinova’s proposed platform brings established skincare ingredients and advanced
-              acoustic delivery technology together in one system designed for the professional spa
-              environment.
+              Cavinova is a proposed, pre-commercial system. Workflow, compatibility, tolerability,
+              ingredient delivery and cosmetic results still require testing; no products are
+              available.
             </p>
           </div>
           <ul className="mt-6 grid gap-3 md:grid-cols-3" aria-label="Platform design goals">
             {[
-              ["Targeted Treatments", "A planned collection of formulations for different skincare goals."],
-              ["Simplified Operation", "Automated treatment settings and a streamlined preparation process."],
-              ["Designed for More Spas", "A versatile professional platform built around accessible adoption and ongoing treatment opportunities."],
+              [
+                "One integrated facial",
+                "Three initial serum families personalize one proposed treatment.",
+              ],
+              [
+                "Considered workflow",
+                "Guided settings and streamlined preparation are design goals to test.",
+              ],
+              [
+                "Independent-spa first",
+                "A proposed New Jersey and regional starting focus, before broader expansion.",
+              ],
             ].map(([title, description]) => (
-              <li key={title} className="rounded-2xl border bg-card/85 p-4 sm:p-5">
+              <li key={title} className="rounded-lg border bg-card/85 p-4 sm:p-5">
                 <p className="font-semibold">{title}</p>
                 <p className="mt-1 leading-relaxed text-muted-foreground">{description}</p>
               </li>
@@ -156,7 +168,7 @@ function Opportunity() {
               Explore the Cavinova System <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <div className="mt-7 overflow-hidden rounded-3xl border shadow-soft">
+          <div className="mt-7 overflow-hidden rounded-lg border shadow-soft">
             <div className="sm:hidden">
               <Artwork
                 src={landscape}
@@ -192,7 +204,7 @@ function Opportunity() {
           {treatments.map(({ title, lead, body, advantageTitle, advantageBody, sources, x }) => (
             <article
               key={title}
-              className="flex flex-col overflow-hidden rounded-3xl border bg-card"
+              className="flex flex-col overflow-hidden rounded-lg border bg-card"
             >
               <Artwork src={landscape} height={650} frame={[x, 260, 358, 154]} alt="" />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -202,7 +214,7 @@ function Opportunity() {
                   {body}
                   <Cite ids={sources} />
                 </p>
-                <div className="mt-auto rounded-2xl bg-secondary/55 p-4">
+                <div className="mt-auto rounded-lg bg-secondary/55 p-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
                     The Cavinova Advantage
                   </p>
@@ -213,7 +225,7 @@ function Opportunity() {
             </article>
           ))}
         </div>
-        <div className="mt-10 rounded-3xl border bg-secondary/55 p-6 shadow-soft sm:p-10">
+        <div className="mt-10 border-t pt-8">
           <div className="max-w-4xl">
             <Eyebrow>Why Choose Cavinova?</Eyebrow>
             <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
@@ -221,12 +233,12 @@ function Opportunity() {
             </h2>
             <div className="mt-5 space-y-3 leading-relaxed text-muted-foreground">
               <p>
-                Cavinova gives spas a way to build a signature service around the skincare goals
-                clients care about, with three professional serum options and a needle-free
-                workflow.
+                Cavinova’s goal is to give spas a way to build a signature service around the
+                skincare goals clients care about, with three professional serum options and a
+                needle-free workflow.
               </p>
               <p className="font-semibold text-foreground">
-                More treatment options. A stronger reason to choose your spa.
+                More serum options within one integrated facial. A distinct experience to explore.
               </p>
             </div>
           </div>
@@ -242,14 +254,11 @@ function Opportunity() {
         <Section>
           <Eyebrow>The innovation</Eyebrow>
           <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">Better Together.</h2>
-          <figure className="mt-8 hidden overflow-hidden rounded-3xl border bg-card shadow-soft md:block">
-            <ImageLightbox
-              src={workflowImage}
-              title={workflowAlt}
-            />
+          <figure className="mt-8 hidden overflow-hidden md:block">
+            <ImageLightbox src={workflowImage} title={workflowAlt} />
           </figure>
           <div className="mt-6 md:hidden">
-            <figure className="overflow-hidden rounded-2xl border bg-card">
+            <figure className="overflow-hidden rounded-lg border bg-card">
               <img
                 src={workflowImage}
                 alt={workflowAlt}
@@ -288,14 +297,15 @@ function Opportunity() {
       <Section>
         <Heading eyebrow="Cavinova at Home" title="Skincare that goes home with your clients">
           <p>
-            The proposed take-home collection pairs each Cavinova serum with a companion
-            moisturizer. It starts with three pairings inspired by the in-spa options: Hydrate &
-            Glow, Smooth & Firm, and Brighten & Even Tone. Two more pairings, Texture & Polish and
-            Signature Radiance, are planned over time.
+            The proposed take-home collection uses separately developed home-care serums and
+            companion moisturizers—not the professional acoustic formulations repackaged for home.
+            It starts with three pairings inspired by the in-spa options: Hydrate & Glow, Smooth &
+            Firm, and Brighten & Even Tone. Two more pairings, Texture & Polish and premium Glass
+            Skin, are planned over time.
           </p>
           <p>
-            Spas can recommend a matching routine at checkout and give clients a reason to return
-            for their favorites.
+            Spas can recommend a matching routine at checkout and explore continuity between the
+            professional service and a home-care routine.
           </p>
         </Heading>
         <div className="mt-7 space-y-3">
@@ -324,7 +334,7 @@ function Opportunity() {
             </div>
           ))}
         </div>
-        <aside className="mt-6 max-w-3xl overflow-hidden rounded-2xl border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
+        <aside className="mt-6 max-w-3xl overflow-hidden rounded-lg border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
           <figure className="overflow-hidden border-b border-border sm:border-b-0 sm:border-r">
             <ImageLightbox src={boosterWand} title={boosterWandAlt} />
           </figure>
@@ -344,8 +354,8 @@ function Opportunity() {
       </Section>
 
       <Section>
-        <div className="overflow-hidden rounded-3xl border bg-card shadow-soft">
-          <div className="px-6 pt-8 sm:px-10 sm:pt-10">
+        <div className="overflow-hidden">
+          <div className="pt-8">
             <Eyebrow>Professional Starter Package</Eyebrow>
             <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
               Try all three serums before stocking up.
@@ -353,20 +363,21 @@ function Opportunity() {
             <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">
               The proposed starter package brings together the Cavinova professional system, one
               trial bottle each of Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even
-              Tone, and nine individually packaged microbubble doses. Your team can try all three in
-              the treatment room and choose which serums to keep on hand in full size.
+              Tone, and nine individually packaged microbubble doses. The goal is to let your team
+              evaluate the three serum options in the treatment room before choosing which to keep
+              on hand. Package contents remain proposed.
             </p>
           </div>
           <figure className="mt-8 overflow-hidden border-y border-border">
             <ImageLightbox src={starterPackage} title={starterPackageAlt} />
           </figure>
-          <div className="grid gap-6 px-6 py-8 sm:grid-cols-2 sm:px-10 sm:py-10">
+          <div className="grid gap-6 py-8 sm:grid-cols-2">
             <div>
               <h3 className="text-base font-semibold">Easy to restock</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                 We’re planning online reordering for professional serums and treatment supplies,
-                with refill bundles to help spas save and optional scheduled shipments to make
-                restocking easier.
+                with proposed refill bundles and optional scheduled shipments. Savings and
+                fulfillment terms have not been established.
               </p>
             </div>
             <div>
@@ -387,7 +398,23 @@ function Opportunity() {
       </Section>
 
       <Section>
-        <div className="rounded-3xl border bg-secondary/55 p-6 shadow-soft sm:p-10">
+        <Heading eyebrow="Professional planning tool" title="Explore the service economics.">
+          <p>
+            The starting scenario uses a proposed $129, 30-minute service and 25 monthly treatments
+            at a mature location. These are planning assumptions, not an established price, volume
+            forecast or availability promise.
+          </p>
+          <p>
+            Cost inputs are deliberately blank: enter your own estimates. Zero is a valid assumption
+            only if you intend to exclude that cost. No Cavinova equipment or consumable costs have
+            been verified.
+          </p>
+        </Heading>
+        <ProfessionalCalculator />
+      </Section>
+
+      <Section>
+        <div className="border-t pt-8">
           <Heading
             eyebrow="Investment & strategic interest"
             title="Interested in exploring Cavinova's potential?"

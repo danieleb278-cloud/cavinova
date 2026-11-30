@@ -7,16 +7,17 @@ import monogram from "@/assets/cavinova_emblem.png.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { ImageLightbox } from "@/components/image-lightbox";
-import shareImage from "@/assets/cavinova-share.jpg.asset.json";
 
 export const diagrams = { handheld: handheld.url, console: consoleSys.url };
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/science", label: "Science" },
-  { to: "/platform", label: "Product Concept" },
-  { to: "/opportunity", label: "Opportunity" },
-  { to: "/team", label: "Team" },
+  { to: "/science", label: "Our Science" },
+  { to: "/platform", label: "The Cavinova Experience" },
+  { to: "/collections", label: "Skincare Collections" },
+  { to: "/opportunity", label: "For Professionals" },
+  { to: "/investors", label: "For Investors" },
+  { to: "/team", label: "About Us" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -25,7 +26,8 @@ export function ConceptBanner() {
     <div className="bg-secondary text-secondary-foreground">
       <p className="mx-auto max-w-7xl px-4 py-2 text-center text-xs tracking-wide">
         <FlaskConical className="mr-1.5 inline h-3.5 w-3.5 text-teal-deep" />
-        Conceptual Venture • Rutgers MBS Capstone — pre-commercial academic exploration. No products are for sale.
+        Conceptual Venture • Rutgers MBS Capstone — pre-commercial academic exploration. No products
+        are for sale.
       </p>
     </div>
   );
@@ -35,32 +37,45 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 glass">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-6 py-4">
         <Link to="/" className="shrink-0" aria-label="Cavinova home">
           <img src={monogram.url} alt="Cavinova" className="h-10 w-auto md:h-12" />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {nav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition hover:text-primary"
-              activeProps={{ className: "bg-accent text-primary font-medium" }}
+              className="border-b border-transparent px-2.5 py-3 text-xs text-muted-foreground transition hover:text-primary"
+              activeProps={{ className: "border-primary text-primary font-semibold" }}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="xl:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
           {open ? <X /> : <Menu />}
         </Button>
       </div>
       {open && (
-        <nav className="flex flex-col border-t px-4 py-2 md:hidden">
+        <nav aria-label="Mobile navigation" className="flex flex-col border-t px-6 py-4 xl:hidden">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 text-sm"
-              activeOptions={{ exact: n.to === "/" }} activeProps={{ className: "text-primary font-medium" }}>
+            <Link
+              key={n.to}
+              to={n.to}
+              onClick={() => setOpen(false)}
+              className="py-2 text-sm"
+              activeOptions={{ exact: n.to === "/" }}
+              activeProps={{ className: "text-primary font-medium" }}
+            >
               {n.label}
             </Link>
           ))}
@@ -72,23 +87,38 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t bg-card">
+    <footer className="border-t bg-card">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1fr_2fr]">
         <div>
-          <img src={wordmark.url} alt="Cavinova — Advanced Acoustic Aesthetics" className="h-16 w-auto" />
-          <p className="mt-3 text-xs uppercase tracking-[0.3em] text-teal-deep">Science in Harmony with Skin</p>
+          <img
+            src={wordmark.url}
+            alt="Cavinova — Advanced Acoustic Aesthetics"
+            className="h-16 w-auto"
+          />
+          <p className="mt-3 text-xs uppercase tracking-[0.3em] text-teal-deep">
+            Science in Harmony with Skin
+          </p>
         </div>
         <div className="space-y-4 text-sm text-muted-foreground">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {nav.map((n) => <Link key={n.to} to={n.to} className="hover:text-primary">{n.label}</Link>)}
+            {nav.map((n) => (
+              <Link key={n.to} to={n.to} className="hover:text-primary">
+                {n.label}
+              </Link>
+            ))}
           </div>
-          <p className="rounded-xl border border-dashed border-rose/50 bg-accent/60 p-4 text-xs leading-relaxed">
-            <strong className="text-foreground">Disclosure:</strong> Cavinova is a proposed venture developed for the Rutgers
-            University MBS Capstone program. Technologies and products presented are conceptual and under evaluation. Cavinova
-            does not currently hold rights to the referenced intellectual property (U.S. Patent Application Publication No.
-            US20250073439A1, associated with inventor John H. Shadduck).
+          <p className="border-t pt-4 text-xs leading-relaxed">
+            <strong className="text-foreground">Disclosure:</strong> Cavinova is a proposed venture
+            developed for the Rutgers University MBS Capstone program. Technologies and products
+            presented are conceptual and under evaluation. Cavinova does not own or license the
+            referenced intellectual property (U.S. Patent Application Publication No.
+            US20250073439A1, associated with inventor John H. Shadduck). No products are available,
+            no regulatory approval has been obtained, and Cavinova clinical efficacy has not been
+            established.
           </p>
-          <p className="text-xs">© {new Date().getFullYear()} Cavinova (conceptual) · New Jersey, USA</p>
+          <p className="text-xs">
+            © {new Date().getFullYear()} Cavinova (conceptual) · New Jersey, USA
+          </p>
         </div>
       </div>
     </footer>
@@ -103,21 +133,39 @@ export function Waveform({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 290 100" className={className} aria-hidden>
       {bars.map((h, i) => (
-        <rect key={i} x={i * 10 + 3} y={50 - h / 2} width="4" height={h} rx="2" fill="var(--teal)" opacity={0.35 + h / 160} />
+        <rect
+          key={i}
+          x={i * 10 + 3}
+          y={50 - h / 2}
+          width="4"
+          height={h}
+          rx="2"
+          fill="var(--teal)"
+          opacity={0.35 + h / 160}
+        />
       ))}
     </svg>
   );
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal-deep">{children}</p>;
+  return (
+    <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal-deep">{children}</p>
+  );
 }
 
-export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <section className="relative overflow-hidden bg-hero">
-      <Waveform className="pointer-events-none absolute -right-10 top-6 h-40 w-[28rem] opacity-40" />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <div className="relative mx-auto max-w-7xl px-6 py-14 sm:px-10 md:py-20">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-4 max-w-4xl text-4xl leading-tight md:text-6xl">{title}</h1>
         {children && <div className="mt-6 max-w-2xl text-lg text-muted-foreground">{children}</div>}
@@ -127,13 +175,29 @@ export function PageHero({ eyebrow, title, children }: { eyebrow: string; title:
 }
 
 export function Section({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`mx-auto max-w-7xl px-4 py-16 ${className}`}>{children}</section>;
+  return (
+    <section className={`mx-auto max-w-7xl px-6 py-14 sm:px-10 md:py-20 ${className}`}>
+      {children}
+    </section>
+  );
 }
 
-export function Placeholder({ title, hint, className = "" }: { title: string; hint: string; className?: string }) {
+export function Placeholder({
+  title,
+  hint,
+  className = "",
+}: {
+  title: string;
+  hint: string;
+  className?: string;
+}) {
   return (
-    <div className={`flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-rose/50 bg-accent/40 p-8 text-center ${className}`}>
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-card text-primary shadow-soft"><ImagePlus className="h-5 w-5" /></span>
+    <div
+      className={`flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-rose/50 bg-accent/40 p-8 text-center ${className}`}
+    >
+      <span className="grid h-12 w-12 place-items-center rounded-full bg-card text-primary shadow-soft">
+        <ImagePlus className="h-5 w-5" />
+      </span>
       <p className="font-serif text-xl">{title}</p>
       <p className="max-w-xs text-xs text-muted-foreground">{hint}</p>
     </div>
@@ -148,15 +212,43 @@ export function ConceptLabel() {
   );
 }
 
-export function Diagram({ src, title, caption, enlarge = false, proportionalPreview = false, conceptLabel = true }: { src: string; title: string; caption: string; enlarge?: boolean; proportionalPreview?: boolean; conceptLabel?: boolean }) {
+export function Diagram({
+  src,
+  title,
+  caption,
+  enlarge = false,
+  proportionalPreview = false,
+  conceptLabel = true,
+}: {
+  src: string;
+  title: string;
+  caption: string;
+  enlarge?: boolean;
+  proportionalPreview?: boolean;
+  conceptLabel?: boolean;
+}) {
   return (
-    <figure className={`overflow-hidden rounded-3xl border bg-card shadow-soft ${proportionalPreview ? "flex h-full flex-col" : ""}`}>
-      <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3 ${proportionalPreview ? "md:min-h-20" : ""}`}>
+    <figure
+      className={`overflow-hidden rounded-3xl border bg-card shadow-soft ${proportionalPreview ? "flex h-full flex-col" : ""}`}
+    >
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3 ${proportionalPreview ? "md:min-h-20" : ""}`}
+      >
         <p className="font-serif text-xl">{title}</p>
         {conceptLabel && <ConceptLabel />}
       </div>
-      {enlarge ? <ImageLightbox src={src} title={title} proportionalPreview={proportionalPreview} /> : <a href={src} target="_blank" rel="noreferrer"><img src={src} alt={title} className="w-full" loading="lazy" /></a>}
-      <figcaption className={`px-5 py-3 text-xs text-muted-foreground ${proportionalPreview ? "mt-auto" : ""}`}>{caption}</figcaption>
+      {enlarge ? (
+        <ImageLightbox src={src} title={title} proportionalPreview={proportionalPreview} />
+      ) : (
+        <a href={src} target="_blank" rel="noreferrer">
+          <img src={src} alt={title} className="w-full" loading="lazy" />
+        </a>
+      )}
+      <figcaption
+        className={`px-5 py-3 text-xs text-muted-foreground ${proportionalPreview ? "mt-auto" : ""}`}
+      >
+        {caption}
+      </figcaption>
     </figure>
   );
 }
@@ -170,11 +262,6 @@ export function seo(title: string, description: string) {
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: new URL(shareImage.url, "https://cavinova.lovable.app").href },
-      { name: "twitter:image", content: new URL(shareImage.url, "https://cavinova.lovable.app").href },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Cavinova — Advanced Acoustic Aesthetics" },
     ],
   };
 }

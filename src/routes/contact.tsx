@@ -22,7 +22,7 @@ export const Route = createFileRoute("/contact")({
 const EMAIL = "contact.cavinova@gmail.com";
 // Store categories accepted by the existing submission policy and preserve the selected topic in the message.
 const categories = [
-  { label: "Investment interest", stored: "General Information" },
+  { label: "Investor resource inquiry", stored: "General Information" },
   { label: "Strategic partnership", stored: "Technology & Licensing Discussion" },
   { label: "Research collaboration", stored: "Academic / Capstone Inquiry" },
   { label: "Professional industry inquiry", stored: "Aesthetic Provider Feedback" },
@@ -90,7 +90,10 @@ function Contact() {
         applications.
       </PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-        <form onSubmit={submit} className="space-y-5 rounded-3xl border bg-card p-8 shadow-soft">
+        <form
+          onSubmit={submit}
+          className="space-y-5 rounded-lg border bg-card p-5 shadow-soft sm:p-8"
+        >
           <div>
             <p className="mb-2 text-sm font-semibold">Inquiry category</p>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -176,9 +179,13 @@ function Contact() {
             aria-hidden="true"
             className="absolute -left-[9999px] h-0 w-0 opacity-0"
           />
-          {err && <p className="text-sm text-destructive">{err}</p>}
+          {err && (
+            <p role="alert" className="text-sm text-destructive">
+              {err}
+            </p>
+          )}
           {sent ? (
-            <p className="flex items-center gap-2 text-sm text-teal-deep">
+            <p role="status" className="flex items-center gap-2 text-sm text-teal-deep">
               <CheckCircle2 className="h-4 w-4" /> Your inquiry has been submitted.
             </p>
           ) : (
