@@ -39,7 +39,7 @@ function Home() {
           />
           <Eyebrow>The science of delivery · In development</Eyebrow>
           <h1 className="mt-5 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
-            It’s not just what you apply. It’s how you deliver it.
+            Beyond the surface
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed">
             For decades, skincare has searched for the next breakthrough ingredient. We’re exploring
