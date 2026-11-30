@@ -101,11 +101,6 @@ function Science() {
                 <Cite ids={["Hyaluronic", "C"]} order={scienceReferences} />
               </p>
             </div>
-            <Button asChild className="mt-6 min-h-11 rounded-md text-base">
-              <a href="#research-at-a-glance">
-                Explore the Science <ArrowRight aria-hidden />
-              </a>
-            </Button>
           </div>
           <figure>
             <img
