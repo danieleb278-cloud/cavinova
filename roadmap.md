@@ -77,3 +77,9 @@
 - [x] Add Find a Provider desktop/mobile/footer navigation, ZIP validation and in-page interest demonstration; no fake records, submission or persistence
 - [x] Align investor vision and company-estimate label for academic proposed venture; preserve disclosures, citations, science, palette and all original imagery
 - [x] Verified nine content pages at 1440px/390px, metadata, images, citations, science stage 4, lightbox, ZIP errors/search/interest/reset/no submission, and navigation; 69 tests pass; automatic build OK; unpublished
+
+## Our Vision editorial page
+
+- [x] Add a separate aspirational page with Professional, Home, Rituals, five-family sensory identities and signature Glass Skin concept; preserve existing imagery and pages
+- [x] Add Our Vision to shared navigation and public sitemap; keep Development retired and shared disclosure unchanged
+- [x] Verified desktop/mobile menus at 1440px/390px/320px, loaded imagery, sections, metadata, unchanged disclosures and no overflow/runtime errors; seven route/sitemap/disclosure tests pass and automatic build OK; unpublished

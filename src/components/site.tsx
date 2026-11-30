@@ -16,6 +16,7 @@ const nav = [
   { to: "/science", label: "Our Science" },
   { to: "/platform", label: "Products" },
   { to: "/collections", label: "Skincare Collections" },
+  { to: "/vision", label: "Our Vision" },
   { to: "/opportunity", label: "For Professionals" },
   { to: "/investors", label: "For Investors" },
   { to: "/find-a-provider", label: "Find a Provider" },

@@ -38,3 +38,4 @@
 - Keep serum suggestion votes in `serum-preferences`, with routine context separate from concern/finish choices and no efficacy percentages; regression tests protect suggestion and tie behavior.
 
 - Full-width dark editorial bands and the investor page share scoped semantic theme overrides in global CSS so headings, body copy and controls remain legible without per-component color overrides.
+- Our Vision is a separate aspirational leaf page using the public formulation inventory, never archival capital or roadmap exports, to keep sensory concepts separate from financial plans.

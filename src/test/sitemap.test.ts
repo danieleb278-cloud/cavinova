@@ -17,6 +17,7 @@ describe("Cavinova public sitemap", () => {
       "/platform",
       "/science",
       "/team",
+      "/vision",
     ]);
   });
 
