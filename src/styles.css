@@ -274,13 +274,39 @@
 }
 
 /* Science-only refinements leave existing artwork and other pages unchanged. */
+.science-page {
+  --science-surface-blush: color-mix(in oklab, var(--blush) 65%, var(--background));
+  --science-surface-teal: color-mix(in oklab, var(--teal) 32%, var(--background));
+  --science-surface-champagne: color-mix(in oklab, var(--champagne) 60%, var(--background));
+  --science-gradient-hero: linear-gradient(120deg, var(--science-surface-blush), var(--science-surface-champagne) 50%, var(--science-surface-teal));
+  --science-gradient-barrier: linear-gradient(110deg, var(--science-surface-champagne), var(--science-surface-blush) 55%, var(--science-surface-teal));
+  --science-gradient-research: linear-gradient(115deg, var(--science-surface-teal), var(--science-surface-champagne) 55%, var(--science-surface-blush));
+  --science-gradient-mechanism: linear-gradient(125deg, var(--science-surface-blush), var(--science-surface-champagne) 55%, var(--science-surface-teal));
+}
+.science-page > div > section {
+  padding-block: 2rem;
+}
+.science-page > section {
+  padding-block: 1rem;
+}
+@media (min-width: 768px) {
+  .science-page > div > section {
+    padding-block: 2.5rem;
+  }
+}
+.science-hero-band {
+  background: linear-gradient(180deg, transparent 70%, var(--background)), var(--science-gradient-hero);
+}
 .science-barrier-band {
-  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--champagne) 55%, var(--background)) 50%, var(--background));
+  background: linear-gradient(180deg, var(--background), transparent 25%, transparent 75%, var(--background)), var(--science-gradient-barrier);
+}
+.science-research-band {
+  background: linear-gradient(180deg, var(--background), transparent 20%, transparent 80%, var(--background)), var(--science-gradient-research);
 }
 .science-mechanism-band {
   --science-acoustic: #a594c7;
   --science-particle: #2aafad;
-  background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--blush) 60%, var(--background)) 38%, color-mix(in oklab, var(--champagne) 40%, var(--background)) 72%, var(--background));
+  background: linear-gradient(180deg, var(--background), transparent 15%, transparent 85%, var(--background)), var(--science-gradient-mechanism);
 }
 .science-mechanism-band .science-mechanism {
   --science-art-1: var(--blush);

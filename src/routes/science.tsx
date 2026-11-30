@@ -77,8 +77,8 @@ function Science() {
   const [step, setStep] = useState(0);
   const active = steps[step] ?? steps[0];
   return (
-    <>
-      <div className="bg-hero">
+    <div className="science-page">
+      <div className="science-hero-band">
         <Section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <Eyebrow>The science behind Cavinova</Eyebrow>
@@ -156,13 +156,13 @@ function Science() {
         </Section>
       </div>
 
-      <div id="research-at-a-glance" className="scroll-mt-24">
+      <div id="research-at-a-glance" className="science-research-band scroll-mt-24">
         <Section>
           <Eyebrow>The Research at a Glance</Eyebrow>
           <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
             Preliminary Research. Promising Results.
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
             {findings.map(({ value, title, description, source, accent }) => (
               <article key={title} className={`rounded-lg border p-5 shadow-soft sm:p-7 ${accent}`}>
                 <p className="font-serif text-5xl leading-none text-teal-deep sm:text-6xl">
@@ -176,7 +176,7 @@ function Science() {
               </article>
             ))}
           </div>
-          <div id="lab-study" className="mt-8 grid scroll-mt-24 gap-6 border-t pt-6 md:grid-cols-3">
+          <div id="lab-study" className="mt-6 grid scroll-mt-24 gap-5 border-t pt-5 md:grid-cols-3">
             {research.map(({ title, description, sources }) => (
               <article key={title}>
                 <h3 className="text-2xl">
@@ -204,7 +204,7 @@ function Science() {
             microbubbles can influence the skin barrier under specific conditions.
             <Cite ids={["B", "P"]} order={scienceReferences} />
           </p>
-          <div className="mt-8 grid items-start gap-7 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.8fr)_minmax(0,1.1fr)]">
+          <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.8fr)_minmax(0,1.1fr)]">
             <aside className="min-w-0">
               <h3 className="text-2xl">Inside a microbubble</h3>
               <figure className="mt-4">
@@ -304,7 +304,7 @@ function Science() {
               </div>
             </div>
             <div className="min-w-0">
-              <div id="mechanism-stage" aria-live="polite" aria-atomic="true" className="min-h-64">
+              <div id="mechanism-stage" aria-live="polite" aria-atomic="true">
                 <Eyebrow>
                   Step {step + 1} of {steps.length}
                 </Eyebrow>
@@ -318,7 +318,7 @@ function Science() {
               </div>
             </div>
           </div>
-          <details id="sound-and-serum" className="mt-10 scroll-mt-24 border-t pt-5">
+          <details id="sound-and-serum" className="mt-6 scroll-mt-24 border-t pt-5">
             <summary className="cursor-pointer text-base font-semibold">
               Topical delivery comparison
             </summary>
@@ -373,6 +373,6 @@ function Science() {
         </Section>
       </div>
       <References ids={scienceReferences} order={scienceReferences} />
-    </>
+    </div>
   );
 }
