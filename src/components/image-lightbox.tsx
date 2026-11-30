@@ -12,10 +12,14 @@ export function ImageLightbox({
   src,
   title,
   proportionalPreview = false,
+  width,
+  height,
 }: {
   src: string;
   title: string;
   proportionalPreview?: boolean;
+  width?: number;
+  height?: number;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -29,6 +33,8 @@ export function ImageLightbox({
           <img
             src={src}
             alt={title}
+            width={width}
+            height={height}
             className={
               proportionalPreview ? "block aspect-[3/2] w-full object-contain" : "block w-full"
             }

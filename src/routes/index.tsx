@@ -4,11 +4,11 @@ import { Eyebrow, Section, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 import { ImageLightbox } from "@/components/image-lightbox";
-import heroRender from "@/assets/cavinova-system-serum-lineup-corrected.png.asset.json";
+import heroRender from "@/assets/cavinova-system-serum-lineup.webp.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
 import spaEditorial from "@/assets/professional-spa-editorial.jpg";
-import collectionTrio from "@/assets/cavinova-combined-skincare-collection.png.asset.json";
+import collectionTrio from "@/assets/cavinova-combined-skincare-collection.webp.asset.json";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
@@ -117,6 +117,8 @@ function Home() {
             <ImageLightbox
               src={heroRender.url}
               title="Cavinova system concept: handpiece in its base with Hydrate & Glow, Smooth & Firm, and Brighten & Even Tone serum bottles"
+              width={1671}
+              height={941}
             />
             <figcaption className="mt-3 text-xs text-muted-foreground">
               Product concept rendering
@@ -135,6 +137,8 @@ function Home() {
               <ImageLightbox
                 src={collectionTrio.url}
                 title="Cavinova collection concept: Hydrate & Glow, Smooth & Firm, and Brighten & Even Tone serums and moisturizers"
+                width={1774}
+                height={887}
               />
               <figcaption className="mt-3 text-center text-xs text-muted-foreground">
                 Conceptual collection rendering · Descriptions shown are formulation goals, not established results
