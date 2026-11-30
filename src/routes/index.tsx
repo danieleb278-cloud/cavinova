@@ -8,7 +8,7 @@ import heroRender from "@/assets/luxury-skincare-device-still-life-updated.png.a
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
 import spaEditorial from "@/assets/professional-spa-editorial.jpg";
-import { serumFamilies } from "@/lib/venture-plans";
+import collectionTrio from "@/assets/cavinova-combined-skincare-collection.png.asset.json";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
@@ -130,29 +130,19 @@ function Home() {
               <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
                 Different skin. Different needs.
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Personalized skincare designed around individual concerns, from the professional
-                treatment room to the comfort of home.
-              </p>
             </div>
-            <div className="mt-10 grid gap-10 md:grid-cols-3">
-              {serumFamilies.filter((family) => family.stage === "initial").map((family) => (
-                <article key={family.name} className="min-w-0 text-center">
-                  {"image" in family && (
-                    <div className="home-collection-image">
-                      <ImageLightbox
-                        src={family.image}
-                        title={`Original concept packaging for Cavinova ${family.name}`}
-                      />
-                    </div>
-                  )}
-                  <h3 className="mt-5 text-3xl">{family.name}</h3>
-                  <p className="mt-2 text-muted-foreground">{collectionLabels[family.name]}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-5 text-center text-xs text-muted-foreground">
-              Conceptual packaging renderings · Collection names describe formulation goals
+            <figure className="mt-10">
+              <ImageLightbox
+                src={collectionTrio.url}
+                title="Cavinova collection concept: Hydrate & Glow, Smooth & Firm, and Brighten & Even Tone serums and moisturizers"
+              />
+              <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+                Conceptual collection rendering · Descriptions shown are formulation goals, not established results
+              </figcaption>
+            </figure>
+            <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-muted-foreground">
+              Personalized skincare designed around individual concerns, from the professional
+              treatment room to the comfort of home.
             </p>
             <div className="mt-7 text-center">
               <Button asChild className="home-editorial-action min-h-12 rounded-full px-6">
@@ -222,8 +212,3 @@ function Home() {
   );
 }
 const homeReferences = ["A", "P"] as const;
-const collectionLabels = {
-  "Hydrate & Glow": "Deep Hydration",
-  "Smooth & Firm": "Plump & Restore",
-  "Brighten & Even Tone": "Tone Correcting",
-} as const;
