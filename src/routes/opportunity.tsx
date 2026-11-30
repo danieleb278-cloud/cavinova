@@ -245,7 +245,7 @@ function Opportunity() {
             {[
               ["Treatment tracking", "Conceptual treatment records would track serum, duration and usage."],
               ["Usage reminders", "Proposed reminders would support treatment-supply monitoring and inventory planning."],
-              ["Optional auto replenishment", "A future provider could opt into automatic supply replenishment under the proposed business model."],
+              ["Optional auto replenishment", "Proposed usage-based reminders could support reorders, with optional automatic fulfillment chosen by a future provider."],
             ].map(([title, description]) => (
               <div key={title}><h3 className="text-2xl">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{description}</p></div>
             ))}
@@ -268,6 +268,30 @@ function Opportunity() {
           <ReferencesLink />
         </Section>
       </div>
+
+      <Section>
+        <Heading eyebrow="The proposed provider ecosystem" title="More than technology. A partner in your growth.">
+          <p>
+            The academic business concept extends beyond equipment and supplies to education,
+            visibility and support for professional aesthetic providers.
+          </p>
+        </Heading>
+        <div className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["Cavinova Academy", "A proposed education hub for serum selection, the conceptual facial workflow and provider business resources."],
+            ["Provider community & spotlights", "An envisioned professional community for sharing experience, with optional provider spotlights—not an existing network or endorsements."],
+            ["Marketing support", "Proposed treatment-menu materials, digital content and client-facing resources to help future providers introduce the facial concept."],
+            ["Onboarding & ongoing support", "Conceptual onboarding guidance and continuing support for the system, supplies and provider questions."],
+            ["Usage-based smart replenishment", "Proposed treatment-usage tracking would inform supply reminders and reorders, with optional automatic fulfillment chosen by the provider."],
+          ].map(([title, description]) => (
+            <div key={title} className="border-t pt-4">
+              <h3 className="text-2xl">{title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 text-xs text-muted-foreground">Proposed ecosystem features · No academy, provider community or fulfillment service is currently offered.</p>
+      </Section>
 
       <Section>
         <Heading eyebrow="Cavinova at Home" title="Skincare that goes home with your clients">

@@ -71,14 +71,9 @@ function Home() {
                 contact with the skin.
               </p>
               <p>
-                The skin’s outer barrier protects us—and limits the passage of many topical
-                ingredients. Delivery depends on the ingredient, formulation and skin conditions.
-                <Cite ids={["A", "K"]} order={homeReferences} />
-              </p>
-              <p>
                 Our proposed approach combines serum with acoustically responsive microbubbles and
-                ultrasound. Under suitable conditions, ultrasound makes the bubbles move—a response
-                we’re reviewing in published research on topical ingredient delivery.
+                ultrasound. What could a delivery-focused facial make possible? Explore the
+                published research behind the concept.
                 <Cite ids={["P"]} order={homeReferences} />
               </p>
               <Button asChild variant="link" className="px-0">
@@ -150,4 +145,4 @@ function Home() {
     </>
   );
 }
-const homeReferences = ["A", "K", "P"] as const;
+const homeReferences = ["P"] as const;

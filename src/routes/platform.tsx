@@ -38,7 +38,8 @@ function Platform() {
     <>
       <PageHero eyebrow="Products" title="One system. Your skincare focus.">
         Explore the proposed device, professional serum families and separate retail home-care
-        collection for professional aesthetic providers.
+        collection for professional aesthetic providers. One conceptual system would accommodate
+        interchangeable professional serum choices—not a separate machine for each family.
       </PageHero>
       <Section>
         <Eyebrow>The professional device</Eyebrow>
@@ -87,7 +88,8 @@ function Platform() {
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
           Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone focus on moisture,
           fine lines and uneven-looking tone. These are formulation goals within one facial, not
-          proven benefits.
+          proven benefits. The same proposed device and handpiece would be used with each serum
+          choice, prepared separately for the selected facial.
         </p>
         <div className="mt-8 grid gap-7 md:grid-cols-3">
           {serumFamilies.filter((family) => family.stage === "initial").map((family) => (

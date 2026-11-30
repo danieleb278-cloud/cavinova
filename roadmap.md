@@ -83,3 +83,10 @@
 - [x] Add a separate aspirational page with Professional, Home, Rituals, five-family sensory identities and signature Glass Skin concept; preserve existing imagery and pages
 - [x] Add Our Vision to shared navigation and public sitemap; keep Development retired and shared disclosure unchanged
 - [x] Verified desktop/mobile menus at 1440px/390px/320px, loaded imagery, sections, metadata, unchanged disclosures and no overflow/runtime errors; seven route/sitemap/disclosure tests pass and automatic build OK; unpublished
+
+
+## Targeted science and provider ecosystem refinements
+
+- [x] Move detailed barrier content to Science; sequence barrier, delivery, microbubble structure, preserved interactive mechanism and recovered qualified research
+- [x] Add compact conceptual professional support ecosystem; clarify interchangeable serums and utilization-led investor growth
+- [x] Verified citations, original assets, unchanged disclosures, desktop/mobile layouts, stage selection/restart and materials navigation; 18 regression tests pass; no publication

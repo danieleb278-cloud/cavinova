@@ -53,7 +53,9 @@ function Investors() {
         <h2 className="mt-4 text-4xl sm:text-5xl">One platform. Three revenue opportunities.</h2>
         <p className="mt-5 max-w-3xl text-muted-foreground">
           The academic business model would connect equipment adoption with repeat professional treatments and
-          wholesale home care.
+          wholesale home care. Growth would come from both new provider accounts and greater
+          treatment utilization at existing accounts: repeat facials would create repeat demand
+          for professional serums and microbubble supplies within the proposed model.
         </p>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {[
@@ -133,7 +135,10 @@ function Investors() {
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
           Conceptual treatment tracking, inventory reminders and optional replenishment would help
           providers manage supplies and stay connected to Cavinova as their treatment menus grow.
-          Professional education and a choice of formulations would support the ongoing relationship.
+          Professional education and interchangeable serum choices would support the ongoing
+          relationship. The proposed opportunity is not only to place more systems, but to support
+          regular use of each system and repeat supply orders—without assuming guaranteed
+          treatment volumes or provider retention.
         </p>
       </Section>
       <Section className="border-t">
