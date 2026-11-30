@@ -84,7 +84,12 @@ export function ScienceMechanism({
         d="M0 267 Q180 258 360 266 T720 266 V326 Q540 340 360 327 T0 326Z"
         fill={paint("skin")}
       />
-      <g stroke="var(--science-art-14)" strokeOpacity=".75" fill="var(--science-art-15)" fillOpacity=".55">
+      <g
+        stroke="var(--science-art-14)"
+        strokeOpacity=".75"
+        fill="var(--science-art-15)"
+        fillOpacity=".55"
+      >
         {[272, 290, 308].map((y, row) =>
           Array.from({ length: 10 }, (_, column) => (
             <rect
@@ -106,7 +111,12 @@ export function ScienceMechanism({
       />
 
       {step >= 1 && (
-        <g data-science-layer="waves" fill="none" stroke="var(--science-art-17)" strokeLinecap="round">
+        <g
+          data-science-layer="waves"
+          fill="none"
+          stroke="var(--science-art-17)"
+          strokeLinecap="round"
+        >
           {[0, 1, 2, 3].map((band) => (
             <path
               key={band}
@@ -120,7 +130,12 @@ export function ScienceMechanism({
         </g>
       )}
 
-      <g data-science-layer="bubbles" fill={paint("bubble")} stroke="var(--science-art-18)" strokeWidth="1.5">
+      <g
+        data-science-layer="bubbles"
+        fill={paint("bubble")}
+        stroke="var(--science-art-18)"
+        strokeWidth="1.5"
+      >
         {bubbles.map(([x, y, radius], index) => (
           <g key={x} transform={`translate(${x} ${y})`}>
             <g
@@ -162,7 +177,7 @@ export function ScienceMechanism({
         </g>
       )}
 
-      {step === 3 && (
+      {step >= 2 && (
         <g
           data-science-layer="delivery-guides"
           fill="none"
@@ -173,14 +188,19 @@ export function ScienceMechanism({
           {pathways.map(({ x, exit }) => (
             <path
               key={x}
-              className="science-pathway"
+              className={step === 3 ? "science-pathway" : undefined}
               opacity=".75"
               d={`M${x} 269 q-6 10 -3 18 t6 16 q2 8 -3 ${exit - 305}`}
             />
           ))}
         </g>
       )}
-      <g data-science-layer="ingredients" fill="var(--science-art-21)" stroke="var(--science-art-22)" strokeWidth="1.5">
+      <g
+        data-science-layer="ingredients"
+        fill="var(--science-art-21)"
+        stroke="var(--science-art-22)"
+        strokeWidth="1.5"
+      >
         {particles.map(([x, y, radius], index) => {
           const pathway = step === 3 ? pathways.find((path) => path.x === x) : undefined;
           const finalY = pathway?.exit ?? y;
@@ -205,7 +225,12 @@ export function ScienceMechanism({
           );
         })}
       </g>
-      <g fill="var(--science-art-23)" fontFamily="system-ui, sans-serif" fontSize="21" fontWeight="600">
+      <g
+        fill="var(--science-art-23)"
+        fontFamily="system-ui, sans-serif"
+        fontSize="21"
+        fontWeight="600"
+      >
         <text x="21" y="35">
           Concept illustration
         </text>

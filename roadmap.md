@@ -101,7 +101,7 @@
 
 - [x] Retain only approved global warm palette changes; preserve logo and illustration colors
 - [x] Restore Science page and animation component exactly to the state before the superseded request
-- [ ] Verify original Science interaction, desktop/mobile colors and disclosure; do not publish
+- [x] Verify original Science interaction, desktop/mobile colors and disclosure; superseded by subsequent verified Science refinements; not published
 
 
 ## Merge Science research sections
@@ -136,3 +136,10 @@
 - [x] Consolidated Collections into Products, preserving quiz, serum goals, future families and home-care/booster details
 - [x] Applied nine-item desktop/mobile/footer navigation; Collections permanently redirects to Products and internal links target Products
 - [x] Verified nine sitemap entries, redirects, quiz suggestions/reset and illustrative Spa Locator without submissions at 1440px/920px/390px; 18 tests pass, automatic build OK; unpublished
+
+## Science-only four-section refinement
+
+- [x] Preserve original Science hero and combined research findings with original citations
+- [x] Insert concise skin-barrier explanation and consolidate anatomy, acoustic context and four-stage animation into one How It Works section
+- [x] Verify original assets, all stages, source links, desktop/mobile layout and unchanged other pages; six regression tests pass and automatic build OK; not published
+- No original anatomical cutaway was found; reused the stored microbubble concept visual with gas-core/lipid-shell text, explicitly labeled as not a cutaway. Original research attribution is retained.
