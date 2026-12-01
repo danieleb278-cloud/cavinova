@@ -6,7 +6,7 @@ import { ImageLightbox } from "@/components/image-lightbox";
 import { productReservoirs, productHomeCollections, productSerums } from "@/lib/products-presentation";
 import { SerumMatch } from "@/components/serum-match";
 import professionalCollection from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
-import wholeSystem from "@/assets/cavinova-whole-system-overview.webp.asset.json";
+import wholeSystem from "@/assets/cavinova-whole-system-hero.webp.asset.json";
 import handpieceReservoirs from "@/assets/cavinova-handpiece-reservoirs.webp.asset.json";
 import touchscreenConsole from "@/assets/cavinova-touchscreen-console.webp.asset.json";
 import microbubbleBlister from "@/assets/cavinova-microbubble-blister.webp.asset.json";
@@ -28,19 +28,19 @@ function Platform() {
   return (
     <div className="products-page">
       <div className="products-band products-band-blush">
-        <Section>
-          <div className="max-w-2xl">
+        <Section className="grid items-center gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+          <div className="min-w-0">
             <Eyebrow>The Cavinova System</Eyebrow>
             <h1 className="mt-3 text-4xl leading-tight sm:text-5xl xl:text-6xl">One system. Endless possibilities.</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Intelligent ultrasound, acoustic-responsive microbubbles and targeted professional formulations, brought together in one personalized facial experience.</p>
             <p className="mt-4 text-xs text-muted-foreground">Proposed system and formulation concepts · Not commercially available</p>
           </div>
-          <figure className="mt-6 min-w-0">
+          <figure className="mt-6 min-w-0 lg:mt-0">
             <ImageLightbox
               src={wholeSystem.url}
-              title="Cavinova system concept: ultrasound console with touchscreen, handpiece, interchangeable reservoirs and professional serum lineup"
-              width={1672}
-              height={941}
+              title="Cavinova system concept: ultrasound handpiece in its base, touchscreen console, 5 mL and 10 mL reservoirs, freeze-dried microbubble doses and three professional serums"
+              width={1536}
+              height={1024}
             />
             <figcaption className="mt-2 text-xs text-muted-foreground">
               Conceptual system rendering · Proposed components
