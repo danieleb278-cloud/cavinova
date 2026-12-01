@@ -2,9 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Eyebrow, Section, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
+import { ImageLightbox } from "@/components/image-lightbox";
 import { ProductImageSlot } from "@/components/product-image-slot";
-import { productReservoirs, productSerums } from "@/lib/products-presentation";
+import { productReservoirs, productHomeCollections, productSerums } from "@/lib/products-presentation";
 import { SerumMatch } from "@/components/serum-match";
+import professionalCollection from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
 
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
@@ -79,8 +81,25 @@ function Platform() {
             <div><Eyebrow>Professional skincare</Eyebrow><h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Different skin. Different needs.</h2></div>
             <div><p className="leading-relaxed text-muted-foreground">Three targeted professional serum families, each designed around a primary skincare concern while supporting a personalized facial experience.</p><p className="mt-3 text-xs text-muted-foreground">Proposed formulation goals · Not demonstrated product benefits</p></div>
           </div>
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {productSerums.map((family) => <article key={family.name} className="min-w-0"><ProductImageSlot label={`${family.name} professional backbar`} compact /><p className="mt-4 text-xs text-muted-foreground">Professional formulation concept</p><h3 className="mt-2 text-2xl">{family.name}</h3><p className="mt-2 text-sm text-muted-foreground">{family.goal}</p></article>)}
+          <div className="mt-6 grid items-center gap-6 md:grid-cols-[1.05fr_1fr] md:gap-10">
+            <figure className="min-w-0">
+              <ImageLightbox
+                src={professionalCollection.url}
+                title="Cavinova professional serum collection concept: Hydrate & Glow, Smooth & Firm and Brighten & Even Tone treatment serums on a spa backbar"
+                width={1536}
+                height={1024}
+                proportionalPreview
+              />
+              <figcaption className="mt-2 text-xs text-muted-foreground">Conceptual professional backbar rendering</figcaption>
+            </figure>
+            <dl className="min-w-0 divide-y border-y">
+              {productSerums.map((family) => (
+                <div key={family.name} className="py-3 first:pt-0 last:pb-0">
+                  <dt className="text-2xl">{family.name}</dt>
+                  <dd className="mt-1 text-sm text-muted-foreground">{family.goal}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Section>
       </div>
@@ -92,8 +111,21 @@ function Platform() {
             <p className="leading-relaxed text-muted-foreground">Complementary home skincare collections pair a targeted serum with a moisturizer, extending the personalized skincare ritual beyond the professional facial. Home formulations are distinct from professional treatment formulations.</p>
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {productSerums.map((family) => <article key={family.name} className="min-w-0"><ProductImageSlot label={`${family.name} home collection pair`} compact /><h3 className="mt-4 text-2xl">{family.name}</h3><p className="mt-2 text-sm text-muted-foreground">Targeted home serum + matching moisturizer</p><p className="mt-2 text-xs text-muted-foreground">Separate home formulation concepts</p></article>)}
+            {productHomeCollections.map((family) => (
+              <article key={family.name} className="min-w-0">
+                <ImageLightbox
+                  src={family.image}
+                  title={`Cavinova ${family.name} home collection concept: targeted serum and matching moisturizer`}
+                  width={1536}
+                  height={1024}
+                  proportionalPreview
+                />
+                <h3 className="mt-4 text-2xl">{family.name}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">Targeted home serum + matching moisturizer</p>
+              </article>
+            ))}
           </div>
+          <p className="mt-4 text-xs text-muted-foreground">Conceptual home collection renderings · Separate home formulation concepts</p>
         </Section>
       </div>
       <div className="products-band products-band-aqua">

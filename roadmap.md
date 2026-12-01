@@ -3,6 +3,8 @@
 ## Products-only six-section redesign
 
 - [x] Rebuilt six compact alternating editorial sections with supplied copy and ten clean approved-image slots, plus matching result slots
+- [x] Professional skincare section now shows one approved photo of all three treatment serums beside the three family descriptions
+- [x] Cavinova at home section now shows the three approved serum-and-moisturizer photos, one per family
 - [x] Preserved the questionnaire and archived displaced workflow/future-family content without editing other pages
 - [x] Verified specifications, questionnaire/reset, links and layouts at 1440/920/390/320 px; 18 tests pass, build OK; not published
 
