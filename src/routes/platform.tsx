@@ -51,8 +51,8 @@ function Platform() {
       </div>
 
       <div className="products-band products-band-champagne">
-        <Section className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
-          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+        <Section className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+          <div className="grid min-w-0 grid-cols-1 gap-4">
             <figure className="min-w-0">
               <ImageLightbox
                 src={handpieceReservoirs.url}
