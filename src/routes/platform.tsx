@@ -3,10 +3,13 @@ import { ArrowRight, Check } from "lucide-react";
 import { Eyebrow, Section, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { ImageLightbox } from "@/components/image-lightbox";
-import { ProductImageSlot } from "@/components/product-image-slot";
 import { productReservoirs, productHomeCollections, productSerums } from "@/lib/products-presentation";
 import { SerumMatch } from "@/components/serum-match";
 import professionalCollection from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
+import wholeSystem from "@/assets/cavinova-whole-system-overview.webp.asset.json";
+import handpieceReservoirs from "@/assets/cavinova-handpiece-reservoirs.webp.asset.json";
+import touchscreenConsole from "@/assets/cavinova-touchscreen-console.webp.asset.json";
+import microbubbleBlister from "@/assets/cavinova-microbubble-blister.webp.asset.json";
 
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
@@ -25,22 +28,52 @@ function Platform() {
   return (
     <div className="products-page">
       <div className="products-band products-band-blush">
-        <Section className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
-          <div className="min-w-0">
+        <Section>
+          <div className="max-w-2xl">
             <Eyebrow>The Cavinova System</Eyebrow>
             <h1 className="mt-3 text-4xl leading-tight sm:text-5xl xl:text-6xl">One system. Endless possibilities.</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Intelligent ultrasound, acoustic-responsive microbubbles and targeted professional formulations, brought together in one personalized facial experience.</p>
             <p className="mt-4 text-xs text-muted-foreground">Proposed system and formulation concepts · Not commercially available</p>
           </div>
-          <ProductImageSlot label="Combined Cavinova system" />
+          <figure className="mt-6 min-w-0">
+            <ImageLightbox
+              src={wholeSystem.url}
+              title="Cavinova system concept: ultrasound console with touchscreen, handpiece, interchangeable reservoirs and professional serum lineup"
+              width={1672}
+              height={941}
+            />
+            <figcaption className="mt-2 text-xs text-muted-foreground">
+              Conceptual system rendering · Proposed components
+            </figcaption>
+          </figure>
         </Section>
       </div>
 
       <div className="products-band products-band-champagne">
-        <Section className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
-          <div className="grid min-w-0 grid-cols-2 gap-3">
-            <ProductImageSlot label="Ultrasound handpiece" compact />
-            <ProductImageSlot label="Touchscreen console" compact />
+        <Section className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+            <figure className="min-w-0">
+              <ImageLightbox
+                src={handpieceReservoirs.url}
+                title="Cavinova ultrasound handpiece in its base with interchangeable 5 mL and 10 mL serum reservoirs"
+                width={1536}
+                height={1024}
+              />
+              <figcaption className="mt-2 text-xs text-muted-foreground">
+                Conceptual handpiece rendering
+              </figcaption>
+            </figure>
+            <figure className="min-w-0">
+              <ImageLightbox
+                src={touchscreenConsole.url}
+                title="Cavinova touchscreen console showing serum selection and 30- or 60-minute duration choices"
+                width={1536}
+                height={1024}
+              />
+              <figcaption className="mt-2 text-xs text-muted-foreground">
+                Illustrative touchscreen interface
+              </figcaption>
+            </figure>
           </div>
           <div className="min-w-0">
             <Eyebrow>Intelligent by design</Eyebrow>
@@ -71,7 +104,17 @@ function Platform() {
             <p className="mt-4 leading-relaxed text-muted-foreground">Our concept pairs targeted professional serums with a preportioned freeze-dried microbubble dose, designed to be mixed before treatment.</p>
             <Button asChild variant="link" className="mt-4 h-auto whitespace-normal px-0 text-left"><Link to="/science">Explore the microbubble mechanism <ArrowRight aria-hidden="true" /></Link></Button>
           </div>
-          <ProductImageSlot label="Preportioned microbubble blister" />
+          <figure className="min-w-0">
+            <ImageLightbox
+              src={microbubbleBlister.url}
+              title="Cavinova acoustic-responsive microbubble concept: freeze-dried doses in a blister strip beside their packaging"
+              width={1774}
+              height={887}
+            />
+            <figcaption className="mt-2 text-xs text-muted-foreground">
+              Conceptual consumable rendering · Preportioned doses
+            </figcaption>
+          </figure>
         </Section>
       </div>
 
