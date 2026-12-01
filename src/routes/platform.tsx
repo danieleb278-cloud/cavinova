@@ -10,6 +10,7 @@ import wholeSystem from "@/assets/cavinova-whole-system-hero.webp.asset.json";
 import handpieceReservoirs from "@/assets/cavinova-handpiece-reservoirs.webp.asset.json";
 import touchscreenConsole from "@/assets/cavinova-touchscreen-console.webp.asset.json";
 import microbubbleBlister from "@/assets/cavinova-microbubble-blister.webp.asset.json";
+import aquaReservoirs from "@/assets/cavinova-aqua-reservoirs.webp.asset.json";
 
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
@@ -81,14 +82,27 @@ function Platform() {
             <p className="mt-4 leading-relaxed text-muted-foreground">The Cavinova system concept pairs an ergonomic ultrasound handpiece with intelligent touchscreen controls, making personalization part of the treatment experience.</p>
             <h3 className="mt-5 font-sans text-sm font-semibold">Proposed features</h3>
             <p className="mt-3 text-sm font-semibold">Interchangeable snap-in reservoirs</p>
-            <dl className="mt-2 grid grid-cols-2 gap-3 border-y py-3">
-              {productReservoirs.map(({ durationMinutes, volumeMl, capacityMl }) => (
-                <div key={durationMinutes}>
-                  <dt className="font-serif text-2xl">{durationMinutes} minutes</dt>
-                  <dd className="mt-1 text-xs text-muted-foreground">{volumeMl} mL fill · {capacityMl} mL capacity</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-2 grid items-center gap-4 border-y py-3 sm:grid-cols-[0.85fr_1.15fr]">
+              <dl className="grid grid-cols-2 gap-3">
+                {productReservoirs.map(({ durationMinutes, volumeMl, capacityMl }) => (
+                  <div key={durationMinutes}>
+                    <dt className="font-serif text-2xl">{durationMinutes} minutes</dt>
+                    <dd className="mt-1 text-xs text-muted-foreground">{volumeMl} mL fill · {capacityMl} mL capacity</dd>
+                  </div>
+                ))}
+              </dl>
+              <figure className="min-w-0">
+                <ImageLightbox
+                  src={aquaReservoirs.url}
+                  title="Cavinova proposed 5 mL and 10 mL snap-in reservoirs filled with bubbly aqua serum"
+                  width={1536}
+                  height={1024}
+                />
+                <figcaption className="mt-2 text-xs text-muted-foreground">
+                  Conceptual reservoir rendering · 5 mL and 10 mL
+                </figcaption>
+              </figure>
+            </div>
             <ul className="mt-3 space-y-2">
               {controls.map((feature) => <li key={feature} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-1 size-4 shrink-0 text-teal-deep" aria-hidden="true" />{feature}</li>)}
             </ul>
