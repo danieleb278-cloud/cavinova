@@ -184,71 +184,270 @@
   }
 }
 
-/* Our Vision: scoped luxury editorial surfaces and reserved approved-artwork slots. */
+/* Our Vision: one continuous dreamlike narrative, scoped away from every other page. */
 .vision-page {
-  --vision-blush: color-mix(in oklab, var(--blush) 58%, var(--background));
-  --vision-aqua: color-mix(in oklab, var(--teal) 32%, var(--background));
-  --vision-champagne: color-mix(in oklab, var(--champagne) 58%, var(--background));
-}
-.vision-page > section:not(.vision-hero),
-.vision-band > section {
-  padding-block: 3rem;
-}
-.vision-band {
-  background:
-    linear-gradient(180deg, var(--background), transparent 18%, transparent 82%, var(--background)),
-    var(--vision-band-gradient);
-}
-.vision-band-blush {
-  --vision-band-gradient: linear-gradient(115deg, var(--vision-blush), var(--vision-champagne) 58%, var(--vision-aqua));
-}
-.vision-band-aqua {
-  --vision-band-gradient: linear-gradient(115deg, var(--vision-aqua), var(--vision-champagne) 55%, var(--vision-blush));
-}
-.vision-band-champagne {
-  --vision-band-gradient: linear-gradient(115deg, var(--vision-champagne), var(--vision-blush) 58%, var(--vision-aqua));
-}
-.vision-hero {
-  background:
-    linear-gradient(180deg, transparent 72%, var(--background)),
-    linear-gradient(115deg, var(--vision-blush), var(--vision-champagne) 55%, var(--vision-aqua));
-}
-.vision-hero-mark {
-  position: absolute;
-  z-index: -10;
-  top: 50%;
-  right: 0;
-  width: 48%;
-  max-width: 680px;
-  height: auto;
-  transform: translateY(-50%);
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
-  mask-image: linear-gradient(to right, transparent, #000 45%);
-}
-.vision-image-frame {
+  --background: var(--vision-pearl);
+  --vision-pearl: oklch(0.978 0.008 80);
+  --vision-icy-aqua: oklch(0.94 0.025 190);
+  --vision-lavender: oklch(0.91 0.035 300);
+  --vision-cool-blush: color-mix(in oklab, var(--blush) 72%, var(--vision-pearl));
+  --vision-atmosphere: color-mix(in oklab, var(--teal-deep) 20%, transparent);
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 2);
-  background: color-mix(in oklab, var(--card) 72%, transparent);
-  box-shadow: var(--shadow-soft);
+  background-color: var(--vision-pearl);
+  background-image:
+    radial-gradient(ellipse 62% 23% at 4% 5%, color-mix(in oklab, var(--vision-lavender) 72%, transparent), transparent 74%),
+    radial-gradient(ellipse 58% 25% at 98% 27%, color-mix(in oklab, var(--vision-icy-aqua) 82%, transparent), transparent 76%),
+    radial-gradient(ellipse 64% 24% at 0% 55%, color-mix(in oklab, var(--vision-cool-blush) 74%, transparent), transparent 76%),
+    radial-gradient(ellipse 60% 25% at 100% 77%, color-mix(in oklab, var(--vision-lavender) 58%, transparent), transparent 76%),
+    linear-gradient(180deg, var(--vision-pearl), var(--vision-icy-aqua) 34%, var(--vision-pearl) 57%, var(--vision-cool-blush) 82%, var(--vision-pearl));
+  color: var(--foreground);
 }
-.vision-image-slot {
+.vision-content {
+  position: relative;
+  z-index: 1;
+}
+.vision-atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vision-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--vision-atmosphere);
+  stroke-width: 1.25;
+  opacity: 0.24;
+}
+.vision-bubble {
+  position: absolute;
+  border: 1px solid var(--vision-atmosphere);
+  border-radius: 9999px;
+  opacity: 0.18;
+}
+.vision-bubble-one {
+  top: 9%;
+  left: 7%;
+  width: 7rem;
+  height: 7rem;
+}
+.vision-bubble-two {
+  top: 31%;
+  right: 9%;
+  width: 11rem;
+  height: 11rem;
+}
+.vision-bubble-three {
+  top: 59%;
+  left: 11%;
+  width: 5rem;
+  height: 5rem;
+}
+.vision-bubble-four {
+  right: 6%;
+  bottom: 12%;
+  width: 8rem;
+  height: 8rem;
+}
+.vision-opening {
+  width: min(100% - 3rem, 50rem);
+  margin-inline: auto;
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+.vision-opening-mark {
+  width: min(19rem, 72vw);
+  height: auto;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.25rem);
+}
+.vision-opening-subtitle {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+.vision-opening-copy {
+  max-width: 43rem;
+  margin: 1.75rem auto 0;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+.vision-opening-copy > p + p {
+  margin-top: 1.1rem;
+}
+.vision-opening-copy .vision-academic-note {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.vision-narrative {
+  width: min(100% - 3rem, 80rem);
+  margin-inline: auto;
+  padding-block: 1rem clamp(3rem, 6vw, 5rem);
+}
+.vision-storybeat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36rem) minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-items: center;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.vision-storybeat + .vision-storybeat,
+.vision-storybeat + .vision-interlude,
+.vision-interlude + .vision-storybeat {
+  margin-top: clamp(2.75rem, 5vw, 5rem);
+}
+.vision-prose {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+.vision-prose > p + p {
+  margin-top: 1rem;
+}
+.vision-prose .vision-heading {
+  margin-bottom: 1.25rem;
+}
+.vision-heading {
+  margin-top: 0.65rem;
+  font-size: clamp(2.25rem, 4vw, 3.35rem);
+  line-height: 1.12;
+}
+.vision-lede {
+  font-family: var(--font-serif);
+  color: var(--foreground);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 1.5;
+}
+.vision-media {
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 20rem;
+  margin: 0;
+  justify-self: center;
+}
+.vision-media-left {
+  grid-column: 1;
+}
+.vision-media-right {
+  grid-column: 3;
+}
+.vision-media img {
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 54%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 54%, transparent 100%);
+}
+.vision-placeholder {
+  position: relative;
+  isolation: isolate;
   display: flex;
   width: 100%;
   min-width: 0;
-  aspect-ratio: 4 / 3;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 1.25rem;
-  border: 1px dashed var(--border);
-  border-radius: calc(var(--radius) * 2);
-  background: color-mix(in oklab, var(--card) 62%, transparent);
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  text-align: center;
 }
-.vision-image-slot-wide {
-  aspect-ratio: 16 / 6;
+.vision-placeholder::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3%;
+  border: 1px solid color-mix(in oklab, var(--teal-deep) 15%, transparent);
+  border-radius: 48% 52% 45% 55% / 54% 45% 55% 46%;
+  background: radial-gradient(ellipse, color-mix(in oklab, var(--vision-pearl) 46%, transparent), transparent 72%);
+}
+.vision-placeholder-landscape {
+  aspect-ratio: 4 / 3;
+}
+.vision-placeholder-portrait {
+  aspect-ratio: 4 / 5;
+}
+.vision-placeholder-transparent {
+  aspect-ratio: 1;
+}
+.vision-placeholder-transparent::before {
+  border-style: dashed;
+  border-radius: 9999px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--vision-icy-aqua) 34%, transparent), transparent 70%);
+}
+.vision-placeholder-kicker,
+.vision-concept-label {
+  color: var(--teal-deep);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.vision-placeholder-label {
+  max-width: 15rem;
+  color: var(--foreground);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.35;
+}
+.vision-placeholder-note {
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+}
+.vision-interlude {
+  max-width: 40rem;
+  margin-inline: auto;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  text-align: center;
+}
+.vision-interlude .vision-heading {
+  margin-bottom: 1.25rem;
+}
+.vision-collection-title,
+.vision-ritual-title {
+  margin-bottom: 0.9rem;
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  line-height: 1.2;
+}
+.vision-concept-label {
+  margin-bottom: 0.65rem;
+}
+.vision-closing {
+  width: min(100% - 3rem, 44rem);
+  margin-inline: auto;
+  padding-block: 1rem clamp(3.5rem, 7vw, 6rem);
+  text-align: center;
+}
+.vision-closing-copy {
+  margin-top: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+.vision-closing-copy > p + p {
+  margin-top: 1.25rem;
+}
+.vision-closing-copy .vision-closing-statement {
+  color: var(--foreground);
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.45;
+}
+.vision-closing-copy .vision-signature {
+  color: var(--foreground);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
 }
 .vision-page .vision-action {
   background-color: var(--rose);
@@ -256,29 +455,65 @@
   box-shadow: var(--shadow-soft);
 }
 .vision-page .vision-action:hover {
-  background-color: color-mix(in oklab, var(--rose) 88%, var(--background));
+  background-color: color-mix(in oklab, var(--rose) 88%, var(--vision-pearl));
 }
-@media (min-width: 768px) {
-  .vision-page > section:not(.vision-hero),
-  .vision-band > section {
-    padding-block: 4rem;
+@media (max-width: 1099px) {
+  .vision-narrative {
+    width: min(100% - 3rem, 42rem);
+  }
+  .vision-storybeat {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .vision-prose {
+    width: 100%;
+  }
+  .vision-media {
+    width: min(100%, 25rem);
+    max-width: none;
+    align-self: center;
+  }
+  .vision-media-left {
+    align-self: flex-start;
+  }
+  .vision-media-right {
+    align-self: flex-end;
   }
 }
 @media (max-width: 639px) {
-  .vision-hero-mark {
-    top: auto;
-    right: auto;
-    bottom: 1.75rem;
-    left: 50%;
-    width: 64%;
-    transform: translateX(-50%);
-    z-index: 0;
-    opacity: 0.8;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  .vision-opening,
+  .vision-narrative,
+  .vision-closing {
+    width: min(100% - 2.5rem, 40rem);
   }
-  .vision-image-slot-wide {
-    aspect-ratio: 4 / 3;
+  .vision-opening {
+    padding-top: 2.75rem;
+  }
+  .vision-opening-copy,
+  .vision-prose,
+  .vision-interlude,
+  .vision-closing-copy {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .vision-storybeat + .vision-storybeat,
+  .vision-storybeat + .vision-interlude,
+  .vision-interlude + .vision-storybeat {
+    margin-top: 3rem;
+  }
+  .vision-media,
+  .vision-media-left,
+  .vision-media-right {
+    width: min(100%, 22rem);
+    align-self: center;
+  }
+  .vision-placeholder-label {
+    font-size: 1.1rem;
+  }
+  .vision-bubble {
+    opacity: 0.12;
   }
 }
 

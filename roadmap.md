@@ -179,3 +179,9 @@
 - [x] Apply the approved narrative in readable editorial sections with Professional, Home and Rituals experiences
 - [x] Reuse approved professional/home imagery; reserve two future-packaging and two sensory-image slots
 - [x] Verify responsive layouts, image enlargement, professional link, disclosures and unchanged navigation; do not publish
+
+## Our Vision continuous editorial narrative
+
+- [x] Replace rigid sections/cards with a centered, staggered narrative and scoped pearl/aqua/lavender/blush atmosphere
+- [x] Preserve approved opening and ritual copy; reserve seven named slots for spa, vanity, future packaging and transparent sensory artwork
+- [x] Verify responsive stacking, placeholders, references and professional link at 1440/390/320 px; no overflow, overlap or runtime errors; do not publish
