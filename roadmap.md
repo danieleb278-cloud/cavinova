@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## Investors-only visual placement
+
+- [x] Replace hero science diagram with a sound-wave graphic and place supplied four-stage science image in the frontier section
+- [x] Replace revenue numbers with product graphics, add consumer expo image/professional placeholder, and swap partner seals
+- [x] Verify all images loaded, enlargement and inquiry links worked at desktop/mobile widths; nine tests passed and automatic build OK; not published
+
 ## For Professionals focused refinement
 
 - [x] Preserve hero/comparison/starter imagery, calculator and provider inquiry while applying the requested compact editorial copy

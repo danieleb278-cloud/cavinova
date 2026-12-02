@@ -1,9 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Store } from "lucide-react";
 import { Eyebrow, Section, seo } from "@/components/site";
 import { ImageLightbox } from "@/components/image-lightbox";
-import deliveryDiagramAsset from "@/assets/microbubble-science-and-skin-delivery.webp.asset.json";
-import partnerProgramAsset from "@/assets/cavinova-premier-partner-program.webp.asset.json";
+import deliveryDiagramAsset from "@/assets/investor-four-stage-delivery.webp.asset.json";
+import expoBoothAsset from "@/assets/cavinova-expo-booth.webp.asset.json";
+import partnerProgramAsset from "@/assets/cavinova-premier-partner-tier-badges.webp.asset.json";
+import equipmentAsset from "@/assets/cavinova-whole-system-hero.webp.asset.json";
+import consumablesAsset from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
+import homeSkincareAsset from "@/assets/cavinova-combined-skincare-collection.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 
@@ -18,17 +22,20 @@ const providerSettings = [
 
 const revenuePillars = [
   {
-    number: "01",
+    image: equipmentAsset.url,
+    alt: "Conceptual Cavinova professional equipment and treatment system",
     title: "Professional equipment",
     body: "A proposed treatment system for professional settings, bringing the handpiece, intelligent controls and personalized workflow together.",
   },
   {
-    number: "02",
+    image: consumablesAsset.url,
+    alt: "Conceptual Cavinova professional serum consumables",
     title: "Professional consumables",
     body: "Targeted professional serums and preportioned microbubble doses that could create a recurring supply relationship around repeat treatments.",
   },
   {
-    number: "03",
+    image: homeSkincareAsset.url,
+    alt: "Conceptual Cavinova take-home skincare collections",
     title: "Wholesale take-home skincare",
     body: "Separate serum-and-moisturizer collections that providers could offer to support their clients’ home skincare routines.",
   },
@@ -91,20 +98,43 @@ function Investors() {
             </p>
           </div>
           <div className="investor-hero-card p-5 sm:p-6">
-            <ImageLightbox
-              src={deliveryDiagramAsset.url}
-              title="Illustrative diagram of microbubble anatomy, the skin barrier and the proposed four-step ultrasound delivery mechanism"
-              width={1920}
-              height={1080}
-            />
+            <svg
+              viewBox="0 0 600 260"
+              role="img"
+              aria-label="Illustrative acoustic sound-wave graphic"
+              className="block aspect-[30/13] w-full text-teal"
+            >
+              <defs>
+                <linearGradient id="investor-acoustic-wave" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="currentColor" className="text-rose" />
+                  <stop offset="0.5" stopColor="currentColor" className="text-primary" />
+                  <stop offset="1" stopColor="currentColor" className="text-teal" />
+                </linearGradient>
+              </defs>
+              <path d="M30 130H570" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+              {Array.from({ length: 43 }, (_, index) => {
+                const distance = Math.abs(index - 21);
+                const height = 12 + 172 * Math.exp(-(distance * distance) / 80) * (0.65 + 0.35 * Math.cos(index * 0.9));
+                return (
+                  <rect
+                    key={index}
+                    x={44 + index * 12}
+                    y={130 - height / 2}
+                    width={5}
+                    height={height}
+                    rx={2.5}
+                    fill="url(#investor-acoustic-wave)"
+                  />
+                );
+              })}
+            </svg>
             <p className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">Beyond the surface.</p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               A delivery-led professional skincare concept connecting scientific inquiry,
               personalized treatments and a future brand ecosystem.
             </p>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Illustrative concept diagram of the underlying ultrasound and acoustically responsive
-              microbubble research · Not a Cavinova treatment, product or demonstrated result
+              Illustrative acoustic graphic · Not measured Cavinova output
             </p>
           </div>
         </Section>
@@ -117,6 +147,18 @@ function Investors() {
             <h2 className="mt-4 max-w-md text-4xl leading-tight sm:text-5xl">
               A different frontier for skincare
             </h2>
+            <figure className="mt-6 overflow-hidden rounded-lg border">
+              <ImageLightbox
+                src={deliveryDiagramAsset.url}
+                title="Illustrative four-stage science diagram: application, acoustic activation, temporary pathway formation and enhanced delivery"
+                width={1600}
+                height={900}
+              />
+              <figcaption className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                Illustrative mechanism under specific research conditions—not Cavinova safety,
+                efficacy or performance. Ingredient examples are not confirmed Cavinova formulations.
+              </figcaption>
+            </figure>
           </div>
           <div className="max-w-2xl space-y-5 leading-relaxed text-muted-foreground">
             <p>
@@ -195,13 +237,16 @@ function Investors() {
         </div>
         <div className="mt-9 grid gap-5 md:grid-cols-3">
           {revenuePillars.map((pillar) => (
-            <article key={pillar.title} className="rounded-2xl border bg-card/55 p-6 shadow-soft">
-              <p className="text-xs font-semibold tracking-[0.25em] text-primary">{pillar.number}</p>
-              <h3 className="mt-5 text-3xl leading-tight">{pillar.title}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{pillar.body}</p>
+            <article key={pillar.title} className="overflow-hidden rounded-lg border bg-card/55 shadow-soft">
+              <ImageLightbox src={pillar.image} title={pillar.alt} proportionalPreview />
+              <div className="p-6">
+                <h3 className="text-3xl leading-tight">{pillar.title}</h3>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{pillar.body}</p>
+              </div>
             </article>
           ))}
         </div>
+        <p className="mt-4 text-xs text-muted-foreground">Conceptual product graphics · Not commercially available</p>
       </Section>
 
       <div className="investor-band investor-band-aqua">
@@ -216,6 +261,18 @@ function Investors() {
             <article className="rounded-2xl border bg-card/60 p-6 sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Consumer</p>
               <h3 className="mt-3 text-3xl">Build awareness</h3>
+              <figure className="mt-5 overflow-hidden rounded-lg border">
+                <ImageLightbox
+                  src={expoBoothAsset.url}
+                  title="Conceptual Cavinova expo booth with visitors and a skincare display"
+                  proportionalPreview
+                  width={1536}
+                  height={1024}
+                />
+                <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                  Illustrative expo concept · Not an actual Cavinova event or partnership
+                </figcaption>
+              </figure>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Social media, targeted digital marketing and potential creator partnerships could
                 introduce the delivery-focused experience and help consumers discover the concept.
@@ -224,6 +281,10 @@ function Investors() {
             <article className="rounded-2xl border bg-card/60 p-6 sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Professional</p>
               <h3 className="mt-3 text-3xl">Support adoption</h3>
+              <div className="mt-5 flex aspect-[3/2] flex-col items-center justify-center gap-4 rounded-lg border border-dashed bg-muted/50 text-muted-foreground">
+                <Store className="h-10 w-10 text-primary" strokeWidth={1} aria-hidden />
+                <p className="px-5 text-center text-sm">Professional outreach image pending</p>
+              </div>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Direct sales, trade shows, professional education and demonstrations could help
                 providers understand the concept, workflow and training requirements.
@@ -267,9 +328,8 @@ function Investors() {
               <figure className="mt-5 overflow-hidden rounded-2xl border bg-card">
                 <ImageLightbox
                   src={partnerProgramAsset.url}
-                  title="Conceptual Cavinova Premier Partner Program graphic showing proposed Silver, Gold, Platinum and Elite recognition levels"
-                  width={1600}
-                  height={900}
+                  title="Conceptual Cavinova Premier Partner tier seals: Silver, Gold, Platinum and Elite"
+                  proportionalPreview
                 />
                 <figcaption className="px-4 py-3 text-xs text-muted-foreground">
                   Conceptual program graphic · Proposed recognition levels only, not an offered
