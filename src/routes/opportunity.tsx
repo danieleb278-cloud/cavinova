@@ -7,7 +7,6 @@ import { ImageLightbox } from "@/components/image-lightbox";
 import { Button } from "@/components/ui/button";
 import { ProfessionalCalculator } from "@/components/professional-calculator";
 import { Cite, References } from "@/components/references";
-import boosterWandAsset from "@/assets/take-home-booster-wand.png.asset.json";
 import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
 import spaBagExchange from "@/assets/cavinova-luxury-spa-bag-exchange.webp.asset.json";
 import workflowAsset from "@/assets/cavinova-professional-workflow.webp.asset.json";
@@ -28,10 +27,6 @@ export const Route = createFileRoute("/opportunity")({
 
 const landscape = "/images/opportunity/treatment-landscape.webp";
 const professionalReferences = ["H", "M", "U"] as const;
-
-const boosterWand = boosterWandAsset.url;
-const boosterWandAlt =
-  "Concept rendering of the proposed Cavinova take-home booster wand resting on a stone countertop beside a folded towel.";
 
 const starterPackage = starterPackageAsset.url;
 const starterPackageAlt =
@@ -413,26 +408,6 @@ function Opportunity() {
             </figcaption>
           </figure>
         </div>
-        <aside className="mt-6 max-w-3xl overflow-hidden rounded-md border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
-          <figure className="overflow-hidden border-b border-border sm:border-b-0 sm:border-r">
-            <ImageLightbox src={boosterWand} title={boosterWandAlt} />
-            <figcaption className="px-4 py-3 text-xs text-muted-foreground">
-              Conceptual product rendering
-            </figcaption>
-          </figure>
-          <div className="p-5 sm:p-6">
-            <p className="inline-flex items-center gap-2 rounded-md border bg-secondary/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">
-              <FlaskConical aria-hidden className="size-3.5" /> Proposed concept
-            </p>
-            <h3 className="mt-3 font-serif text-xl font-semibold leading-snug">
-              Take-home booster wand
-            </h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground">
-              The business concept includes an optional, battery-powered booster pen for potential
-              use with proposed Cavinova home-care serums.
-            </p>
-          </div>
-        </aside>
       </Section>
 
       <Section>
