@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Store } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Eyebrow, Section, seo } from "@/components/site";
 import { ImageLightbox } from "@/components/image-lightbox";
 import deliveryDiagramAsset from "@/assets/investor-four-stage-delivery.webp.asset.json";
 import expoBoothAsset from "@/assets/cavinova-expo-booth.webp.asset.json";
+import consumerAwarenessAsset from "@/assets/cavinova-consumer-awareness.webp.asset.json";
 import partnerProgramAsset from "@/assets/cavinova-premier-partner-program-updated.webp.asset.json";
 import equipmentAsset from "@/assets/cavinova-whole-system-hero.webp.asset.json";
 import consumablesAsset from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
@@ -261,10 +262,18 @@ function Investors() {
             <article className="rounded-2xl border bg-card/60 p-6 sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Consumer</p>
               <h3 className="mt-3 text-3xl">Build awareness</h3>
-              <div className="mt-5 flex aspect-[3/2] flex-col items-center justify-center gap-4 rounded-lg border border-dashed bg-muted/50 text-muted-foreground">
-                <Store className="h-10 w-10 text-primary" strokeWidth={1} aria-hidden />
-                <p className="px-5 text-center text-sm">Consumer awareness image pending</p>
-              </div>
+              <figure className="mt-5 overflow-hidden rounded-lg border">
+                <ImageLightbox
+                  src={consumerAwarenessAsset.url}
+                  title="Illustrative consumer awareness photo of a woman looking at her phone"
+                  proportionalPreview
+                  width={1536}
+                  height={1024}
+                />
+                <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                  Illustrative consumer photo · Not a Cavinova customer or treatment result
+                </figcaption>
+              </figure>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Social media, targeted digital marketing and potential creator partnerships could
                 introduce the delivery-focused experience and help consumers discover the concept.
