@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Eyebrow, Section, Waveform, seo } from "@/components/site";
+import { Eyebrow, Section, seo } from "@/components/site";
 import { ImageLightbox } from "@/components/image-lightbox";
+import deliveryDiagramAsset from "@/assets/microbubble-science-and-skin-delivery.webp.asset.json";
 import partnerProgramAsset from "@/assets/cavinova-premier-partner-program.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
@@ -70,7 +71,7 @@ function Investors() {
   return (
     <div className="investor-page bg-background text-foreground">
       <div className="investor-band investor-band-blush">
-        <Section className="investor-hero-section grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <Section className="investor-hero-section grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div>
             <Eyebrow>The investment opportunity</Eyebrow>
             <h1 className="mt-5 max-w-3xl text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
@@ -89,12 +90,21 @@ function Investors() {
               For academic project review only · Not an investment solicitation.
             </p>
           </div>
-          <div className="investor-hero-card p-7 sm:p-9">
-            <Waveform className="h-20 w-full" />
-            <p className="mt-7 font-serif text-4xl leading-tight sm:text-5xl">Beyond the surface.</p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+          <div className="investor-hero-card p-5 sm:p-6">
+            <ImageLightbox
+              src={deliveryDiagramAsset.url}
+              title="Illustrative diagram of microbubble anatomy, the skin barrier and the proposed four-step ultrasound delivery mechanism"
+              width={1920}
+              height={1080}
+            />
+            <p className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">Beyond the surface.</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               A delivery-led professional skincare concept connecting scientific inquiry,
               personalized treatments and a future brand ecosystem.
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              Illustrative concept diagram of the underlying ultrasound and acoustically responsive
+              microbubble research · Not a Cavinova treatment, product or demonstrated result
             </p>
           </div>
         </Section>
