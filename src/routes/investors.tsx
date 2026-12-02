@@ -4,7 +4,7 @@ import { Eyebrow, Section, seo } from "@/components/site";
 import { ImageLightbox } from "@/components/image-lightbox";
 import deliveryDiagramAsset from "@/assets/investor-four-stage-delivery.webp.asset.json";
 import expoBoothAsset from "@/assets/cavinova-expo-booth.webp.asset.json";
-import partnerProgramAsset from "@/assets/cavinova-premier-partner-tier-badges.webp.asset.json";
+import partnerProgramAsset from "@/assets/cavinova-premier-partner-program-updated.webp.asset.json";
 import equipmentAsset from "@/assets/cavinova-whole-system-hero.webp.asset.json";
 import consumablesAsset from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
 import homeSkincareAsset from "@/assets/cavinova-combined-skincare-collection.webp.asset.json";
@@ -329,7 +329,8 @@ function Investors() {
                 <ImageLightbox
                   src={partnerProgramAsset.url}
                   title="Conceptual Cavinova Premier Partner tier seals: Silver, Gold, Platinum and Elite"
-                  proportionalPreview
+                  width={1600}
+                  height={900}
                 />
                 <figcaption className="px-4 py-3 text-xs text-muted-foreground">
                   Conceptual program graphic · Proposed recognition levels only, not an offered
