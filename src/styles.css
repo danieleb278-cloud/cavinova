@@ -1098,3 +1098,72 @@ footer {
     opacity: 0.64;
   }
 }
+
+/* Temporary background cleanup: retain artwork assets and controls, disable only decoration. */
+:root {
+  --background: #f7f9f9;
+  --mist: #f7f9f9;
+  --surface-pearl: #f7f9f9;
+  --surface-glacier: #dfeff1;
+  --surface-turquoise: #b8dde1;
+  --surface-silver: #e3e9ed;
+  --surface-pink: #f3dce5;
+}
+main::before,
+main::after,
+.home-editorial > :is(section, div)::before,
+.home-editorial > :is(section, div)::after {
+  display: none;
+}
+main:not(:has(.vision-page)) :is(article, aside).border,
+.investor-hero-section h1 {
+  background-image: none;
+}
+
+/* Two-color feathering leaves the selected surface visibly colored through its center. */
+:is(.home-editorial, .products-page, .professionals-page, .investor-page, .science-page) > :is(section, div):not(.home-delivery-hero),
+main > section:not(.editorial-hero):not(:has(.vision-page)) {
+  background-color: var(--surface-pearl);
+  background-image: linear-gradient(
+    to bottom,
+    var(--surface-pearl),
+    var(--section-surface, var(--surface-pearl)) 18%,
+    var(--section-surface, var(--surface-pearl)) 82%,
+    var(--surface-pearl)
+  );
+}
+:is(.home-editorial, .products-page, .professionals-page) > :is(section, div):nth-child(2n),
+main > section:not(.editorial-hero):nth-child(2n) {
+  --section-surface: var(--surface-glacier);
+}
+:is(.home-editorial, .products-page, .professionals-page) > :is(section, div):nth-child(4n + 3) {
+  --section-surface: var(--surface-silver);
+}
+.home-editorial > div:nth-child(4),
+.products-page > div:nth-child(4),
+.professionals-page > div:nth-child(3) {
+  --section-surface: var(--surface-pink);
+}
+.home-editorial > section:last-child,
+.products-page > div:last-child,
+.professionals-page > div:nth-child(4),
+.science-page > .science-mechanism-band {
+  --section-surface: var(--surface-turquoise);
+}
+.science-page > .science-barrier-band {
+  --section-surface: var(--surface-glacier);
+}
+.science-page > .science-research-band,
+.investor-page > :is(section, div):nth-child(2n + 1) {
+  --section-surface: var(--surface-silver);
+}
+.investor-page > :is(section, div):nth-child(4n + 2) {
+  --section-surface: var(--surface-glacier);
+}
+.investor-page > :is(section, div):last-child {
+  --section-surface: var(--surface-turquoise);
+}
+footer {
+  background-color: var(--surface-silver);
+  background-image: linear-gradient(to bottom, var(--surface-pearl), var(--surface-silver) 25%);
+}
