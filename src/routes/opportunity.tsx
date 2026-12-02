@@ -9,7 +9,7 @@ import { ProfessionalCalculator } from "@/components/professional-calculator";
 import { Cite, References, ReferencesLink } from "@/components/references";
 import boosterWandAsset from "@/assets/take-home-booster-wand.png.asset.json";
 import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
-import spaEditorial from "@/assets/professional-spa-editorial.jpg";
+import spaBagExchange from "@/assets/cavinova-luxury-spa-bag-exchange.webp.asset.json";
 import { professionalWorkflow } from "@/lib/professional-workflow";
 
 export const Route = createFileRoute("/opportunity")({
@@ -134,14 +134,14 @@ function Opportunity() {
           </Button>
           <figure className="mt-8">
             <img
-              src={spaEditorial}
-              alt="Editorial spa scene with a professional applying serum by hand to a reclining client"
+              src={spaBagExchange.url}
+              alt="Concept rendering of a spa employee at a marble reception counter handing a client a branded Cavinova bag filled with tissue paper"
               width={1536}
               height={1024}
               className="block h-auto w-full"
             />
             <figcaption className="mt-3 text-xs text-muted-foreground">
-              Generated editorial spa imagery · Not a Cavinova treatment or result
+              Conceptual spa imagery · Not a Cavinova treatment, product or result
             </figcaption>
           </figure>
         </Section>
