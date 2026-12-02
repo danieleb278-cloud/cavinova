@@ -173,3 +173,9 @@
 ## Investors revenue imagery
 
 - [x] Replace the wholesale take-home skincare image with the supplied retail bag close-up, cropped to the same 3:2 frame so it fills the card with no empty bands; verified desktop/phone and enlargement; not published
+
+## Our Vision editorial refinement
+
+- [x] Apply the approved narrative in readable editorial sections with Professional, Home and Rituals experiences
+- [x] Reuse approved professional/home imagery; reserve two future-packaging and two sensory-image slots
+- [x] Verify responsive layouts, image enlargement, professional link, disclosures and unchanged navigation; do not publish

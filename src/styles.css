@@ -184,7 +184,35 @@
   }
 }
 
-/* Our Vision hero: the brand mark fades into the page instead of sitting on a white panel. */
+/* Our Vision: scoped luxury editorial surfaces and reserved approved-artwork slots. */
+.vision-page {
+  --vision-blush: color-mix(in oklab, var(--blush) 58%, var(--background));
+  --vision-aqua: color-mix(in oklab, var(--teal) 32%, var(--background));
+  --vision-champagne: color-mix(in oklab, var(--champagne) 58%, var(--background));
+}
+.vision-page > section:not(.vision-hero),
+.vision-band > section {
+  padding-block: 3rem;
+}
+.vision-band {
+  background:
+    linear-gradient(180deg, var(--background), transparent 18%, transparent 82%, var(--background)),
+    var(--vision-band-gradient);
+}
+.vision-band-blush {
+  --vision-band-gradient: linear-gradient(115deg, var(--vision-blush), var(--vision-champagne) 58%, var(--vision-aqua));
+}
+.vision-band-aqua {
+  --vision-band-gradient: linear-gradient(115deg, var(--vision-aqua), var(--vision-champagne) 55%, var(--vision-blush));
+}
+.vision-band-champagne {
+  --vision-band-gradient: linear-gradient(115deg, var(--vision-champagne), var(--vision-blush) 58%, var(--vision-aqua));
+}
+.vision-hero {
+  background:
+    linear-gradient(180deg, transparent 72%, var(--background)),
+    linear-gradient(115deg, var(--vision-blush), var(--vision-champagne) 55%, var(--vision-aqua));
+}
 .vision-hero-mark {
   position: absolute;
   z-index: -10;
@@ -198,6 +226,44 @@
   -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
   mask-image: linear-gradient(to right, transparent, #000 45%);
 }
+.vision-image-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+.vision-image-slot {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: calc(var(--radius) * 2);
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+}
+.vision-image-slot-wide {
+  aspect-ratio: 16 / 6;
+}
+.vision-page .vision-action {
+  background-color: var(--rose);
+  color: var(--foreground);
+  box-shadow: var(--shadow-soft);
+}
+.vision-page .vision-action:hover {
+  background-color: color-mix(in oklab, var(--rose) 88%, var(--background));
+}
+@media (min-width: 768px) {
+  .vision-page > section:not(.vision-hero),
+  .vision-band > section {
+    padding-block: 4rem;
+  }
+}
 @media (max-width: 639px) {
   .vision-hero-mark {
     top: auto;
@@ -210,6 +276,9 @@
     opacity: 0.8;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  }
+  .vision-image-slot-wide {
+    aspect-ratio: 4 / 3;
   }
 }
 
