@@ -31,7 +31,7 @@
 - The public calculator uses `professional-economics`, with unknown costs left null until supplied by the visitor; legacy market/economics modules are archival and must not feed public calculations.
 - Keep the extracted serum-preference quiz within consolidated Products and the illustrative mechanism on Science; neither preference scores nor animation are evidence of product efficacy.
 - Keep proposed reservoir volume/duration pairs and workflow descriptions in `professional-workflow` with numerical tests so public workflow specifications stay aligned.
-- The provider locator is a browser-memory-only illustration with no provider records, persistence or submission requests so it cannot collect interest registrations.
+- The provider locator uses fictional browser-rendered maps and listings with no provider records or geographic data; consumer and provider interest hand off to the existing Contact form rather than a separate locator database. Why: demonstrate both search outcomes without inventing providers while preserving a working inquiry path.
 
 - Science keeps four sections and uses stage-local playback of the approved reference artwork with synchronized explanations, channels before delivery and reduced-motion stills; this preserves visual fidelity without implying simulation or concept performance. Retain legacy SVG and Three.js without loading them.
 

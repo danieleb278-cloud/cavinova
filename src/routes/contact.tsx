@@ -5,11 +5,10 @@ import { z } from "zod";
 import { PageHero, Section, seo } from "@/components/site";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { contactMessagePrefill, parseContactSearch } from "@/lib/contact-interest";
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>): { interest?: "investment" | undefined } => ({
-    interest: search["interest"] === "investment" ? ("investment" as const) : undefined,
-  }),
+  validateSearch: parseContactSearch,
   staticData: { sitemap: true },
   head: () =>
     seo(
@@ -38,11 +37,22 @@ const inquirySchema = z.object({
 });
 
 function Contact() {
-  const { interest } = Route.useSearch();
+  const { interest, zip } = Route.useSearch();
   const [selectedCategory, setCategory] = useState<(typeof categories)[number]>();
-  const category = selectedCategory ?? (interest === "investment" ? categories[0] : categories[4]);
+  const category =
+    selectedCategory ??
+    (interest === "investment"
+      ? categories[0]
+      : interest === "provider"
+        ? categories[3]
+        : categories[4]);
   const topic = `Inquiry topic: ${category.label}\n\n`;
-  const [f, setF] = useState({ name: "", email: "", org: "", message: "" });
+  const [f, setF] = useState({
+    name: "",
+    email: "",
+    org: "",
+    message: contactMessagePrefill(interest, zip),
+  });
   const [website, setWebsite] = useState(""); // honeypot — hidden from real visitors
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
