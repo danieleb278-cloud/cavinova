@@ -185,3 +185,10 @@
 - [x] Replace rigid sections/cards with a centered, staggered narrative and scoped pearl/aqua/lavender/blush atmosphere
 - [x] Preserve approved opening and ritual copy; reserve seven named slots for spa, vanity, future packaging and transparent sensory artwork
 - [x] Verify responsive stacking, placeholders, references and professional link at 1440/390/320 px; no overflow, overlap or runtime errors; do not publish
+
+## Our Vision supplied imagery
+
+- [x] Place the five supplied pictures in narrative order: spa treatment room, home vanity, Texture & Polish, Glass Skin, and a centered sensory scene under "A feeling that follows you home"
+- [x] Feather all four sides of each picture and sit a pearl cloud behind them so no hard edge or white box shows against the page gradients
+- [x] Keep the candle, linen/room mist and bath pearl slots open for the images still to come
+- [x] Verified desktop/phone loading, blending, label legibility, no overflow or runtime errors; 85 tests pass, automatic build OK; not published

@@ -4,6 +4,11 @@ import { Eyebrow, seo } from "@/components/site";
 import { Cite, References } from "@/components/references";
 import { Button } from "@/components/ui/button";
 import visionMark from "@/assets/cavinova-vision-mark.png.asset.json";
+import spaRoomAsset from "@/assets/cavinova-spa-treatment-room.webp.asset.json";
+import homeVanityAsset from "@/assets/cavinova-home-vanity-ritual.webp.asset.json";
+import texturePolishAsset from "@/assets/cavinova-texture-polish-duo.webp.asset.json";
+import glassSkinAsset from "@/assets/cavinova-glass-skin-duo.webp.asset.json";
+import sensoryVanityAsset from "@/assets/cavinova-sensory-vanity-scene.webp.asset.json";
 
 export const Route = createFileRoute("/vision")({
   staticData: { sitemap: true },
@@ -111,7 +116,14 @@ function Vision() {
               </p>
             </div>
             <figure className="vision-media vision-media-left">
-              <VisionImageSlot label="SPA ROOM IMAGE" />
+              <img
+                src={spaRoomAsset.url}
+                alt="Conceptual spa treatment room rendering with a linen-covered bed, candles, orchids and a Cavinova wall graphic"
+                width={1567}
+                height={1045}
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
           </section>
 
@@ -124,7 +136,14 @@ function Vision() {
               </p>
             </div>
             <figure className="vision-media vision-media-right">
-              <VisionImageSlot label="HOME BEDROOM VANITY IMAGE" />
+              <img
+                src={homeVanityAsset.url}
+                alt="Conceptual home vanity rendering with Cavinova serum, cream, room mist, candles and a silk sleep mask before an illuminated mirror"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
           </section>
 
@@ -147,8 +166,15 @@ function Vision() {
                 with a fresh green tea and bamboo sensory direction.
               </p>
             </div>
-            <figure className="vision-media vision-media-left">
-              <VisionImageSlot label="TEXTURE & POLISH — FUTURE FORMULATION" shape="portrait" />
+            <figure className="vision-media vision-media-left vision-media-product">
+              <img
+                src={texturePolishAsset.url}
+                alt="Conceptual Texture and Polish lavender serum bottle and refining moisturizer jar on a marble surface"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
           </section>
 
@@ -161,8 +187,15 @@ function Vision() {
                 with a white orchid and soft amber sensory direction.
               </p>
             </div>
-            <figure className="vision-media vision-media-right">
-              <VisionImageSlot label="GLASS SKIN — FUTURE FORMULATION" shape="portrait" />
+            <figure className="vision-media vision-media-right vision-media-product">
+              <img
+                src={glassSkinAsset.url}
+                alt="Conceptual Glass Skin champagne serum bottle and radiance moisturizer jar on a marble surface with a white orchid"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
           </section>
 
@@ -174,6 +207,16 @@ function Vision() {
               facial into your own home, with the gentle glow of a candle, the delicate fragrance of
               freshly misted linens and a moment of relaxation created just for you.
             </p>
+            <figure className="vision-media-sensory">
+              <img
+                src={sensoryVanityAsset.url}
+                alt="Conceptual home ritual rendering with Cavinova skincare, lit candles, pink hydrangeas and an illuminated vanity mirror"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           </section>
 
           <section className="vision-storybeat" aria-label="Candle ritual concept">

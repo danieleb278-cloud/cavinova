@@ -329,11 +329,26 @@
 }
 .vision-media {
   grid-row: 1;
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-width: 0;
   max-width: 20rem;
   margin: 0;
   justify-self: center;
+}
+/* The supplied pictures fade to near-white, so a pearl cloud sits behind them
+   instead of letting the fade expose the page's aqua/blush gradients. */
+.vision-media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16% -14%;
+  background: radial-gradient(
+    ellipse 70% 64% at 50% 50%,
+    var(--vision-pearl) 40%,
+    transparent 84%
+  );
 }
 .vision-media-left {
   grid-column: 1;
@@ -341,11 +356,38 @@
 .vision-media-right {
   grid-column: 3;
 }
+/* Soft feather on all four sides: two ramps multiplied together, so no edge stays hard. */
 .vision-media img {
   width: 100%;
   height: auto;
-  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 54%, transparent 100%);
-  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 54%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+/* Studio product shots get a wider feather so the backdrop dissolves before the bottles. */
+.vision-media-product img {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 25%, #000 75%, transparent),
+    linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 25%, #000 75%, transparent),
+    linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+  mask-composite: intersect;
+}
+.vision-media-sensory {
+  width: min(100%, 30rem);
+  margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 0;
+}
+.vision-media-sensory img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .vision-placeholder {
   position: relative;
@@ -508,6 +550,9 @@
   .vision-media-right {
     width: min(100%, 22rem);
     align-self: center;
+  }
+  .vision-media-sensory {
+    width: min(100%, 21rem);
   }
   .vision-placeholder-label {
     font-size: 1.1rem;
