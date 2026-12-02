@@ -7,7 +7,7 @@ import { ImageLightbox } from "@/components/image-lightbox";
 import { Button } from "@/components/ui/button";
 import { ProfessionalCalculator } from "@/components/professional-calculator";
 import { Cite, References } from "@/components/references";
-import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
+import starterPackageAsset from "@/assets/professional-starter-package-v2.webp.asset.json";
 import spaBagExchange from "@/assets/cavinova-luxury-spa-bag-exchange.webp.asset.json";
 import workflowAsset from "@/assets/cavinova-professional-workflow.webp.asset.json";
 import academyAsset from "@/assets/cavinova-academy-workshop.webp.asset.json";
@@ -30,7 +30,7 @@ const professionalReferences = ["H", "M", "U"] as const;
 
 const starterPackage = starterPackageAsset.url;
 const starterPackageAlt =
-  "Concept rendering of the proposed Cavinova professional starter package: the tabletop system with its handpiece, three trial serum bottles, and a pack of nine microbubble doses.";
+  "Concept rendering of the proposed Cavinova professional starter package: the tabletop console with its handpiece resting in the dock, three trial serum bottles, and a blister pack of microbubble doses beside a branded card.";
 
 const workflowImage = workflowAsset.url;
 const workflowImageAlt =
@@ -425,7 +425,7 @@ function Opportunity() {
             </p>
           </div>
           <figure className="mt-8 overflow-hidden border-y border-border">
-            <ImageLightbox src={starterPackage} title={starterPackageAlt} />
+            <ImageLightbox src={starterPackage} title={starterPackageAlt} width={1643} height={1080} />
             <figcaption className="px-4 py-3 text-xs text-muted-foreground">
               Conceptual product rendering · Illustrative touchscreen interface
             </figcaption>
