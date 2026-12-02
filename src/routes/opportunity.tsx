@@ -458,7 +458,7 @@ function Opportunity() {
                 >
                   Reach the Cavinova team
                 </Link>{" "}
-                through our website.
+                through the Provider Portal
               </p>
             </div>
           </div>
