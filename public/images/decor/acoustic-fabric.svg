@@ -3,8 +3,8 @@
     <linearGradient id="fold" x1="450" y1="40" x2="450" y2="520" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FCFDFE" stop-opacity="0"/>
       <stop offset=".28" stop-color="#FCFDFE" stop-opacity=".9"/>
-      <stop offset=".52" stop-color="#C4E6EB" stop-opacity=".2"/>
-      <stop offset=".78" stop-color="#6CB6C0" stop-opacity=".12"/>
+      <stop offset=".52" stop-color="#C4E6EB" stop-opacity=".3"/>
+      <stop offset=".78" stop-color="#6CB6C0" stop-opacity=".2"/>
       <stop offset="1" stop-color="#E5EDF2" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 280) rotate(90) scale(290 455)">

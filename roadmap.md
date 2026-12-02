@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## Stronger acoustic details and card definition
+
+- [x] Make the woven acoustic texture and pink waveforms more visible without reducing readability
+- [x] Add a restrained bright through-line and subtle card borders/highlights without changing layout or Our Vision
+- [x] Verify desktop/mobile rendering and unchanged interactions; all 85 tests and build pass, no publication
+
 ## Site-wide cool pearl background refinement
 
 - [x] Replace beige/champagne UI surfaces with pearl white, cool silver, ice aqua and deep teal while preserving pink primary actions
