@@ -192,3 +192,8 @@
 - [x] Feather all four sides of each picture and sit a pearl cloud behind them so no hard edge or white box shows against the page gradients
 - [x] Keep the candle, linen/room mist and bath pearl slots open for the images still to come
 - [x] Verified desktop/phone loading, blending, label legibility, no overflow or runtime errors; 85 tests pass, automatic build OK; not published
+
+## Our Vision sensory images
+
+- [x] Replace the remaining candle, fragrance and bath placeholders with supplied transparent artwork
+- [x] Verify desktop/mobile image loading and natural blending without changing other pages or publishing; 85 tests pass and automatic build OK

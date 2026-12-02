@@ -9,6 +9,9 @@ import homeVanityAsset from "@/assets/cavinova-home-vanity-ritual.webp.asset.jso
 import texturePolishAsset from "@/assets/cavinova-texture-polish-duo.webp.asset.json";
 import glassSkinAsset from "@/assets/cavinova-glass-skin-duo.webp.asset.json";
 import sensoryVanityAsset from "@/assets/cavinova-sensory-vanity-scene.webp.asset.json";
+import candleAsset from "@/assets/cavinova-sensory-candle-trio.webp.asset.json";
+import fragranceAsset from "@/assets/cavinova-sensory-fragrance-collection.webp.asset.json";
+import bathAsset from "@/assets/cavinova-bath-ritual-collection.webp.asset.json";
 
 export const Route = createFileRoute("/vision")({
   staticData: { sitemap: true },
@@ -26,28 +29,6 @@ export const Route = createFileRoute("/vision")({
 });
 
 const visionReferences = ["B", "P"] as const;
-
-type PlaceholderShape = "landscape" | "portrait" | "transparent";
-
-function VisionImageSlot({
-  label,
-  shape = "landscape",
-}: {
-  label: string;
-  shape?: PlaceholderShape;
-}) {
-  return (
-    <div
-      className={`vision-placeholder vision-placeholder-${shape}`}
-      role="img"
-      aria-label={`${label} — approved image pending`}
-    >
-      <span className="vision-placeholder-kicker">Image to come</span>
-      <span className="vision-placeholder-label">{label}</span>
-      <span className="vision-placeholder-note">Approved artwork pending</span>
-    </div>
-  );
-}
 
 function Vision() {
   return (
@@ -227,8 +208,15 @@ function Vision() {
                 ordinary pause into a more considered personal ritual.
               </p>
             </div>
-            <figure className="vision-media vision-media-left">
-              <VisionImageSlot label="CANDLES · TRANSPARENT BACKGROUND" shape="transparent" />
+            <figure className="vision-media vision-media-left vision-media-transparent">
+              <img
+                src={candleAsset.url}
+                alt="Conceptual Cavinova candle trio in blush, champagne and aqua with an orchid and iridescent bubbles"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
           </section>
 
@@ -240,8 +228,15 @@ function Vision() {
                 fragrance to personal spaces rather than to professional treatment formulations.
               </p>
             </div>
-            <figure className="vision-media vision-media-right">
-              <VisionImageSlot label="LINEN & ROOM MIST · TRANSPARENT BACKGROUND" shape="transparent" />
+            <figure className="vision-media vision-media-right vision-media-transparent">
+              <img
+                src={fragranceAsset.url}
+                alt="Conceptual Cavinova fragrance collection with linen sprays, room mists and perfume bottles in pink and aqua"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
           </section>
 
@@ -257,8 +252,15 @@ function Vision() {
                 ideas for exploration, not product announcements.
               </p>
             </div>
-            <figure className="vision-media vision-media-left">
-              <VisionImageSlot label="BATH PEARLS / BATH BOMBS · TRANSPARENT BACKGROUND" shape="transparent" />
+            <figure className="vision-media vision-media-left vision-media-transparent">
+              <img
+                src={bathAsset.url}
+                alt="Conceptual Cavinova bath ritual collection with pastel bath bombs, bath pearls, bath salt soak, shower gel and body butter"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+              />
             </figure>
           </section>
         </div>

@@ -384,6 +384,14 @@
   width: min(100%, 30rem);
   margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 0;
 }
+.vision-media-transparent::before {
+  content: none;
+}
+.vision-media-transparent img {
+  display: block;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
 .vision-media-sensory img {
   display: block;
   width: 100%;
