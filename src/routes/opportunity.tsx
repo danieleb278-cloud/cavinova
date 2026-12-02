@@ -6,11 +6,10 @@ import { Artwork } from "@/components/artwork";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { Button } from "@/components/ui/button";
 import { ProfessionalCalculator } from "@/components/professional-calculator";
-import { Cite, References, ReferencesLink } from "@/components/references";
+import { Cite, References } from "@/components/references";
 import boosterWandAsset from "@/assets/take-home-booster-wand.png.asset.json";
 import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
 import spaBagExchange from "@/assets/cavinova-luxury-spa-bag-exchange.webp.asset.json";
-import { professionalWorkflow } from "@/lib/professional-workflow";
 
 export const Route = createFileRoute("/opportunity")({
   staticData: { sitemap: true },
@@ -23,10 +22,7 @@ export const Route = createFileRoute("/opportunity")({
 });
 
 const landscape = "/images/opportunity/treatment-landscape.webp";
-const professionalReferences = ["H", "M", "U", "C", "P"] as const;
-const workflowImage = "/images/platform/rear-vial-workflow.png";
-const workflowAlt =
-  "Cavinova concept showing serum and a freeze-dried microbubble tab mixed in a vial, the vial attaching at the rear, and the ultrasound plate resting against the cheek.";
+const professionalReferences = ["H", "M", "U"] as const;
 
 const boosterWand = boosterWandAsset.url;
 const boosterWandAlt =
@@ -88,6 +84,48 @@ const treatments = [
   },
 ] as const;
 
+const experienceSteps = [
+  {
+    title: "Consult & Personalize",
+    description:
+      "Begin with the client’s skincare focus and choose the proposed serum family for the facial.",
+  },
+  {
+    title: "Prepare serum and microbubble dose",
+    description:
+      "Mix the selected serum with its preportioned microbubble dose just before treatment.",
+  },
+  {
+    title: "Select serum and duration",
+    description: "Confirm the personalized selection and proposed treatment duration.",
+  },
+  {
+    title: "Deliver the Experience",
+    description: "Complete the facial through one integrated, professional treatment experience.",
+  },
+] as const;
+
+const partnerTiers = ["Silver", "Gold", "Platinum", "Elite"] as const;
+
+const professionalSupport = [
+  [
+    "Cavinova Academy",
+    "Envisioned education and onboarding for the treatment experience, professional standards and continued learning.",
+  ],
+  [
+    "Marketing Studio",
+    "Proposed branded resources for treatment menus, client conversations and local professional marketing.",
+  ],
+  [
+    "Professional community",
+    "An envisioned community for sharing experience and professional perspectives—not an existing network or endorsement.",
+  ],
+  [
+    "Dedicated support",
+    "Proposed onboarding guidance and continuing assistance for professional questions and business needs.",
+  ],
+] as const;
+
 function Heading({
   eyebrow,
   title,
@@ -102,37 +140,46 @@ function Heading({
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">{title}</h2>
       {children && (
-        <div className="mt-5 space-y-3 leading-relaxed text-muted-foreground">{children}</div>
+        <div className="mt-4 space-y-3 leading-relaxed text-muted-foreground">{children}</div>
       )}
+    </div>
+  );
+}
+
+function ProfessionalImageSlot({ label }: { label: string }) {
+  return (
+    <div
+      className="professional-image-slot"
+      role="img"
+      aria-label={`${label} — approved image pending`}
+    >
+      <p className="font-serif text-xl">{label}</p>
+      <p className="text-xs text-muted-foreground">Approved image pending</p>
     </div>
   );
 }
 
 function Opportunity() {
   return (
-    <>
-      <div className="bg-hero">
+    <div className="professionals-page">
+      <div className="professionals-band professionals-band-champagne">
         <Section>
-          <Eyebrow>For professionals</Eyebrow>
+          <Eyebrow>Your expertise. Our innovation.</Eyebrow>
           <h1 className="mt-4 max-w-5xl text-balance text-4xl leading-tight sm:text-5xl xl:text-6xl">
-            Expand your treatment menu
+            Elevate your treatments. Elevate your business.
           </h1>
-          <div className="mt-5 max-w-3xl space-y-3 text-lg leading-relaxed text-muted-foreground">
+          <div className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             <p>
-              Explore a signature facial concept for professional aesthetic providers, with preparation
-              steps, treatment controls, usage reminders and illustrative service economics.
-            </p>
-            <p>
-              Three proposed serum options would customize one facial for professional aesthetic
-              providers, including spas, medspas, dermatology and aesthetic centers.
+              Bring a new dimension to your treatment menu with personalized skincare, intelligent
+              acoustic technology and a brand designed around the professional beauty experience.
             </p>
           </div>
-          <Button asChild className="mt-6 min-h-11 rounded-md">
-            <Link to="/platform">
-              See the facial workflow <ArrowRight aria-hidden />
+          <Button asChild className="professional-action mt-6 min-h-11 rounded-md">
+            <Link to="/contact" search={{ interest: "provider" }}>
+              Register Professional Interest <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <figure className="mt-8">
+          <figure className="mt-6">
             <img
               src={spaBagExchange.url}
               alt="Concept rendering of a spa employee at a marble reception counter handing a client a branded Cavinova bag filled with tissue paper"
@@ -158,7 +205,7 @@ function Opportunity() {
             ingredients clients already know.
           </p>
         </Heading>
-        <div className="mt-7 grid gap-5 md:grid-cols-2">
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
           {treatments.map(({ title, lead, body, advantageTitle, advantageBody, sources, x }) => (
             <article
               key={title}
@@ -186,151 +233,130 @@ function Opportunity() {
             </article>
           ))}
         </div>
-        <div className="mt-10 border-t pt-8">
-          <div className="max-w-4xl">
-            <Eyebrow>Why Choose Cavinova?</Eyebrow>
-            <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
-              More than another facial.
-            </h2>
-            <div className="mt-5 space-y-3 leading-relaxed text-muted-foreground">
-              <p>
-                Personalize a signature service with three serum options and a needle-free workflow.
-              </p>
-              <p className="font-semibold text-foreground">One facial. Three skincare focuses.</p>
-            </div>
-          </div>
-          <Button asChild className="mt-6 min-h-11 rounded-md">
-            <Link to="/platform">
-              See how the facial works <ArrowRight aria-hidden />
-            </Link>
-          </Button>
-        </div>
       </Section>
 
-      <div id="innovation" className="editorial-blush scroll-mt-24 bg-background text-foreground">
+      <div id="innovation" className="professionals-band professionals-band-blush scroll-mt-24">
         <Section>
-          <Eyebrow>The innovation</Eyebrow>
-          <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">The proposed treatment workflow</h2>
-          <figure className="mt-8 hidden overflow-hidden md:block">
-            <ImageLightbox src={workflowImage} title={workflowAlt} />
-            <figcaption className="mt-3 text-xs text-muted-foreground">
-              Conceptual product rendering · Illustrative treatment workflow
-            </figcaption>
-          </figure>
-          <div className="mt-6 md:hidden">
-            <figure className="overflow-hidden rounded-md border bg-card">
-              <img
-                src={workflowImage}
-                alt={workflowAlt}
-                width={1672}
-                height={941}
-                loading="lazy"
-                className="block h-auto w-full"
-              />
-              <figcaption className="px-4 py-3 text-xs text-muted-foreground">
-                Conceptual product rendering · Illustrative treatment workflow
-              </figcaption>
-            </figure>
+          <Heading eyebrow="The proposed treatment workflow" title="More than another facial.">
+            <p>
+              One proposed facial experience, personalized through consultation and serum selection.
+            </p>
+          </Heading>
+          <ol className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+            {experienceSteps.map(({ title, description }, index) => (
+              <li key={title} className="border-t border-rose/50 pt-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-deep">
+                  Step {index + 1}
+                </p>
+                <h3 className="mt-2 text-2xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-xs text-muted-foreground">
+            Conceptual workflow · Cavinova operating settings, safety and performance have not been
+            validated.
+          </p>
+        </Section>
+      </div>
 
-          </div>
-          <dl className="mt-6 grid gap-x-8 divide-y md:grid-cols-2">
-            {professionalWorkflow.map(({ title, description }) => (
-              <div key={title} className="py-5">
-                <dt className="font-serif text-2xl">{title}</dt>
-                <dd className="mt-3 text-muted-foreground">{description}</dd>
+      <div className="professionals-band professionals-band-aqua">
+        <Section>
+          <Heading
+            eyebrow="Future strategic concept · Cavinova Premier Partner Program"
+            title="Your ambition. Our commitment."
+          >
+            <p>
+              We envision a professional partnership that recognizes dedication, supports business
+              growth and rewards continued engagement.
+            </p>
+          </Heading>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {partnerTiers.map((tier) => (
+              <div key={tier} className="flex flex-col items-center gap-2 text-center">
+                <div className="professional-tier-seal" aria-label={`${tier} seal placeholder`}>
+                  <span>{tier}</span>
+                </div>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Envisioned tier
+                </p>
               </div>
             ))}
-          </dl>
-          <div className="mt-6 grid gap-6 border-t pt-6 sm:grid-cols-3">
-            {[
-              ["Treatment tracking", "Conceptual treatment records would track serum, duration and usage."],
-              ["Usage reminders", "Proposed reminders would support treatment-supply monitoring and inventory planning."],
-              ["Optional auto replenishment", "Proposed usage-based reminders could support reorders, with optional automatic fulfillment chosen by a future provider."],
-            ].map(([title, description]) => (
-              <div key={title}><h3 className="text-2xl">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{description}</p></div>
-            ))}
           </div>
-          <p className="mt-5 text-xs text-muted-foreground">Conceptual workflow and software features · Operating settings and performance have not been validated.</p>
-          <div className="mt-8 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
-            <p>
-              The handpiece is designed to combine serum dispensing and ultrasound application.
-              Independent lab research informs the concept; Cavinova performance still needs
-              testing.
-              <Cite ids={["C", "P"]} order={professionalReferences} />
+          <div className="mt-6 grid gap-5 border-t pt-5 md:grid-cols-2">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Envisioned progression would be based on treatment activity alongside ongoing training
+              and professional standards. Potential recognition could include preferred pricing,
+              referral priority and demonstration partner eligibility.
+            </p>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Future strategic concept only—not a launch commitment or an available program, and not
+              included in current financial projections. No thresholds or benefits are established
+              or guaranteed.
             </p>
           </div>
-          <Link
-            to="/science"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary underline-offset-4"
+
+          <div className="mt-7 border-t pt-6">
+            <Eyebrow>Integrated professional support</Eyebrow>
+            <div className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+              {professionalSupport.map(([title, description]) => (
+                <div key={title} className="border-t pt-4">
+                  <h3 className="text-2xl">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <ProfessionalImageSlot label="Academy workshop" />
+              <ProfessionalImageSlot label="Marketing resources" />
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Proposed support features · No academy, marketing studio, professional community or
+              dedicated support service is currently offered.
+            </p>
+          </div>
+        </Section>
+      </div>
+
+      <div className="professionals-band professionals-band-champagne">
+        <Section>
+          <Heading
+            eyebrow="The connected ecosystem"
+            title="Imagine a direct connection between consumer interest and professional opportunity."
           >
-            Read the mechanism and evidence <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
-          <ReferencesLink />
+            <p>
+              The envisioned Signature Network and Partner Portal could connect professional
+              referrals, treatment activity and smart replenishment in one future experience. These
+              are strategic concepts, not operating services.
+            </p>
+          </Heading>
+          <Button asChild variant="outline" className="mt-5 min-h-11 rounded-md">
+            <Link to="/find-a-provider">
+              Explore the Connected Experience <ArrowRight aria-hidden />
+            </Link>
+          </Button>
         </Section>
       </div>
 
       <Section>
-        <Heading eyebrow="The proposed provider ecosystem" title="More than technology. A partner in your growth.">
-          <p>
-            The academic business concept extends beyond equipment and supplies to education,
-            visibility and support for professional aesthetic providers.
-          </p>
-        </Heading>
-        <div className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            ["Cavinova Academy", "A proposed education hub for serum selection, the conceptual facial workflow and provider business resources."],
-            ["Provider community & spotlights", "An envisioned professional community for sharing experience, with optional provider spotlights—not an existing network or endorsements."],
-            ["Marketing support", "Proposed treatment-menu materials, digital content and client-facing resources to help future providers introduce the facial concept."],
-            ["Onboarding & ongoing support", "Conceptual onboarding guidance and continuing support for the system, supplies and provider questions."],
-            ["Usage-based smart replenishment", "Proposed treatment-usage tracking would inform supply reminders and reorders, with optional automatic fulfillment chosen by the provider."],
-          ].map(([title, description]) => (
-            <div key={title} className="border-t pt-4">
-              <h3 className="text-2xl">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-xs text-muted-foreground">Proposed ecosystem features · No academy, provider community or fulfillment service is currently offered.</p>
-      </Section>
-
-      <Section>
-        <Heading eyebrow="Cavinova at Home" title="Skincare that goes home with your clients">
-          <p>
-            Pair a home-care serum with its companion moisturizer. The planned starting families are
-            Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, with Texture &amp;
-            Polish and premium Glass Skin to follow. The home-care concept calls for separate formulas
-            from the professional acoustic serums.
-          </p>
-          <p>
-            The proposed retail model would give spas a matching routine to recommend, connecting the
-            facial with everyday skincare.
-          </p>
-        </Heading>
-        <div className="mt-7 space-y-3">
-          {(["starting", "planned"] as const).map((stage) => (
-            <div key={stage} className="flex flex-wrap items-center gap-2">
-              <span
-                className={`w-full text-xs font-semibold uppercase tracking-[0.2em] sm:w-auto ${
-                  stage === "starting" ? "text-teal-deep" : "text-muted-foreground"
-                }`}
-              >
-                {stage === "starting" ? "Starting with" : "Planned over time"}
-              </span>
-              {takeHomePairings
-                .filter((pairing) => pairing.stage === stage)
-                .map(({ name, icon: Icon }) => (
-                  <span
-                    key={name}
-                    className={`inline-flex items-center gap-2 rounded-md border bg-card px-3 py-1.5 text-sm ${
-                      stage === "starting" ? "" : "border-dashed"
-                    }`}
-                  >
-                    <Icon aria-hidden className="size-4 text-teal-deep" />
-                    {name}
-                  </span>
-                ))}
-            </div>
-          ))}
+        <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <Heading eyebrow="Cavinova at Home" title="Continue the experience between visits.">
+            <p>
+              Pair a home-care serum with its companion moisturizer to extend the professional
+              relationship into a daily routine. The planned starting families are Hydrate &amp;
+              Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, with Texture &amp; Polish and
+              premium Glass Skin to follow. Home-care formulations would remain separate from
+              professional treatment formulations.
+            </p>
+            <p>
+              Proposed merchandising, consultation materials and reorder support would help future
+              providers present a coherent routine, maintain client continuity and connect the
+              facial with everyday skincare.
+            </p>
+          </Heading>
+          <ProfessionalImageSlot label="Retail merchandising" />
         </div>
         <aside className="mt-6 max-w-3xl overflow-hidden rounded-md border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
           <figure className="overflow-hidden border-b border-border sm:border-b-0 sm:border-r">
@@ -347,8 +373,8 @@ function Opportunity() {
               Take-home booster wand
             </h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
-              The business concept includes an optional, battery-powered booster pen for potential use
-              with proposed Cavinova home-care serums.
+              The business concept includes an optional, battery-powered booster pen for potential
+              use with proposed Cavinova home-care serums.
             </p>
           </div>
         </aside>
@@ -362,10 +388,10 @@ function Opportunity() {
               A proposed introduction to all three serums.
             </h2>
             <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">
-              The conceptual starter package would include the professional system, one trial bottle each of
-              Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, plus nine
-              individually packaged microbubble doses. The proposed bundle would let a future provider evaluate each serum
-              before choosing full-size stock.
+              The conceptual starter package would include the professional system, one trial bottle
+              each of Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, plus nine
+              individually packaged microbubble doses. The proposed bundle would let a future
+              provider evaluate each serum before choosing full-size stock.
             </p>
           </div>
           <figure className="mt-8 overflow-hidden border-y border-border">
@@ -402,9 +428,9 @@ function Opportunity() {
       <Section>
         <Heading eyebrow="Professional planning tool" title="Calculate your service economics">
           <p>
-            Start with the proposed $129, 30-minute facial and 25 monthly treatments at a hypothetical mature
-            location. Adjust the inputs for your professional aesthetic practice. This is a planning scenario, not a price quote
-            or volume forecast.
+            Start with the proposed $129, 30-minute facial and 25 monthly treatments at a
+            hypothetical mature location. Adjust the inputs for your professional aesthetic
+            practice. This is a planning scenario, not a price quote or volume forecast.
           </p>
           <p>
             Enter your cost estimates; Cavinova equipment and supply costs are not verified. Use
@@ -416,16 +442,16 @@ function Opportunity() {
 
       <Section>
         <div className="border-t pt-8">
-          <Heading eyebrow="Investors &amp; partners" title="Let’s talk about your business">
+          <Heading eyebrow="Professional inquiries" title="Let’s talk about your business">
             <p>
-              Contact the capstone team about academic business-plan materials, commercialization
-              analysis or professional feedback.
+              Register your interest in the Cavinova concept, share professional feedback or discuss
+              the proposed partner experience with the capstone team.
             </p>
           </Heading>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild className="min-h-11 rounded-md">
-              <Link to="/contact" search={{ interest: "investment" }}>
-                Contact the team <ArrowRight aria-hidden />
+            <Button asChild className="professional-action min-h-11 rounded-md">
+              <Link to="/contact" search={{ interest: "provider" }}>
+                Register Professional Interest <ArrowRight aria-hidden />
               </Link>
             </Button>
             <Button asChild variant="outline" className="min-h-11 rounded-md">
@@ -434,7 +460,27 @@ function Opportunity() {
           </div>
         </div>
       </Section>
+
+      <div className="professionals-band professionals-band-blush">
+        <Section>
+          <Heading
+            eyebrow="The journey is just beginning"
+            title="A partnership with a vision for more."
+          >
+            <p>
+              Our ambitions extend beyond today’s skincare experience. We envision a future filled
+              with new possibilities for beauty, innovation and the professionals who grow alongside
+              us.
+            </p>
+          </Heading>
+          <Button asChild className="professional-action mt-6 min-h-11 rounded-md">
+            <Link to="/vision">
+              Discover Our Vision <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </Section>
+      </div>
       <References ids={professionalReferences} order={professionalReferences} />
-    </>
+    </div>
   );
 }

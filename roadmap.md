@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## For Professionals focused refinement
+
+- [x] Preserve hero/comparison/starter imagery, calculator and provider inquiry while applying the requested compact editorial copy
+- [x] Add four-step workflow, future Premier Partner tiers, professional support, three approved-image slots and connected ecosystem/Vision links
+- [x] Verify desktop/mobile layouts, Contact handoff, calculator behavior, references and unchanged imagery; all 83 tests and build pass; not published
+
 ## Products-only six-section redesign
 
 - [x] Rebuilt six compact alternating editorial sections with supplied copy and ten clean approved-image slots, plus matching result slots
