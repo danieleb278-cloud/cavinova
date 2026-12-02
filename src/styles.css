@@ -40,98 +40,83 @@
   --color-teal-deep: var(--teal-deep);
   --color-mint: var(--mint);
   --color-mist: var(--mist);
+  --color-silver: var(--silver);
+  --color-soft-teal: var(--soft-teal);
+  --color-electric-aqua: var(--electric-aqua);
+  --color-acoustic-blue: var(--acoustic-blue);
   --color-lightbox-backdrop: var(--lightbox-backdrop);
   --color-lightbox-foreground: var(--lightbox-foreground);
 }
 
 :root {
   --radius: 0.375rem;
-  --background: #f9f5ef;
-  --foreground: #173f42;
-  --card: #f9f5ef;
-  --card-foreground: #173f42;
-  --popover: #f9f5ef;
-  --popover-foreground: #173f42;
-  --primary: #173f42;
-  --primary-foreground: #f9f5ef;
+  --background: #fcfdfe;
+  --foreground: #07515b;
+  --card: #fcfdfe;
+  --card-foreground: #07515b;
+  --popover: #fcfdfe;
+  --popover-foreground: #07515b;
+  --primary: #07515b;
+  --primary-foreground: #fcfdfe;
+  /* Retained only for protected legacy illustration colors, not UI surfaces. */
   --champagne: #f3e5d9;
   --taupe: #c6a88b;
-  --secondary: var(--champagne);
-  --secondary-foreground: #173f42;
-  --muted: color-mix(in oklab, var(--champagne) 30%, #f9f5ef);
-  --muted-foreground: color-mix(in oklab, #173f42 80%, #f9f5ef);
-  --accent: #f5e1e5;
-  --accent-foreground: #173f42;
+  --silver: #e5edf2;
+  --soft-teal: #6cb6c0;
+  --electric-aqua: #00dce8;
+  --acoustic-blue: #659cff;
+  --secondary: var(--silver);
+  --secondary-foreground: #07515b;
+  --muted: color-mix(in oklab, var(--silver) 44%, var(--background));
+  --muted-foreground: color-mix(in oklab, var(--foreground) 82%, var(--background));
+  --accent: #f8e4eb;
+  --accent-foreground: #07515b;
   --destructive: oklch(0.48 0.18 25);
-  --destructive-foreground: #f9f5ef;
-  --border: color-mix(in oklab, #173f42 18%, #f9f5ef);
-  --input: color-mix(in oklab, #173f42 38%, #f9f5ef);
-  --ring: #173f42;
-  --blush: #f5e1e5;
-  --rose: #d995aa;
-  --rose-deep: color-mix(in oklab, #d995aa 50%, #173f42);
-  --teal: #b5d8d4;
-  --teal-deep: #173f42;
-  --mint: color-mix(in oklab, var(--teal) 45%, #f9f5ef);
-  --mist: #f9f5ef;
+  --destructive-foreground: #fcfdfe;
+  --border: color-mix(in oklab, var(--foreground) 16%, var(--silver));
+  --input: color-mix(in oklab, var(--foreground) 32%, var(--silver));
+  --ring: #07515b;
+  --blush: #f8e4eb;
+  --rose: #e57898;
+  --rose-deep: #b83c68;
+  --rose-foreground: #06343c;
+  --teal: #c4e6eb;
+  --teal-deep: #07515b;
+  --mint: color-mix(in oklab, var(--teal) 48%, var(--background));
+  --mist: #fcfdfe;
   --lightbox-backdrop: rgb(12 29 31 / 94%);
-  --lightbox-foreground: #f9f5ef;
+  --lightbox-foreground: #fcfdfe;
   --gradient-hero: none;
   --gradient-rosegold: none;
-  --shadow-soft: 0 4px 16px -12px color-mix(in oklab, var(--foreground) 16%, transparent);
+  --shadow-soft: 0 4px 16px -12px color-mix(in oklab, var(--foreground) 18%, transparent);
 }
-/* Legacy statement-band class keeps its layout while adopting the warm palette. */
+/* Legacy statement-band class keeps its layout while adopting the cool palette. */
 .editorial-dark {
-  --background: color-mix(in oklab, var(--champagne) 30%, var(--mist));
-  --foreground: #173f42;
-  --primary: #173f42;
-  --primary-foreground: #f9f5ef;
-  --card: #f9f5ef;
-  --card-foreground: #173f42;
-  --muted-foreground: color-mix(in oklab, #173f42 80%, #f9f5ef);
-  --border: color-mix(in oklab, #173f42 18%, #f9f5ef);
-  --teal-deep: #173f42;
-  --ring: #173f42;
+  --background: color-mix(in oklab, var(--silver) 30%, var(--mist));
+  --foreground: #07515b;
+  --primary: #07515b;
+  --primary-foreground: #fcfdfe;
+  --card: #fcfdfe;
+  --card-foreground: #07515b;
+  --muted-foreground: color-mix(in oklab, #07515b 82%, #fcfdfe);
+  --border: color-mix(in oklab, #07515b 16%, var(--silver));
+  --teal-deep: #07515b;
+  --ring: #07515b;
   --accent: var(--blush);
-  --accent-foreground: #173f42;
+  --accent-foreground: #07515b;
 }
 .editorial-blush {
   --background: var(--blush);
 }
-/* For Investors: compact editorial surfaces, scoped away from every other page. */
+/* For Investors: precise cool surfaces, scoped away from every other page. */
 .investor-page {
-  --investor-blush: color-mix(in oklab, var(--blush) 58%, var(--background));
-  --investor-aqua: color-mix(in oklab, var(--teal) 32%, var(--background));
-  --investor-champagne: color-mix(in oklab, var(--champagne) 62%, var(--background));
+  --investor-blush: color-mix(in oklab, var(--blush) 32%, transparent);
+  --investor-aqua: color-mix(in oklab, var(--teal) 28%, transparent);
+  --investor-champagne: color-mix(in oklab, var(--silver) 36%, transparent);
 }
+.investor-page.bg-background,
 .investor-band {
-  background:
-    linear-gradient(180deg, var(--background), transparent 18%, transparent 82%, var(--background)),
-    var(--investor-band-gradient);
-}
-.investor-band-blush {
-  --investor-band-gradient: linear-gradient(
-    115deg,
-    var(--investor-blush),
-    var(--investor-champagne) 58%,
-    var(--investor-aqua)
-  );
-}
-.investor-band-aqua {
-  --investor-band-gradient: linear-gradient(
-    115deg,
-    var(--investor-aqua),
-    var(--investor-champagne) 55%,
-    var(--investor-blush)
-  );
-}
-.investor-band-champagne {
-  --investor-band-gradient: linear-gradient(
-    115deg,
-    var(--investor-champagne),
-    var(--investor-blush) 60%,
-    var(--investor-aqua)
-  );
+  background: transparent;
 }
 .investor-page > section,
 .investor-band > section {
@@ -151,7 +136,7 @@
 .investor-page .investor-action {
   border: 1px solid transparent;
   background-color: var(--rose);
-  color: var(--foreground);
+  color: var(--rose-foreground);
   box-shadow: var(--shadow-soft);
 }
 .investor-page .investor-action:hover {
@@ -187,6 +172,14 @@
 /* Our Vision: one continuous dreamlike narrative, scoped away from every other page. */
 .vision-page {
   --background: var(--vision-pearl);
+  --foreground: #173f42;
+  --primary: #173f42;
+  --muted-foreground: color-mix(in oklab, #173f42 80%, #f9f5ef);
+  --blush: #f5e1e5;
+  --rose: #d995aa;
+  --rose-foreground: #173f42;
+  --teal: #b5d8d4;
+  --teal-deep: #173f42;
   --vision-pearl: oklch(0.978 0.008 80);
   --vision-icy-aqua: oklch(0.94 0.025 190);
   --vision-lavender: oklch(0.91 0.035 300);
@@ -501,7 +494,7 @@
 }
 .vision-page .vision-action {
   background-color: var(--rose);
-  color: var(--foreground);
+  color: var(--rose-foreground);
   box-shadow: var(--shadow-soft);
 }
 .vision-page .vision-action:hover {
@@ -572,28 +565,25 @@
 
 /* Homepage-only surface and fades preserve the original full-width photograph. */
 .home-delivery-hero {
-  --background: #f9f5ef;
-  --hero-ivory: #f9f5ef;
-  --hero-blush: var(--blush);
-  --hero-champagne: var(--champagne);
-  --hero-aqua: var(--teal);
+  --background: var(--mist);
+  --hero-ivory: var(--mist);
   --hero-action: var(--rose);
   --hero-action-hover: color-mix(in oklab, var(--rose) 88%, var(--hero-ivory));
 }
 .home-delivery-hero::before {
   background:
-    linear-gradient(0deg, var(--hero-ivory), transparent 23%),
+    linear-gradient(0deg, var(--hero-ivory), transparent 20%),
     linear-gradient(
-      110deg,
-      color-mix(in oklab, var(--hero-blush) 38%, var(--hero-ivory)) 0%,
-      color-mix(in oklab, var(--hero-champagne) 25%, var(--hero-ivory)) 34%,
-      color-mix(in oklab, var(--hero-aqua) 50%, transparent) 58%,
-      transparent 78%
+      105deg,
+      var(--hero-ivory) 0%,
+      color-mix(in oklab, var(--hero-ivory) 94%, transparent) 36%,
+      color-mix(in oklab, var(--hero-ivory) 58%, transparent) 60%,
+      transparent 82%
     );
 }
 .home-delivery-hero .hero-discover {
   background-color: var(--hero-action);
-  color: var(--foreground);
+  color: var(--rose-foreground);
 }
 .home-delivery-hero .hero-discover:hover {
   background-color: var(--hero-action-hover);
@@ -601,12 +591,12 @@
 @media (max-width: 767px) {
   .home-delivery-hero::before {
     background:
-      linear-gradient(0deg, var(--hero-ivory), transparent 25%),
+      linear-gradient(0deg, var(--hero-ivory), transparent 22%),
       linear-gradient(
         120deg,
-        color-mix(in oklab, var(--hero-blush) 25%, var(--hero-ivory)) 0%,
-        color-mix(in oklab, var(--hero-champagne) 20%, var(--hero-ivory)) 48%,
-        color-mix(in oklab, var(--hero-aqua) 85%, transparent) 100%
+        color-mix(in oklab, var(--hero-ivory) 94%, transparent) 0%,
+        color-mix(in oklab, var(--hero-ivory) 78%, transparent) 52%,
+        color-mix(in oklab, var(--hero-ivory) 34%, transparent) 100%
       );
   }
 }
@@ -637,7 +627,7 @@
   border-bottom: 1px solid var(--border);
 }
 @utility bg-hero {
-  background-color: var(--background);
+  background-color: transparent;
 }
 @utility bg-rosegold {
   background-color: var(--rose);
@@ -719,33 +709,9 @@
 
 /* Science-only refinements leave existing artwork and other pages unchanged. */
 .science-page {
-  --science-surface-blush: color-mix(in oklab, var(--blush) 65%, var(--background));
-  --science-surface-teal: color-mix(in oklab, var(--teal) 32%, var(--background));
-  --science-surface-champagne: color-mix(in oklab, var(--champagne) 60%, var(--background));
-  --science-gradient-hero: linear-gradient(
-    120deg,
-    var(--science-surface-blush),
-    var(--science-surface-champagne) 50%,
-    var(--science-surface-teal)
-  );
-  --science-gradient-barrier: linear-gradient(
-    110deg,
-    var(--science-surface-champagne),
-    var(--science-surface-blush) 55%,
-    var(--science-surface-teal)
-  );
-  --science-gradient-research: linear-gradient(
-    115deg,
-    var(--science-surface-teal),
-    var(--science-surface-champagne) 55%,
-    var(--science-surface-blush)
-  );
-  --science-gradient-mechanism: linear-gradient(
-    125deg,
-    var(--science-surface-blush),
-    var(--science-surface-champagne) 55%,
-    var(--science-surface-teal)
-  );
+  --science-surface-blush: transparent;
+  --science-surface-teal: transparent;
+  --science-surface-champagne: transparent;
 }
 .science-page > div > section {
   padding-block: 2rem;
@@ -758,26 +724,15 @@
     padding-block: 2.5rem;
   }
 }
-.science-hero-band {
-  background:
-    linear-gradient(180deg, transparent 70%, var(--background)), var(--science-gradient-hero);
-}
-.science-barrier-band {
-  background:
-    linear-gradient(180deg, var(--background), transparent 25%, transparent 75%, var(--background)),
-    var(--science-gradient-barrier);
-}
-.science-research-band {
-  background:
-    linear-gradient(180deg, var(--background), transparent 20%, transparent 80%, var(--background)),
-    var(--science-gradient-research);
+.science-hero-band,
+.science-barrier-band,
+.science-research-band,
+.science-mechanism-band {
+  background: transparent;
 }
 .science-mechanism-band {
   --science-acoustic: #a594c7;
   --science-particle: #2aafad;
-  background:
-    linear-gradient(180deg, var(--background), transparent 15%, transparent 85%, var(--background)),
-    var(--science-gradient-mechanism);
 }
 .science-mechanism-band .science-mechanism {
   --science-art-1: var(--blush);
@@ -797,37 +752,17 @@
 
 /* Below-hero homepage surfaces fade gently without changing other pages. */
 .home-editorial {
-  --background: #f9f5ef;
-  background-color: var(--background);
+  --background: var(--mist);
+  background-color: transparent;
 }
-.home-editorial-aqua {
-  background: linear-gradient(
-    180deg,
-    var(--background),
-    color-mix(in oklab, var(--teal) 40%, var(--background)) 50%,
-    var(--background)
-  );
-}
-.home-editorial-blush {
-  background: linear-gradient(
-    180deg,
-    var(--background),
-    color-mix(in oklab, var(--blush) 65%, var(--background)) 35%,
-    color-mix(in oklab, var(--blush) 65%, var(--background)) 65%,
-    var(--background)
-  );
-}
+.home-editorial-aqua,
+.home-editorial-blush,
 .home-editorial-champagne {
-  background: linear-gradient(
-    180deg,
-    var(--background),
-    color-mix(in oklab, var(--champagne) 35%, var(--background)) 50%,
-    var(--background)
-  );
+  background: transparent;
 }
 .home-editorial .home-editorial-action {
   background-color: var(--rose);
-  color: var(--foreground);
+  color: var(--rose-foreground);
   max-width: 100%;
   white-space: normal;
   height: auto;
@@ -843,42 +778,10 @@
 
 /* Products presentation is isolated from shared sections and other pages. */
 .products-page {
-  --products-blush: color-mix(in oklab, var(--blush) 65%, var(--background));
-  --products-aqua: color-mix(in oklab, var(--teal) 35%, var(--background));
-  --products-champagne: color-mix(in oklab, var(--champagne) 65%, var(--background));
-  --products-slot-surface: color-mix(in oklab, var(--card) 65%, transparent);
-  --products-gradient-blush: linear-gradient(
-    115deg,
-    var(--products-blush),
-    var(--products-champagne) 55%,
-    var(--products-aqua)
-  );
-  --products-gradient-aqua: linear-gradient(
-    115deg,
-    var(--products-aqua),
-    var(--products-champagne) 55%,
-    var(--products-blush)
-  );
-  --products-gradient-champagne: linear-gradient(
-    115deg,
-    var(--products-champagne),
-    var(--products-blush) 55%,
-    var(--products-aqua)
-  );
+  --products-slot-surface: color-mix(in oklab, var(--silver) 22%, var(--card));
 }
 .products-band {
-  background:
-    linear-gradient(180deg, var(--background), transparent 18%, transparent 82%, var(--background)),
-    var(--products-band-gradient);
-}
-.products-band-blush {
-  --products-band-gradient: var(--products-gradient-blush);
-}
-.products-band-aqua {
-  --products-band-gradient: var(--products-gradient-aqua);
-}
-.products-band-champagne {
-  --products-band-gradient: var(--products-gradient-champagne);
+  background: transparent;
 }
 .products-band > section {
   padding-block: 2rem;
@@ -908,41 +811,12 @@
 
 /* For Professionals refinements are scoped to this page only. */
 .professionals-page {
-  --professionals-blush: color-mix(in oklab, var(--blush) 58%, var(--background));
-  --professionals-aqua: color-mix(in oklab, var(--teal) 32%, var(--background));
-  --professionals-champagne: color-mix(in oklab, var(--champagne) 58%, var(--background));
-  --professionals-gradient-blush: linear-gradient(
-    115deg,
-    var(--professionals-blush),
-    var(--professionals-champagne) 55%,
-    var(--professionals-aqua)
-  );
-  --professionals-gradient-aqua: linear-gradient(
-    115deg,
-    var(--professionals-aqua),
-    var(--professionals-champagne) 55%,
-    var(--professionals-blush)
-  );
-  --professionals-gradient-champagne: linear-gradient(
-    115deg,
-    var(--professionals-champagne),
-    var(--professionals-blush) 55%,
-    var(--professionals-aqua)
-  );
+  --professionals-blush: color-mix(in oklab, var(--blush) 32%, transparent);
+  --professionals-aqua: color-mix(in oklab, var(--teal) 28%, transparent);
+  --professionals-champagne: color-mix(in oklab, var(--silver) 36%, transparent);
 }
 .professionals-band {
-  background:
-    linear-gradient(180deg, var(--background), transparent 18%, transparent 82%, var(--background)),
-    var(--professionals-band-gradient);
-}
-.professionals-band-blush {
-  --professionals-band-gradient: var(--professionals-gradient-blush);
-}
-.professionals-band-aqua {
-  --professionals-band-gradient: var(--professionals-gradient-aqua);
-}
-.professionals-band-champagne {
-  --professionals-band-gradient: var(--professionals-gradient-champagne);
+  background: transparent;
 }
 .professionals-page > section,
 .professionals-band > section {
@@ -956,7 +830,7 @@
 }
 .professionals-page .professional-action {
   background-color: var(--rose);
-  color: var(--foreground);
+  color: var(--rose-foreground);
 }
 .professionals-page .professional-action:hover {
   background-color: color-mix(in oklab, var(--rose) 88%, var(--background));
@@ -988,4 +862,133 @@
   background: color-mix(in oklab, var(--card) 65%, transparent);
   font-family: var(--font-serif);
   font-size: 1.25rem;
+}
+
+/* Site-wide cool pearl art direction: decorative backgrounds only, never content layers. */
+main {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+main::before {
+  background-image:
+    url("/images/decor/acoustic-fabric.svg"),
+    url("/images/decor/acoustic-fabric.svg"),
+    url("/images/decor/microbubble-detail.svg");
+  background-position:
+    top 5rem right -15rem,
+    top 43% left -19rem,
+    top 76% right 5%;
+  background-size:
+    min(62rem, 82vw) auto,
+    min(55rem, 76vw) auto,
+    8rem auto;
+  opacity: 0.72;
+}
+main::after {
+  background-image:
+    url("/images/decor/acoustic-waveform.svg"),
+    url("/images/decor/acoustic-waveform.svg");
+  background-position:
+    top 27% right -8rem,
+    top 68% left -10rem;
+  background-size:
+    min(31rem, 56vw) auto,
+    min(25rem, 48vw) auto;
+  opacity: 0.3;
+}
+main:has(.investor-page)::before {
+  background-image:
+    url("/images/decor/acoustic-mesh.svg"),
+    url("/images/decor/acoustic-mesh.svg"),
+    url("/images/decor/microbubble-detail.svg");
+  background-position:
+    top 3rem right -8rem,
+    top 48% left -10rem,
+    top 82% right 8%;
+  background-size:
+    min(52rem, 72vw) auto,
+    min(44rem, 66vw) auto,
+    6rem auto;
+  opacity: 0.85;
+}
+main:has(.investor-page)::after {
+  background-position:
+    top 22% right -5rem,
+    top 72% left -7rem;
+  background-size:
+    min(29rem, 52vw) auto,
+    min(24rem, 44vw) auto;
+  opacity: 0.24;
+}
+main:has(.vision-page)::before,
+main:has(.vision-page)::after {
+  content: none;
+}
+
+/* Preserve pink calls to action with accessible dark-teal lettering. */
+a.bg-primary,
+button.bg-primary {
+  background-color: var(--rose);
+  color: var(--rose-foreground);
+}
+a.bg-primary:hover,
+button.bg-primary:hover {
+  background-color: color-mix(in oklab, var(--rose) 88%, var(--background));
+  color: var(--rose-foreground);
+}
+header nav a[aria-current="page"] {
+  border-bottom-color: var(--acoustic-blue);
+}
+[aria-pressed="true"] {
+  border-color: var(--acoustic-blue);
+}
+a.border-input.bg-background:hover,
+button.border-input.bg-background:hover {
+  border-color: var(--acoustic-blue);
+}
+.investor-hero-section h1 {
+  background-image: linear-gradient(90deg, var(--acoustic-blue), var(--electric-aqua));
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 0.08em);
+  background-size: 3rem 2px;
+}
+footer {
+  border-top-color: var(--silver);
+}
+@media (max-width: 767px) {
+  main::before {
+    background-position:
+      top 4rem right -19rem,
+      top 46% left -22rem,
+      top 79% right -1rem;
+    background-size:
+      46rem auto,
+      42rem auto,
+      5rem auto;
+    opacity: 0.58;
+  }
+  main::after {
+    background-position:
+      top 24% right -12rem,
+      top 70% left -13rem;
+    background-size: 27rem auto, 23rem auto;
+    opacity: 0.2;
+  }
+  main:has(.investor-page)::before {
+    background-position:
+      top 3rem right -15rem,
+      top 49% left -16rem,
+      top 84% right 0;
+    background-size: 42rem auto, 38rem auto, 4.5rem auto;
+  }
 }

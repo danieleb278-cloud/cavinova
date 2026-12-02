@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## Site-wide cool pearl background refinement
+
+- [x] Replace beige/champagne UI surfaces with pearl white, cool silver, ice aqua and deep teal while preserving pink primary actions
+- [x] Add lightweight noninteractive acoustic fabric, waveform and microbubble background details; keep Investors structured and Our Vision unchanged
+- [x] Verify all nine routes, controls, responsive layouts and unchanged content/functionality; 85 tests pass, desktop/mobile browser checks pass, no publication
+
 ## Investors-only visual placement
 
 - [x] Replace hero science diagram with a sound-wave graphic and place supplied four-stage science image in the frontier section

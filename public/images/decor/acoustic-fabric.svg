@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" fill="none">
+  <defs>
+    <linearGradient id="fold" x1="450" y1="40" x2="450" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCFDFE" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#FCFDFE" stop-opacity=".9"/>
+      <stop offset=".52" stop-color="#C4E6EB" stop-opacity=".2"/>
+      <stop offset=".78" stop-color="#6CB6C0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#E5EDF2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 280) rotate(90) scale(290 455)">
+      <stop offset=".25" stop-color="white"/>
+      <stop offset=".7" stop-color="white" stop-opacity=".72"/>
+      <stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="edge-fade">
+      <rect width="900" height="560" fill="url(#fade)"/>
+    </mask>
+    <pattern id="woven-wave" width="58" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <path d="M-29 12Q0-5 29 12T87 12" stroke="#6CB6C0" stroke-opacity=".26" stroke-width=".75"/>
+      <path d="M-29 17Q0 0 29 17T87 17" stroke="#E5EDF2" stroke-opacity=".9" stroke-width="1.1"/>
+      <path d="M-29 22Q0 5 29 22T87 22" stroke="#FCFDFE" stroke-opacity=".95" stroke-width="1.25"/>
+      <path d="M9-26Q25 0 9 26T9 78" stroke="#6CB6C0" stroke-opacity=".13" stroke-width=".65"/>
+      <path d="M15-26Q31 0 15 26T15 78" stroke="#E5EDF2" stroke-opacity=".75" stroke-width=".9"/>
+    </pattern>
+  </defs>
+  <g mask="url(#edge-fade)">
+    <path d="M28 123C189 12 315 177 455 91C603 0 714 59 872 166V425C711 333 604 492 439 400C289 315 176 454 28 335V123Z" fill="url(#fold)"/>
+    <rect width="900" height="560" fill="url(#woven-wave)"/>
+    <path d="M30 152C197 37 310 208 458 119C607 29 725 96 870 189" stroke="#FCFDFE" stroke-opacity=".9" stroke-width="8"/>
+    <path d="M31 164C197 51 313 219 459 132C608 44 725 107 869 201" stroke="#6CB6C0" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M30 330C186 445 302 283 449 375C597 468 720 327 870 410" stroke="#E5EDF2" stroke-opacity=".6" stroke-width="5"/>
+  </g>
+</svg>
