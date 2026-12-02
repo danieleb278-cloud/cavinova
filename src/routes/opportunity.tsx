@@ -415,13 +415,16 @@ function Opportunity() {
           <div className="pt-8">
             <Eyebrow>Professional Starter Package</Eyebrow>
             <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
-              A proposed introduction to all three serums.
+              Try our professional starter package 
             </h2>
             <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">
               The conceptual starter package would include the professional system, one trial bottle
               each of Hydrate &amp; Glow, Smooth &amp; Firm, and Brighten &amp; Even Tone, plus nine
               individually packaged microbubble doses. The proposed bundle would let a future
-              provider evaluate each serum before choosing full-size stock.
+              provider evaluate each serum before choosing full-size stock. Marketing material and
+              installation &amp; introductory training included. Cavinova highly recommends pursuing
+              full staff certification ; Certification grants automatic membership in Cavinova&apos;s
+              Signature Network, learn more here. 
             </p>
           </div>
           <figure className="mt-8 overflow-hidden border-y border-border">
