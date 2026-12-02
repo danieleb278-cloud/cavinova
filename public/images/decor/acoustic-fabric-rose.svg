@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" fill="none">
+  <defs>
+    <linearGradient id="rose-fold" x1="90" y1="60" x2="820" y2="510" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCFDFE" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#F8E4EB" stop-opacity=".56"/>
+      <stop offset=".39" stop-color="#FCFDFE" stop-opacity=".85"/>
+      <stop offset=".58" stop-color="#C4E6EB" stop-opacity=".48"/>
+      <stop offset=".77" stop-color="#E57898" stop-opacity=".23"/>
+      <stop offset=".92" stop-color="#E5EDF2" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#FCFDFE" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 280) rotate(90) scale(292 462)">
+      <stop offset=".2" stop-color="white"/>
+      <stop offset=".72" stop-color="white" stop-opacity=".82"/>
+      <stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="edge-fade"><rect width="900" height="560" fill="url(#fade)"/></mask>
+    <pattern id="rose-weave" width="76" height="66" patternUnits="userSpaceOnUse" patternTransform="rotate(9)">
+      <path d="M-38 14Q0-9 38 14T114 14" stroke="#E57898" stroke-opacity=".3" stroke-width=".9"/>
+      <path d="M-38 21Q0-2 38 21T114 21" stroke="#C4E6EB" stroke-opacity=".52" stroke-width="1.15"/>
+      <path d="M-38 27Q0 4 38 27T114 27" stroke="#FCFDFE" stroke-opacity=".95" stroke-width="1.5"/>
+      <path d="M12-33Q30 0 12 33T12 99" stroke="#6CB6C0" stroke-opacity=".2" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <g mask="url(#edge-fade)">
+    <path d="M-30 187C123 46 280 197 441 112C608 24 745 71 930 217V449C746 337 616 502 438 412C266 325 130 477-30 354V187Z" fill="url(#rose-fold)"/>
+    <rect width="900" height="560" fill="url(#rose-weave)"/>
+    <path d="M-14 181C135 51 288 211 449 119C610 28 756 82 916 208" stroke="#FCFDFE" stroke-opacity=".68" stroke-width="8"/>
+    <path d="M-12 197C139 68 292 227 452 136C613 45 758 99 916 224" stroke="#E57898" stroke-opacity=".3" stroke-width="2"/>
+    <path d="M-10 213C141 85 294 243 455 152C615 62 760 115 916 240" stroke="#6CB6C0" stroke-opacity=".3" stroke-width="1.8"/>
+    <path d="M-8 342C145 459 299 292 452 386C608 482 749 314 916 415" stroke="#FCFDFE" stroke-opacity=".62" stroke-width="6"/>
+    <path d="M-6 356C149 474 302 308 455 402C611 497 750 330 914 431" stroke="#E57898" stroke-opacity=".25" stroke-width="1.8"/>
+  </g>
+</svg>

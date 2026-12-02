@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" fill="none">
+  <defs>
+    <radialGradient id="aqua-pearl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(225 210) rotate(52) scale(390)">
+      <stop stop-color="#FCFDFE" stop-opacity=".78"/>
+      <stop offset=".42" stop-color="#C4E6EB" stop-opacity=".12"/>
+      <stop offset=".74" stop-color="#6CB6C0" stop-opacity=".2"/>
+      <stop offset=".9" stop-color="#E5EDF2" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#FCFDFE" stop-opacity=".03"/>
+    </radialGradient>
+    <radialGradient id="rose-pearl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(530 120) rotate(50) scale(190)">
+      <stop stop-color="#FCFDFE" stop-opacity=".82"/>
+      <stop offset=".55" stop-color="#F8E4EB" stop-opacity=".12"/>
+      <stop offset=".84" stop-color="#E57898" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#C4E6EB" stop-opacity=".08"/>
+    </radialGradient>
+  </defs>
+  <circle cx="270" cy="360" r="252" fill="url(#aqua-pearl)" stroke="#6CB6C0" stroke-opacity=".34" stroke-width="1.5"/>
+  <circle cx="270" cy="360" r="242" stroke="#E5EDF2" stroke-opacity=".72" stroke-width="1.2"/>
+  <path d="M91 238C139 133 281 91 386 150" stroke="#FCFDFE" stroke-opacity=".95" stroke-width="12" stroke-linecap="round"/>
+  <path d="M102 259C151 165 258 128 345 153" stroke="#C4E6EB" stroke-opacity=".44" stroke-width="3" stroke-linecap="round"/>
+  <path d="M415 548C350 608 225 629 137 565" stroke="#6CB6C0" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="580" cy="150" r="128" fill="url(#rose-pearl)" stroke="#E57898" stroke-opacity=".25" stroke-width="1.3"/>
+  <circle cx="580" cy="150" r="120" stroke="#C4E6EB" stroke-opacity=".42"/>
+  <path d="M500 93C532 42 604 31 649 66" stroke="#FCFDFE" stroke-opacity=".95" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="620" cy="545" r="76" fill="url(#aqua-pearl)" stroke="#6CB6C0" stroke-opacity=".28"/>
+  <path d="M580 512C598 485 634 478 660 494" stroke="#FCFDFE" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="83" cy="78" r="36" stroke="#E57898" stroke-opacity=".25"/>
+  <circle cx="90" cy="640" r="24" stroke="#6CB6C0" stroke-opacity=".3"/>
+</svg>

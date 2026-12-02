@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## Large-scale acoustic artwork throughout core pages
+
+- [x] Give each homepage section prominent edge-to-edge fabric, bubbles or pink waveforms, including the closing section
+- [x] Strengthen large-scale core-page backgrounds and structured Investor mesh while leaving Our Vision unchanged
+- [x] Verify desktop/mobile visibility, unchanged content/layout/interactions, tests and build; do not publish
+
 ## Stronger acoustic details and card definition
 
 - [x] Make the woven acoustic texture and pink waveforms more visible without reducing readability
