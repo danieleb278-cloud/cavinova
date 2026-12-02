@@ -261,6 +261,18 @@ function Investors() {
             <article className="rounded-2xl border bg-card/60 p-6 sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Consumer</p>
               <h3 className="mt-3 text-3xl">Build awareness</h3>
+              <div className="mt-5 flex aspect-[3/2] flex-col items-center justify-center gap-4 rounded-lg border border-dashed bg-muted/50 text-muted-foreground">
+                <Store className="h-10 w-10 text-primary" strokeWidth={1} aria-hidden />
+                <p className="px-5 text-center text-sm">Consumer awareness image pending</p>
+              </div>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                Social media, targeted digital marketing and potential creator partnerships could
+                introduce the delivery-focused experience and help consumers discover the concept.
+              </p>
+            </article>
+            <article className="rounded-2xl border bg-card/60 p-6 sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Professional</p>
+              <h3 className="mt-3 text-3xl">Support adoption</h3>
               <figure className="mt-5 overflow-hidden rounded-lg border">
                 <ImageLightbox
                   src={expoBoothAsset.url}
@@ -273,18 +285,6 @@ function Investors() {
                   Illustrative expo concept · Not an actual Cavinova event or partnership
                 </figcaption>
               </figure>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Social media, targeted digital marketing and potential creator partnerships could
-                introduce the delivery-focused experience and help consumers discover the concept.
-              </p>
-            </article>
-            <article className="rounded-2xl border bg-card/60 p-6 sm:p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Professional</p>
-              <h3 className="mt-3 text-3xl">Support adoption</h3>
-              <div className="mt-5 flex aspect-[3/2] flex-col items-center justify-center gap-4 rounded-lg border border-dashed bg-muted/50 text-muted-foreground">
-                <Store className="h-10 w-10 text-primary" strokeWidth={1} aria-hidden />
-                <p className="px-5 text-center text-sm">Professional outreach image pending</p>
-              </div>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Direct sales, trade shows, professional education and demonstrations could help
                 providers understand the concept, workflow and training requirements.
