@@ -424,7 +424,14 @@ function Opportunity() {
               provider evaluate each serum before choosing full-size stock. Marketing material and
               installation &amp; introductory training included. Cavinova highly recommends pursuing
               full staff certification ; Certification grants automatic membership in Cavinova&apos;s
-              Signature Network, learn more here. 
+              Signature Network,{" "}
+              <Link
+                to="/find-a-provider"
+                className="underline decoration-1 underline-offset-2 hover:text-foreground"
+              >
+                learn more here
+              </Link>
+              .&nbsp;
             </p>
           </div>
           <figure className="mt-8 overflow-hidden border-y border-border">
