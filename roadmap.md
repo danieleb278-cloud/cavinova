@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## Coherent decorative contour fields
+
+- [x] Replace disconnected squiggles, bubble fills and ECG-like spikes with continuous parallel contour families and layered pink sinusoidal ribbons
+- [x] Keep Investors structured in silver/aqua and leave Our Vision, content, layout and interactions unchanged
+- [x] Verify desktop/mobile readability and placement, regression tests and build; do not publish
+
 ## Large-scale acoustic artwork throughout core pages
 
 - [x] Give each homepage section prominent edge-to-edge fabric, bubbles or pink waveforms, including the closing section

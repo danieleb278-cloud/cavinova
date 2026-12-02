@@ -884,68 +884,35 @@ main::before {
   background-image:
     url("/images/decor/acoustic-fabric.svg"),
     url("/images/decor/acoustic-fabric.svg"),
-    url("/images/decor/acoustic-bubbles.svg"),
     url("/images/decor/acoustic-fabric.svg");
   background-position:
-    top 4rem right -18rem,
-    top 34% left -22rem,
-    top 61% right -12rem,
-    top 85% left -20rem;
+    top 3rem right -20rem,
+    top 43% left -24rem,
+    top 82% right -22rem;
   background-size:
-    min(88rem, 105vw) auto,
-    min(82rem, 100vw) auto,
-    38rem auto,
-    min(86rem, 104vw) auto;
-  opacity: 0.96;
+    min(92rem, 112vw) auto,
+    min(88rem, 108vw) auto,
+    min(90rem, 110vw) auto;
+  opacity: 0.88;
 }
+/* Pink contour ribbons belong to deliberate section transitions, not arbitrary page positions. */
 main::after {
-  background-image:
-    url("/images/decor/acoustic-waveform.svg"),
-    url("/images/decor/acoustic-waveform.svg"),
-    url("/images/decor/acoustic-waveform.svg"),
-    url("/images/decor/acoustic-waveform.svg");
-  background-position:
-    top 18% right -8rem,
-    top 43% left -10rem,
-    top 70% right -9rem,
-    top 94% left -8rem;
-  background-size:
-    min(54rem, 72vw) auto,
-    min(48rem, 66vw) auto,
-    min(52rem, 70vw) auto,
-    min(46rem, 64vw) auto;
-  opacity: 0.72;
+  content: none;
 }
 main:has(.investor-page)::before {
   background-image:
     url("/images/decor/acoustic-mesh.svg"),
     url("/images/decor/acoustic-mesh.svg"),
-    url("/images/decor/acoustic-mesh.svg"),
-    url("/images/decor/acoustic-bubbles.svg");
+    url("/images/decor/acoustic-mesh.svg");
   background-position:
-    top 3rem right -12rem,
-    top 35% left -14rem,
-    top 66% right -13rem,
-    top 88% left -8rem;
+    top 4rem right -18rem,
+    top 43% left -20rem,
+    top 81% right -18rem;
   background-size:
-    min(70rem, 90vw) auto,
-    min(66rem, 86vw) auto,
-    min(68rem, 88vw) auto,
-    28rem auto;
-  opacity: 1;
-}
-main:has(.investor-page)::after {
-  background-position:
-    top 18% right -6rem,
-    top 43% left -8rem,
-    top 70% right -7rem,
-    top 94% left -6rem;
-  background-size:
-    min(44rem, 62vw) auto,
-    min(40rem, 58vw) auto,
-    min(42rem, 60vw) auto,
-    min(38rem, 56vw) auto;
-  opacity: 0.5;
+    min(82rem, 104vw) auto,
+    min(78rem, 100vw) auto,
+    min(80rem, 102vw) auto;
+  opacity: 0.82;
 }
 main:has(.vision-page)::before,
 main:has(.vision-page)::after,
@@ -1018,131 +985,114 @@ footer {
 }
 .home-editorial > section:nth-child(1)::before {
   content: "";
-  inset: -14% -9%;
+  inset: -12% -8%;
   background-image: url("/images/decor/acoustic-fabric.svg");
   background-position: center;
   background-size: cover;
-  opacity: 0.98;
-  transform: rotate(-4deg) scale(1.08);
-  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 14%), #000 94%);
-  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 14%), #000 94%);
+  opacity: 0.86;
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 10%), #000 94%);
+  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 10%), #000 94%);
 }
 .home-editorial > div:nth-child(2)::before {
   content: "";
-  inset: -32% -4%;
-  background-image:
-    url("/images/decor/acoustic-bubbles.svg"),
-    url("/images/decor/acoustic-bubbles.svg");
-  background-position: left -15rem center, right -15rem center;
-  background-size: 46rem auto, 46rem auto;
-  opacity: 0.98;
-  -webkit-mask-image: radial-gradient(ellipse 60% 66% at 50% 50%, rgb(0 0 0 / 14%), #000 94%);
-  mask-image: radial-gradient(ellipse 60% 66% at 50% 50%, rgb(0 0 0 / 14%), #000 94%);
-}
-.home-editorial > section:nth-child(3)::before {
-  content: "";
-  inset: -12% -10%;
-  background-image: url("/images/decor/acoustic-fabric.svg");
-  background-position: center;
-  background-size: cover;
-  opacity: 0.95;
-  transform: rotate(-9deg) scale(1.16);
-  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 22%), #000 94%);
-  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 22%), #000 94%);
-}
-.home-editorial > div:nth-child(4)::after {
-  content: "";
-  inset: auto 0 0;
-  height: 8rem;
-  background-image: url("/images/decor/acoustic-waveform.svg");
-  background-position: bottom center;
-  background-size: 100% 7rem;
-  opacity: 0.92;
-}
-.home-editorial > section:nth-child(5)::before {
-  content: "";
-  inset: -14% -7%;
+  inset: -22% -5%;
   background-image:
     url("/images/decor/acoustic-fabric.svg"),
     url("/images/decor/acoustic-fabric.svg");
   background-position: left -25rem center, right -25rem center;
-  background-size: 65rem auto, 65rem auto;
-  opacity: 0.96;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, rgb(0 0 0 / 12%), #000 96%);
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, rgb(0 0 0 / 12%), #000 96%);
+  background-size: 66rem auto, 66rem auto;
+  opacity: 0.82;
+  -webkit-mask-image: radial-gradient(ellipse 60% 66% at 50% 50%, rgb(0 0 0 / 8%), #000 94%);
+  mask-image: radial-gradient(ellipse 60% 66% at 50% 50%, rgb(0 0 0 / 8%), #000 94%);
+}
+.home-editorial > section:nth-child(3)::before {
+  content: "";
+  inset: -10% -8%;
+  background-image: url("/images/decor/acoustic-fabric.svg");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.84;
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 12%), #000 94%);
+  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 12%), #000 94%);
+}
+.home-editorial > div:nth-child(4)::after {
+  content: "";
+  inset: auto 0 -3rem;
+  height: 10rem;
+  background-image: url("/images/decor/acoustic-waveform.svg");
+  background-position: bottom center;
+  background-size: 100% 10rem;
+  opacity: 0.72;
+}
+.home-editorial > section:nth-child(5)::before {
+  content: "";
+  inset: -12% -7%;
+  background-image:
+    url("/images/decor/acoustic-fabric.svg"),
+    url("/images/decor/acoustic-fabric.svg");
+  background-position: left -27rem center, right -27rem center;
+  background-size: 68rem auto, 68rem auto;
+  opacity: 0.82;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, rgb(0 0 0 / 8%), #000 96%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, rgb(0 0 0 / 8%), #000 96%);
 }
 .home-editorial > div:nth-child(6)::before {
   content: "";
-  inset: -16% -8%;
+  inset: -14% -8%;
   background-image: url("/images/decor/acoustic-fabric-rose.svg");
   background-position: center;
   background-size: cover;
-  opacity: 0.96;
-  transform: rotate(4deg) scale(1.08);
-  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 16%), #000 94%);
-  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 16%), #000 94%);
+  opacity: 0.76;
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 10%), #000 94%);
+  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, rgb(0 0 0 / 10%), #000 94%);
 }
 .home-editorial > section:nth-child(7)::before {
   content: "";
-  inset: 0;
+  inset: -2rem 0;
   background-image:
     url("/images/decor/acoustic-waveform.svg"),
     url("/images/decor/acoustic-waveform.svg");
   background-position: top center, bottom center;
-  background-size: 100% 6.5rem, 100% 6.5rem;
-  opacity: 0.98;
+  background-size: 100% 8rem, 100% 8rem;
+  opacity: 0.76;
 }
 @media (max-width: 767px) {
   main::before {
     background-position:
-      top 4rem right -25rem,
-      top 34% left -27rem,
-      top 61% right -15rem,
-      top 85% left -26rem;
-    background-size:
-      68rem auto,
-      64rem auto,
-      29rem auto,
-      66rem auto;
-    opacity: 0.9;
-  }
-  main::after {
-    background-position:
-      top 18% right -15rem,
-      top 43% left -16rem,
-      top 70% right -15rem,
-      top 94% left -14rem;
-    background-size: 46rem auto, 42rem auto, 44rem auto, 40rem auto;
-    opacity: 0.62;
+      top 3rem right -29rem,
+      top 43% left -30rem,
+      top 82% right -29rem;
+    background-size: 72rem auto, 68rem auto, 70rem auto;
+    opacity: 0.76;
   }
   main:has(.investor-page)::before {
     background-position:
-      top 3rem right -22rem,
-      top 35% left -23rem,
-      top 66% right -22rem,
-      top 88% left -10rem;
-    background-size: 56rem auto, 53rem auto, 55rem auto, 22rem auto;
+      top 4rem right -25rem,
+      top 43% left -26rem,
+      top 81% right -25rem;
+    background-size: 64rem auto, 62rem auto, 63rem auto;
+    opacity: 0.72;
   }
   .home-editorial > section:nth-child(1)::before,
   .home-editorial > section:nth-child(3)::before,
   .home-editorial > div:nth-child(6)::before {
     inset: -8% -45%;
-    opacity: 0.9;
+    opacity: 0.74;
   }
   .home-editorial > div:nth-child(2)::before {
     inset: -12% -30%;
-    background-position: left -19rem center, right -19rem center;
-    background-size: 39rem auto, 39rem auto;
-    opacity: 0.9;
+    background-position: left -34rem center, right -34rem center;
+    background-size: 58rem auto, 58rem auto;
+    opacity: 0.72;
   }
   .home-editorial > section:nth-child(5)::before {
     inset: -8% -30%;
-    background-position: left -34rem center, right -34rem center;
-    background-size: 58rem auto, 58rem auto;
-    opacity: 0.88;
+    background-position: left -36rem center, right -36rem center;
+    background-size: 60rem auto, 60rem auto;
+    opacity: 0.72;
   }
   .home-editorial > div:nth-child(4)::after,
   .home-editorial > section:nth-child(7)::before {
-    opacity: 0.88;
+    opacity: 0.64;
   }
 }
