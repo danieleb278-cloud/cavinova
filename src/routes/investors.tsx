@@ -8,7 +8,7 @@ import consumerAwarenessAsset from "@/assets/cavinova-consumer-awareness.webp.as
 import partnerProgramAsset from "@/assets/cavinova-premier-partner-program-updated.webp.asset.json";
 import equipmentAsset from "@/assets/cavinova-whole-system-hero.webp.asset.json";
 import consumablesAsset from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
-import homeSkincareAsset from "@/assets/cavinova-combined-skincare-collection.webp.asset.json";
+import bagCloseupAsset from "@/assets/cavinova-bag-closeup.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 
@@ -35,8 +35,8 @@ const revenuePillars = [
     body: "Targeted professional serums and preportioned microbubble doses that could create a recurring supply relationship around repeat treatments.",
   },
   {
-    image: homeSkincareAsset.url,
-    alt: "Conceptual Cavinova take-home skincare collections",
+    image: bagCloseupAsset.url,
+    alt: "Conceptual Cavinova branded retail bag being handed to a client",
     title: "Wholesale take-home skincare",
     body: "Separate serum-and-moisturizer collections that providers could offer to support their clients’ home skincare routines.",
   },

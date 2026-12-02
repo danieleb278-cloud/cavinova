@@ -169,3 +169,7 @@
 - [x] Replace the previous center visualization with interactive playback of the supplied dimensional artwork
 - [x] Synchronize four independently selectable stages, smooth transitions, continuous motion and reduced-motion support
 - [x] Verified all four stages, explanations, pause/resume/restart and reduced motion at 1440px/920px/390px; six tests pass, build OK, research unchanged; not published
+
+## Investors revenue imagery
+
+- [x] Replace the wholesale take-home skincare image with the supplied retail bag close-up, cropped to the same 3:2 frame so it fills the card with no empty bands; verified desktop/phone and enlargement; not published
