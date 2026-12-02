@@ -444,8 +444,10 @@ function Opportunity() {
             <div>
               <h3 className="text-base font-semibold">Easy to restock</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                The business plan proposes online reordering, refill bundles and optional scheduled
-                shipments for serums and treatment supplies.
+                Our proposed model tracks your treatments and inventory for refill notification or
+                automatic shipments. Refill packages and larger retail orders would include
+                pre-arranged discounts or rebates. Purchasing 2 or more devices in the same order
+                includes a 10% discount and free certification for 5 staff members.&nbsp;
               </p>
             </div>
             <div>
