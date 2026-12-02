@@ -10,7 +10,7 @@ import wholeSystem from "@/assets/cavinova-whole-system-hero.webp.asset.json";
 import handpieceReservoirs from "@/assets/cavinova-handpiece-reservoirs.webp.asset.json";
 import touchscreenConsole from "@/assets/cavinova-touchscreen-console.webp.asset.json";
 import microbubbleBlister from "@/assets/cavinova-microbubble-blister.webp.asset.json";
-import aquaReservoirs from "@/assets/cavinova-aqua-reservoirs.webp.asset.json";
+import aquaReservoirs from "@/assets/cavinova-aqua-reservoirs-corrected.webp.asset.json";
 
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
@@ -95,8 +95,8 @@ function Platform() {
                 <ImageLightbox
                   src={aquaReservoirs.url}
                   title="Cavinova proposed 5 mL and 10 mL snap-in reservoirs filled with bubbly aqua serum"
-                  width={1536}
-                  height={1024}
+                  width={1128}
+                  height={744}
                 />
                 <figcaption className="mt-2 text-xs text-muted-foreground">
                   Conceptual reservoir rendering · 5 mL and 10 mL
