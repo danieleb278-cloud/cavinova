@@ -62,9 +62,6 @@ function Vision() {
             Cavinova began with a simple question: What if the next breakthrough in skincare isn't
             what we deliver, but how we deliver it?
           </p>
-          <p className="mt-8 text-xs text-muted-foreground">
-            Cavinova brand mark · An academic concept venture
-          </p>
         </div>
       </section>
 
