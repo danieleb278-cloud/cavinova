@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Eyebrow, Section, seo } from "@/components/site";
 import { Cite, References } from "@/components/references";
 import { serumFamilies } from "@/lib/venture-plans";
-import spaPhoto from "@/assets/professional-spa-editorial.jpg";
+import visionMark from "@/assets/cavinova-vision-mark.png.asset.json";
 
 export const Route = createFileRoute("/vision")({
   staticData: { sitemap: true },
@@ -46,12 +46,14 @@ function Vision() {
     <>
       <section className="editorial-hero relative isolate overflow-hidden bg-background text-foreground">
         <img
-          src={spaPhoto}
-          alt="Editorial spa setting with linens and a calm treatment space"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          src={visionMark.url}
+          alt="Cavinova wordmark with a teal acoustic waveform above the tagline Advanced Acoustic Aesthetics"
+          width={1547}
+          height={687}
+          className="vision-hero-mark"
           fetchPriority="high"
         />
-        <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 pt-16 pb-40 sm:px-10 sm:pb-20 md:pt-24 md:pb-28">
           <h1 className="mt-4 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
             Beyond the surface. Beyond the product.
           </h1>
@@ -61,7 +63,7 @@ function Vision() {
             what we deliver, but how we deliver it?
           </p>
           <p className="mt-8 text-xs text-muted-foreground">
-            Generated lifestyle imagery · Not an actual Cavinova facility
+            Cavinova brand mark · An academic concept venture
           </p>
         </div>
       </section>

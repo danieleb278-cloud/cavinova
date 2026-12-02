@@ -130,6 +130,35 @@
   }
 }
 
+/* Our Vision hero: the brand mark fades into the page instead of sitting on a white panel. */
+.vision-hero-mark {
+  position: absolute;
+  z-index: -10;
+  top: 50%;
+  right: 0;
+  width: 48%;
+  max-width: 680px;
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+@media (max-width: 639px) {
+  .vision-hero-mark {
+    top: auto;
+    right: auto;
+    bottom: 1.75rem;
+    left: 50%;
+    width: 64%;
+    transform: translateX(-50%);
+    z-index: 0;
+    opacity: 0.8;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  }
+}
+
 /* Homepage-only surface and fades preserve the original full-width photograph. */
 .home-delivery-hero {
   --background: #f9f5ef;
