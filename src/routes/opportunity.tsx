@@ -10,6 +10,11 @@ import { Cite, References } from "@/components/references";
 import boosterWandAsset from "@/assets/take-home-booster-wand.png.asset.json";
 import starterPackageAsset from "@/assets/professional-starter-package.png.asset.json";
 import spaBagExchange from "@/assets/cavinova-luxury-spa-bag-exchange.webp.asset.json";
+import workflowAsset from "@/assets/cavinova-professional-workflow.webp.asset.json";
+import academyAsset from "@/assets/cavinova-academy-workshop.webp.asset.json";
+import marketingAsset from "@/assets/cavinova-marketing-studio-workspace.webp.asset.json";
+import retailAsset from "@/assets/cavinova-retail-shelf-display.webp.asset.json";
+import tierBadgesAsset from "@/assets/cavinova-premier-partner-tier-badges.webp.asset.json";
 
 export const Route = createFileRoute("/opportunity")({
   staticData: { sitemap: true },
@@ -31,6 +36,22 @@ const boosterWandAlt =
 const starterPackage = starterPackageAsset.url;
 const starterPackageAlt =
   "Concept rendering of the proposed Cavinova professional starter package: the tabletop system with its handpiece, three trial serum bottles, and a pack of nine microbubble doses.";
+
+const workflowImage = workflowAsset.url;
+const workflowImageAlt =
+  "Conceptual four-panel rendering of the proposed Cavinova facial workflow: an aesthetician consulting with a client beside three serum bottles, serum poured into a measuring vial next to a blister pack of doses, the touchscreen console with a handpiece in its dock, and the handpiece glided over a reclining client's cheek.";
+
+const academyImage = academyAsset.url;
+const academyImageAlt =
+  "Conceptual rendering of four professionals in cream uniforms around a marble table during an envisioned education session, with notebooks, a candle, flowers and three serum bottles on the table.";
+
+const marketingImage = marketingAsset.url;
+const marketingImageAlt =
+  "Conceptual rendering of envisioned branded marketing resources on a marble table: a counter sign, an open laptop showing a partner portal, brochures, a treatment menu, a phone post, business cards and a shopping bag.";
+
+const retailImage = retailAsset.url;
+const retailImageAlt =
+  "Conceptual rendering of a backbar display holding three serum-and-moisturizer pairs on tiered marble risers, grouped as Hydrate & Glow, Smooth & Firm and Brighten & Even Tone.";
 
 // Three initial home-care families and two future development concepts.
 export const takeHomePairings = [
@@ -107,6 +128,9 @@ const experienceSteps = [
 
 const partnerTiers = ["Silver", "Gold", "Platinum", "Elite"] as const;
 
+const tierBadgesImage = tierBadgesAsset.url;
+const tierBadgesAlt = `Conceptual rendering of four envisioned Cavinova Premier Partner tier badges reading Premier Partner, in the order ${partnerTiers.join(", ")}.`;
+
 const professionalSupport = [
   [
     "Cavinova Academy",
@@ -142,19 +166,6 @@ function Heading({
       {children && (
         <div className="mt-4 space-y-3 leading-relaxed text-muted-foreground">{children}</div>
       )}
-    </div>
-  );
-}
-
-function ProfessionalImageSlot({ label }: { label: string }) {
-  return (
-    <div
-      className="professional-image-slot"
-      role="img"
-      aria-label={`${label} — approved image pending`}
-    >
-      <p className="font-serif text-xl">{label}</p>
-      <p className="text-xs text-muted-foreground">Approved image pending</p>
     </div>
   );
 }
@@ -253,6 +264,17 @@ function Opportunity() {
               </li>
             ))}
           </ol>
+          <figure className="mt-6 overflow-hidden rounded-md border bg-card">
+            <ImageLightbox
+              src={workflowImage}
+              title={workflowImageAlt}
+              width={1809}
+              height={905}
+            />
+            <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+              Conceptual workflow rendering · On-image durations and settings are illustrative
+            </figcaption>
+          </figure>
           <p className="mt-5 text-xs text-muted-foreground">
             Conceptual workflow · Cavinova operating settings, safety and performance have not been
             validated.
@@ -271,18 +293,18 @@ function Opportunity() {
               growth and rewards continued engagement.
             </p>
           </Heading>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {partnerTiers.map((tier) => (
-              <div key={tier} className="flex flex-col items-center gap-2 text-center">
-                <div className="professional-tier-seal" aria-label={`${tier} seal placeholder`}>
-                  <span>{tier}</span>
-                </div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Envisioned tier
-                </p>
-              </div>
-            ))}
-          </div>
+          <figure className="mt-6 overflow-hidden rounded-md border bg-card">
+            <ImageLightbox
+              src={tierBadgesImage}
+              title={tierBadgesAlt}
+              width={1920}
+              height={640}
+            />
+            <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+              Conceptual rendering of envisioned tier recognition · Not an accreditation,
+              certification or currently available program
+            </figcaption>
+          </figure>
           <div className="mt-6 grid gap-5 border-t pt-5 md:grid-cols-2">
             <p className="text-sm leading-relaxed text-muted-foreground">
               Envisioned progression would be based on treatment activity alongside ongoing training
@@ -309,8 +331,30 @@ function Opportunity() {
               ))}
             </div>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <ProfessionalImageSlot label="Academy workshop" />
-              <ProfessionalImageSlot label="Marketing resources" />
+              <figure className="overflow-hidden rounded-md border bg-card">
+                <ImageLightbox
+                  src={academyImage}
+                  title={academyImageAlt}
+                  width={1672}
+                  height={941}
+                />
+                <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                  Conceptual rendering of an envisioned education session · Not a current program or
+                  actual Cavinova facility
+                </figcaption>
+              </figure>
+              <figure className="overflow-hidden rounded-md border bg-card">
+                <ImageLightbox
+                  src={marketingImage}
+                  title={marketingImageAlt}
+                  width={1672}
+                  height={941}
+                />
+                <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                  Conceptual rendering of envisioned marketing resources · Not an available platform
+                  or service
+                </figcaption>
+              </figure>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
               Proposed support features · No academy, marketing studio, professional community or
@@ -356,7 +400,18 @@ function Opportunity() {
               facial with everyday skincare.
             </p>
           </Heading>
-          <ProfessionalImageSlot label="Retail merchandising" />
+          <figure className="overflow-hidden rounded-md border bg-card">
+            <ImageLightbox
+              src={retailImage}
+              title={retailImageAlt}
+              width={1671}
+              height={941}
+            />
+            <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+              Conceptual merchandising rendering · On-image text is illustrative, not a Cavinova
+              claim or an available product
+            </figcaption>
+          </figure>
         </div>
         <aside className="mt-6 max-w-3xl overflow-hidden rounded-md border bg-card sm:grid sm:grid-cols-2 sm:items-stretch">
           <figure className="overflow-hidden border-b border-border sm:border-b-0 sm:border-r">
