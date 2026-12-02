@@ -98,19 +98,73 @@
 .editorial-blush {
   --background: var(--blush);
 }
-.investor-theme > section:nth-of-type(even) {
-  position: relative;
-  isolation: isolate;
+/* For Investors: compact editorial surfaces, scoped away from every other page. */
+.investor-page {
+  --investor-blush: color-mix(in oklab, var(--blush) 58%, var(--background));
+  --investor-aqua: color-mix(in oklab, var(--teal) 32%, var(--background));
+  --investor-champagne: color-mix(in oklab, var(--champagne) 62%, var(--background));
 }
-.investor-theme > section:nth-of-type(even)::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  z-index: -1;
-  background-color: var(--blush);
+.investor-band {
+  background:
+    linear-gradient(180deg, var(--background), transparent 18%, transparent 82%, var(--background)),
+    var(--investor-band-gradient);
+}
+.investor-band-blush {
+  --investor-band-gradient: linear-gradient(
+    115deg,
+    var(--investor-blush),
+    var(--investor-champagne) 58%,
+    var(--investor-aqua)
+  );
+}
+.investor-band-aqua {
+  --investor-band-gradient: linear-gradient(
+    115deg,
+    var(--investor-aqua),
+    var(--investor-champagne) 55%,
+    var(--investor-blush)
+  );
+}
+.investor-band-champagne {
+  --investor-band-gradient: linear-gradient(
+    115deg,
+    var(--investor-champagne),
+    var(--investor-blush) 60%,
+    var(--investor-aqua)
+  );
+}
+.investor-page > section,
+.investor-band > section {
+  padding-block: 2.25rem;
+}
+.investor-band > .investor-hero-section {
+  padding-block: 3.5rem;
+}
+.investor-hero-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 5);
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+.investor-page .investor-action {
+  border: 1px solid transparent;
+  background-color: var(--rose);
+  color: var(--foreground);
+  box-shadow: var(--shadow-soft);
+}
+.investor-page .investor-action:hover {
+  background-color: color-mix(in oklab, var(--rose) 88%, var(--background));
+}
+@media (min-width: 768px) {
+  .investor-page > section,
+  .investor-band > section {
+    padding-block: 3rem;
+  }
+  .investor-band > .investor-hero-section {
+    padding-block: 4.5rem;
+  }
 }
 .editorial-hero::before {
   content: "";
