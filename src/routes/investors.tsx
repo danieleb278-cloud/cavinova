@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow, Section, Waveform, seo } from "@/components/site";
+import { ImageLightbox } from "@/components/image-lightbox";
+import partnerProgramAsset from "@/assets/cavinova-premier-partner-program.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 
@@ -247,18 +249,23 @@ function Investors() {
               professional engagement. They are not committed launch features, are not included in
               current base financial projections and carry no promised commercial terms.
             </p>
-            <div className="mt-7 rounded-2xl border bg-blush/55 p-6">
+            <div className="mt-7">
               <h3 className="text-2xl">Proposed Premier Partners</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Envisioned recognition levels connected to engagement, education and standards.
               </p>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Proposed Premier Partner levels">
-                {["Silver", "Gold", "Platinum", "Elite"].map((tier) => (
-                  <li key={tier} className="rounded-full border bg-card/70 px-4 py-2 text-sm font-semibold">
-                    {tier}
-                  </li>
-                ))}
-              </ul>
+              <figure className="mt-5 overflow-hidden rounded-2xl border bg-card">
+                <ImageLightbox
+                  src={partnerProgramAsset.url}
+                  title="Conceptual Cavinova Premier Partner Program graphic showing proposed Silver, Gold, Platinum and Elite recognition levels"
+                  width={1600}
+                  height={900}
+                />
+                <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                  Conceptual program graphic · Proposed recognition levels only, not an offered
+                  program or committed terms
+                </figcaption>
+              </figure>
             </div>
           </div>
           <div className="grid gap-x-7 sm:grid-cols-2">
