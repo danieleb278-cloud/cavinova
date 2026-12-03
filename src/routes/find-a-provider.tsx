@@ -10,7 +10,7 @@ export const Route = createFileRoute("/find-a-provider")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Spa Locator — Cavinova Illustrative Prelaunch Concept",
+      "The Cavinova Signature Network — Concept Preview",
       "Explore Cavinova’s illustrative ZIP-based locator with fictional provider results, a no-results interest-registration path and provider contact options.",
     ),
   component: FindProvider,
@@ -20,12 +20,16 @@ function FindProvider() {
   const [zip, setZip] = useState("");
   const [searchedZip, setSearchedZip] = useState("");
   const [error, setError] = useState("");
+  const [referral, setReferral] = useState("");
+  const [stage, setStage] = useState(0);
+  const [claimed, setClaimed] = useState(false);
+  const [tab, setTab] = useState("Referrals");
+  const tiers = ["Elite", "Platinum", "Gold", "Silver"];
 
   return (
     <>
-      <PageHero eyebrow="Illustrative prelaunch example" title="Spa Locator">
-        Explore how a future locator could connect skincare clients with participating professional
-        providers—and what could happen when none are nearby.
+      <PageHero eyebrow="The Cavinova Signature Network" title="Exceptional skincare. Exceptional professionals.">
+        Discover our vision for a connected network of aesthetic professionals and personalized beauty experiences. Explore the consumer and Premier Partner experiences below.
       </PageHero>
       <Section className="py-10 md:py-14">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
@@ -129,6 +133,8 @@ function FindProvider() {
                       Facials and professional skincare <span>(sample services)</span>
                     </li>
                   </ul>
+                  <Button className="mt-5" onClick={() => { setReferral(searchedZip); setStage(0); setClaimed(false); setTab("Referrals"); document.getElementById("partner-portal")?.scrollIntoView({ behavior: "smooth" }); }}>Simulate consultation request</Button>
+                  <p className="mt-2 text-xs text-muted-foreground">Demo only. No personal information is collected or sent to a provider.</p>
                   <p className="mt-5 border-t pt-4 text-xs leading-5 text-muted-foreground">
                     Fictional spa, address, hours and services. This is not a real provider,
                     endorsement or treatment availability.
@@ -193,7 +199,7 @@ function FindProvider() {
                 </div>
               </div>
 
-              <aside className="mt-6 flex flex-col gap-5 rounded-lg border bg-champagne/45 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+              <aside className="mt-6 flex flex-col gap-5 rounded-lg border bg-mint/45 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
                 <div className="max-w-2xl">
                   <Building2 aria-hidden className="size-6 text-teal-deep" />
                   <h3 className="mt-3 text-2xl">Interested in Cavinova for your business?</h3>
@@ -211,6 +217,50 @@ function FindProvider() {
             </div>
           </div>
         )}
+      </Section>
+      <Section className="py-14 md:py-20">
+        <div id="partner-portal" className="scroll-mt-24">
+          <Eyebrow>The professional experience</Eyebrow>
+          <h2 className="mt-3 text-3xl md:text-4xl">Your Premier Partner Portal</h2>
+          <p className="mt-4 max-w-3xl text-muted-foreground">A proposed connected workspace for professional growth, education, treatment activity and consumer referrals. Explore this interactive concept using fictional data. No live accounts, orders or referrals are created.</p>
+          <div className="mt-8 overflow-hidden rounded-2xl border bg-card shadow-soft">
+            <div className="bg-[#07515B] p-6 text-white">
+              <p className="text-xs uppercase tracking-widest">Cavinova · Premier Partner</p>
+              <h3 className="mt-2 text-2xl text-white">Welcome to your practice dashboard</h3>
+              <p className="mt-2 text-sm text-white/80">Illustrative portal · Example Skin Studio</p>
+            </div>
+            <div className="flex flex-wrap gap-2 border-b p-4" aria-label="Portal sections">
+              {["Referrals", "Treatment activity", "Replenishment", "Academy & marketing"].map(item => <Button key={item} variant={tab === item ? "default" : "outline"} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</Button>)}
+            </div>
+            <div className="p-5 md:p-8">
+              {tab === "Referrals" && <>
+                <h3 className="text-2xl">Consumer referrals</h3>
+                <p className="mt-2 text-sm text-muted-foreground">Qualified nearby partners could receive consultation inquiries in tier order, subject to availability and consumer consent. Unanswered inquiries could move to the next eligible tier.</p>
+                {!referral ? <div className="mt-5 rounded-xl border p-5"><p>No demo inquiry yet. Try the locator above or generate a fictional inquiry here.</p><Button className="mt-4" onClick={() => {setReferral("08901"); setStage(0); setClaimed(false);}}>Generate sample inquiry</Button></div> : <div className="mt-5 rounded-xl border p-5">
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground">Simulated inquiry · ZIP {referral}</p>
+                  <h4 className="mt-2 text-xl">Personalized facial consultation</h4>
+                  <p className="mt-2" role="status">{claimed ? "Demo inquiry accepted by " + tiers[stage] + " partner" : "Priority access: " + tiers[stage] + " partner"}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">{tiers.map((tier,i) => <span key={tier} className={"rounded-full border px-3 py-1 text-sm " + (i===stage ? "bg-[#07515B] text-white" : "text-muted-foreground")}>{tier}</span>)}</div>
+                  <div className="mt-5 flex flex-wrap gap-3"><Button disabled={claimed} onClick={() => setClaimed(true)}>Accept demo referral</Button><Button variant="outline" disabled={claimed || stage===3} onClick={() => setStage(n=>Math.min(n+1,3))}>Simulate response window expiring</Button><Button variant="outline" onClick={() => {setStage(0);setClaimed(false);}}>Reset demo</Button></div>
+                  <p className="mt-3 text-xs text-muted-foreground">Response windows and eligibility rules are illustrative and not finalized. No messages are sent.</p>
+                </div>}
+              </>}
+              {tab === "Treatment activity" && <><h3 className="text-2xl">Treatment activity</h3><p className="mt-2 text-muted-foreground">Example monthly activity, not actual device data.</p><div className="mt-5 grid gap-4 sm:grid-cols-3">{[["Hydrate & Glow",12],["Smooth & Firm",8],["Brighten & Even Tone",5]].map(([name,count])=><div key={name} className="rounded-xl border p-4"><p className="text-sm">{name}</p><p className="mt-2 text-3xl text-teal-deep">{count}</p><p className="text-xs text-muted-foreground">Sample treatments</p></div>)}</div></>}
+              {tab === "Replenishment" && <><h3 className="text-2xl">Smart replenishment</h3><p className="mt-3 text-muted-foreground">A future connected system could track consumable usage, suggest reorder quantities and offer optional automatic fulfillment with partner approval.</p><div className="mt-5 rounded-xl border p-4"><p>Example reminder: review professional serum and microbubble stock.</p><p className="mt-2 text-xs text-muted-foreground">Concept only. Ordering is not enabled.</p></div></>}
+              {tab === "Academy & marketing" && <><h3 className="text-2xl">Cavinova Academy & partner resources</h3><div className="mt-5 grid gap-4 sm:grid-cols-2">{["Product-specific education","Treatment workflow training","Consumer marketing materials","Professional community & updates"].map(item=><div key={item} className="rounded-xl border p-4">{item}<p className="mt-2 text-xs text-muted-foreground">Proposed resource</p></div>)}</div></>}
+            </div>
+          </div>
+          <div className="mt-14">
+            <Eyebrow>Proposed partner recognition</Eyebrow>
+            <h2 className="mt-3 text-3xl">Grow with Cavinova</h2>
+            <p className="mt-3 max-w-3xl text-muted-foreground">Following product-specific training, partners could progress through recognition levels based on treatment activity and program eligibility. Higher levels could unlock enhanced purchasing benefits, demonstration opportunities and referral priority.</p>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {["Silver","Gold","Platinum","Elite"].map((tier,i)=><article key={tier} className="rounded-xl border bg-card p-5 text-center"><div className="mx-auto flex size-20 items-center justify-center rounded-full border-2 text-sm font-semibold" style={{background:["#E3E9ED","#E9D9AE","#D7E1E8","#07515B"][i],color:i===3?"white":"#173F42"}}>{tier}</div><h3 className="mt-4 text-xl">{tier}</h3><p className="mt-2 text-sm text-muted-foreground">{["Entry recognition after training","Growing treatment activity","Advanced partner recognition","Highest proposed referral priority"][i]}</p></article>)}
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">Future program concept. Thresholds, discounts, benefits and referral rules are not finalized. Recognition is not medical accreditation or licensure.</p>
+            <Button asChild className="mt-6"><Link to="/contact" search={{interest:"provider"}}>Express professional interest <ArrowRight aria-hidden /></Link></Button>
+          </div>
+        </div>
       </Section>
     </>
   );
