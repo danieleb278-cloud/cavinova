@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Building2, Clock3, MapPin, Search, Sparkles } from "lucide-react";
-import { PageHero, Section, Eyebrow, seo } from "@/components/site";
+import { Section, Eyebrow, seo } from "@/components/site";
 import { LocatorMap } from "@/components/locator-map";
 import { Button } from "@/components/ui/button";
 import { isIllustrativeZip } from "@/lib/professional-workflow";
@@ -28,10 +28,22 @@ function FindProvider() {
 
   return (
     <>
-      <PageHero eyebrow="The Cavinova Signature Network" title="Exceptional skincare. Exceptional professionals.">
-        Discover our vision for a connected network of aesthetic professionals and personalized beauty experiences. Explore the consumer and Premier Partner experiences below.
-      </PageHero>
-      <Section className="py-10 md:py-14">
+      <section className="relative overflow-hidden bg-[#F2F8F8]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-16">
+          <div>
+            <Eyebrow>The Cavinova Signature Network</Eyebrow>
+            <h1 className="mt-4 text-4xl leading-tight md:text-6xl">Exceptional skincare. Exceptional professionals.</h1>
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground">Discover our vision for a connected network of aesthetic professionals and personalized beauty experiences.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild><a href="#discover-network">Discover Cavinova <ArrowRight aria-hidden /></a></Button>
+              <Button variant="outline" asChild><a href="#partner-portal">Explore partner portal</a></Button>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">Academic concept preview. Provider network not yet available.</p>
+          </div>
+          <figure className="overflow-hidden rounded-2xl shadow-soft"><img src="/Cavinova%20Signature%20Spa%20Vanity.png" alt="Concept visualization of Cavinova Premier Partner skincare display in an elegant treatment studio" className="h-full w-full object-cover" /></figure>
+        </div>
+      </section>
+      <Section className="py-10 md:py-14"><div id="discover-network" className="scroll-mt-24" />
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
           <div className="max-w-2xl">
             <Eyebrow>Illustrative ZIP search</Eyebrow>
@@ -223,6 +235,10 @@ function FindProvider() {
           <Eyebrow>The professional experience</Eyebrow>
           <h2 className="mt-3 text-3xl md:text-4xl">Your Premier Partner Portal</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">A proposed connected workspace for professional growth, education, treatment activity and consumer referrals. Explore this interactive concept using fictional data. No live accounts, orders or referrals are created.</p>
+          <figure className="mt-8 overflow-hidden rounded-2xl border bg-card shadow-soft">
+            <img src="/Cavinova%20Premier%20Partner%20Portal%20spa%20workspace.png" alt="Illustrative desktop Premier Partner dashboard beside a mobile companion app mockup" loading="lazy" className="w-full object-cover" />
+            <figcaption className="px-5 py-3 text-xs text-muted-foreground">Concept rendering of proposed desktop and mobile experiences. The interactive prototype below is separate; these screens are not live software.</figcaption>
+          </figure>
           <div className="mt-8 overflow-hidden rounded-2xl border bg-card shadow-soft">
             <div className="bg-[#07515B] p-6 text-white">
               <p className="text-xs uppercase tracking-widest">Cavinova · Premier Partner</p>
@@ -255,7 +271,7 @@ function FindProvider() {
             <h2 className="mt-3 text-3xl">Grow with Cavinova</h2>
             <p className="mt-3 max-w-3xl text-muted-foreground">Following product-specific training, partners could progress through recognition levels based on treatment activity and program eligibility. Higher levels could unlock enhanced purchasing benefits, demonstration opportunities and referral priority.</p>
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {["Silver","Gold","Platinum","Elite"].map((tier,i)=><article key={tier} className="rounded-xl border bg-card p-5 text-center"><div className="mx-auto flex size-20 items-center justify-center rounded-full border-2 text-sm font-semibold" style={{background:["#E3E9ED","#E9D9AE","#D7E1E8","#07515B"][i],color:i===3?"white":"#173F42"}}>{tier}</div><h3 className="mt-4 text-xl">{tier}</h3><p className="mt-2 text-sm text-muted-foreground">{["Entry recognition after training","Growing treatment activity","Advanced partner recognition","Highest proposed referral priority"][i]}</p></article>)}
+              {["Silver","Gold","Platinum","Elite"].map((tier,i)=><article key={tier} className="rounded-xl border bg-card p-5 text-center"><img src={["/silver%20bkgr.png","/gold.png","/platinumg.png","/elite.png"][i]} alt={tier + " Cavinova Premier Partner concept seal"} loading="lazy" className="mx-auto size-28 object-contain" /><h3 className="mt-4 text-xl">{tier}</h3><p className="mt-2 text-sm text-muted-foreground">{["Entry recognition after training","Growing treatment activity","Advanced partner recognition","Highest proposed referral priority"][i]}</p></article>)}
             </div>
             <p className="mt-4 text-xs text-muted-foreground">Future program concept. Thresholds, discounts, benefits and referral rules are not finalized. Recognition is not medical accreditation or licensure.</p>
             <Button asChild className="mt-6"><Link to="/contact" search={{interest:"provider"}}>Express professional interest <ArrowRight aria-hidden /></Link></Button>
