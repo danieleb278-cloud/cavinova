@@ -75,7 +75,10 @@ function FindProvider() {
         {searchedZip && <div className="mt-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
             <div><Eyebrow>Example search · ZIP {searchedZip}</Eyebrow><h3 className="mt-2 text-2xl" aria-live="polite">{available ? "Explore a sample provider" : "Bring Cavinova to your area"}</h3></div>
-            <button type="button" className="text-sm font-medium text-teal-deep underline underline-offset-4" onClick={()=>{setAvailable(!available);setInquiry("");}}>{available ? "Preview an area without providers" : "Preview a provider listing"}</button>
+            <div className="flex flex-wrap gap-2" aria-label="Illustrative search outcomes">
+              <Button variant={available?"default":"outline"} aria-pressed={available} onClick={()=>{setAvailable(true);setInquiry("");}}>Providers available</Button>
+              <Button variant={!available?"default":"outline"} aria-pressed={!available} onClick={()=>{setAvailable(false);setInquiry("");}}>No providers nearby</Button>
+            </div>
           </div>
           <div className="mt-6 grid overflow-hidden rounded-lg bg-[#F0F7F7] lg:grid-cols-[1.2fr_0.8fr]">
             <div className="min-w-0"><LocatorMap zip={searchedZip} showProviders={available} /></div>
@@ -98,6 +101,14 @@ function FindProvider() {
           </div>
           <p className="mt-3 text-xs text-muted-foreground">All maps, pins, listings and availability outcomes are fictional demonstrations, not actual search results.</p>
         </div>}
+      </Section>
+      <Section className="py-10 md:py-14">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div><Eyebrow>Growing the Signature Network</Eyebrow><h2 className="mt-3 text-4xl md:text-5xl">Where interest becomes opportunity.</h2><p className="mt-4 text-lg leading-relaxed text-muted-foreground">Even when a consumer cannot find a participating provider, their voluntary expression of interest could help guide the network's expansion.</p><p className="mt-4 text-sm text-muted-foreground">Geographic interest is a planning signal, not confirmed demand or bookings.</p></div>
+          <ol className="border-l border-[#92BFC2] pl-7">
+            {[["Consumer interest","A visitor finds no participating provider nearby and chooses to express interest."],["Geographic demand signals","Voluntary registrations could reveal communities with potential unmet interest."],["Targeted professional outreach","Cavinova could prioritize conversations with suitable aesthetic practices in those areas."],["Network expansion","New partnerships could bring the experience closer to interested consumers."]].map(([title,detail],i)=><li key={title} className="relative pb-6 last:pb-0"><span className="absolute -left-[39px] top-0 flex size-5 items-center justify-center rounded-full bg-[#07515B] text-[10px] text-white">{i+1}</span><h3 className="text-xl">{title}</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail}</p></li>)}
+          </ol>
+        </div>
       </Section>
       <section className="bg-gradient-to-b from-[#E8F4F4] via-[#F6FAFA] to-background">
         <Section className="py-12 md:py-16">
