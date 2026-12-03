@@ -17,7 +17,7 @@ const nav = [
   { to: "/platform", label: "Products" },
   { to: "/opportunity", label: "For Professionals" },
   { to: "/investors", label: "For Investors" },
-  { to: "/find-a-provider", label: "Spa Locator" },
+  { to: "/find-a-provider", label: "Experience Cavinova" },
   { to: "/vision", label: "Our Vision" },
   { to: "/team", label: "Our Team" },
   { to: "/contact", label: "Contact" },
