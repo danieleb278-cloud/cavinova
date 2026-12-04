@@ -7,6 +7,8 @@ import { ImageLightbox } from "@/components/image-lightbox";
 import heroRender from "@/assets/cavinova-system-serum-lineup.webp.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
+import skinSerumEditorial from "@/assets/skin-serum-editorial.png.asset.json";
+import microbubbleWavesEditorial from "@/assets/science-iridescent-microbubble-waves.png.asset.json";
 import spaEditorial from "@/assets/professional-spa-editorial.jpg";
 import collectionTrio from "@/assets/cavinova-combined-skincare-collection.webp.asset.json";
 export const Route = createFileRoute("/")({
@@ -63,38 +65,62 @@ function Home() {
         </div>
       </section>
       <div className="home-editorial">
-        <Section className="text-center">
-          <div className="mx-auto max-w-3xl">
-            <Eyebrow>Our Philosophy</Eyebrow>
-            <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
-              The difference is in the delivery.
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              For decades, the beauty industry has searched for the next miracle ingredient. But what
-              if the breakthrough we’ve been looking for isn’t a new ingredient at all? What if it’s
-              unlocking the potential of the ingredients we already know and love?
-            </p>
-            <p className="mt-5 text-lg leading-relaxed">
-              At Cavinova, we believe how we deliver skincare is just as important as what we deliver.
-            </p>
+        <Section>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div className="max-w-xl">
+              <Eyebrow>Our Philosophy</Eyebrow>
+              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+                The difference is in the delivery.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                For decades, the beauty industry has searched for the next miracle ingredient. But what
+                if the breakthrough we’ve been looking for isn’t a new ingredient at all? What if it’s
+                unlocking the potential of the ingredients we already know and love?
+              </p>
+              <p className="mt-5 text-lg leading-relaxed">
+                At Cavinova, we believe how we deliver skincare is just as important as what we deliver.
+              </p>
+            </div>
+            <figure>
+              <img
+                src={skinSerumEditorial.url}
+                alt="Macro view of a clear skincare serum droplet with tiny air bubbles resting on natural skin texture"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                className="block h-auto w-full rounded-xl"
+              />
+            </figure>
           </div>
         </Section>
         <div className="home-editorial-aqua">
-          <Section className="text-center">
-            <div className="mx-auto max-w-3xl">
-              <Eyebrow>Our Innovation</Eyebrow>
-              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
-                Small bubbles. Extraordinary potential.
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Our skin’s natural protective barrier can limit the absorption of skincare ingredients.
-                <Cite ids={["A"]} order={homeReferences} /> Cavinova explores a different approach
-                through microscopic bubbles that respond to ultrasound energy, designed to support
-                ingredient delivery.<Cite ids={["P"]} order={homeReferences} />
-              </p>
-              <Button asChild className="home-editorial-action mt-7 min-h-12 rounded-full px-6">
-                <Link to="/science">Discover the Science <ArrowRight aria-hidden /></Link>
-              </Button>
+          <Section>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+              <div className="max-w-xl lg:order-2">
+                <Eyebrow>Our Innovation</Eyebrow>
+                <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+                  Small bubbles. Extraordinary potential.
+                </h2>
+                <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                  Our skin’s natural protective barrier can limit the absorption of skincare ingredients.
+                  <Cite ids={["A"]} order={homeReferences} /> Cavinova explores a different approach
+                  through microscopic bubbles that respond to ultrasound energy, designed to support
+                  ingredient delivery.<Cite ids={["P"]} order={homeReferences} />
+                </p>
+                <Button asChild className="home-editorial-action mt-7 min-h-12 rounded-full px-6">
+                  <Link to="/science">Discover the Science <ArrowRight aria-hidden /></Link>
+                </Button>
+              </div>
+              <figure className="lg:order-1">
+                <img
+                  src={microbubbleWavesEditorial.url}
+                  alt="Illustrative visualization of an iridescent microbubble responding to lavender acoustic waves above a skin surface with turquoise particles"
+                  width={1672}
+                  height={941}
+                  loading="lazy"
+                  className="block h-auto w-full rounded-xl"
+                />
+              </figure>
             </div>
           </Section>
         </div>
