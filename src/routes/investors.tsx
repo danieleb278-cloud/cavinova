@@ -146,7 +146,7 @@ function Investors() {
           <div>
             <Eyebrow>Delivery-led innovation</Eyebrow>
             <h2 className="mt-4 max-w-md text-4xl leading-tight sm:text-5xl">
-              A different frontier for skincare
+              Why microbubbles matter
             </h2>
             <figure className="mt-6 overflow-hidden rounded-lg border">
               <ImageLightbox
