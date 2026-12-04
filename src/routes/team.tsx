@@ -16,12 +16,24 @@ export const Route = createFileRoute("/team")({
   component: Team,
 });
 
-const team = [
+type TeamMember = {
+  n: string;
+  r: string;
+  b: string;
+  img: string;
+  link?: { label: string; href: string };
+};
+
+const team: readonly TeamMember[] = [
   {
     n: "Danielle Bosworth",
     r: "Commercialization & Finance Lead",
     b: "Danielle brings Rutgers graduate training in Product Design and extensive professional beauty experience. A licensed cosmetologist, she has worked in salon management, B2B sales, product education and professional treatment systems. She understands how beauty professionals learn, adopt and use aesthetic technologies. At Cavinova, she develops the launch strategy and pricing for spa partners. She also builds the five-year financial model to estimate what it will cost to launch, how much funding the business needs and when it could break even.",
     img: danielle.url,
+    link: {
+      label: "View Danielle’s portfolio",
+      href: "https://madebydanielleb.com/",
+    },
   },
   {
     n: "Victoria DeMeola",
@@ -90,6 +102,18 @@ function Team() {
                 <h3 className="text-2xl">{m.n}</h3>
                 <p className="mt-1 text-sm font-semibold text-primary">{m.r}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{m.b}</p>
+                {m.link && (
+                  <p className="mt-3">
+                    <a
+                      href={m.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-primary underline decoration-primary/70 underline-offset-4 transition hover:text-primary/80"
+                    >
+                      {m.link.label}
+                    </a>
+                  </p>
+                )}
               </div>
             </article>
           ))}
