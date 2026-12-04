@@ -1,3 +1,4 @@
+import heroRender from "@/assets/cavinova-system-serum-lineup.webp.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Eyebrow, Section, seo } from "@/components/site";
@@ -158,6 +159,18 @@ function Platform() {
               ))}
             </dl>
           </div>
+          <figure className="mt-10">
+            <ImageLightbox
+              src={heroRender.url}
+              title="Cavinova system concept: handpiece in its base with Hydrate & Glow, Smooth & Firm, and Brighten & Even Tone serum bottles"
+              width={1671}
+              height={941}
+              proportionalPreview
+            />
+            <figcaption className="mt-3 text-xs text-muted-foreground">
+              Handpiece with the three professional serum options.
+            </figcaption>
+          </figure>
         </Section>
       </div>
 
