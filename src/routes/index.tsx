@@ -4,7 +4,6 @@ import { Eyebrow, Section, seo } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { Cite, References } from "@/components/references";
 import { ImageLightbox } from "@/components/image-lightbox";
-import heroRender from "@/assets/cavinova-system-serum-lineup.webp.asset.json";
 import wordmark from "@/assets/cavinova_wordmark.png.asset.json";
 import microbubblePhoto from "@/assets/microbubble-editorial.png.asset.json";
 import skinSerumEditorial from "@/assets/skin-serum-editorial.png.asset.json";
@@ -141,13 +140,14 @@ function Home() {
           </div>
           <figure className="mt-10">
             <ImageLightbox
-              src={heroRender.url}
-              title="Cavinova system concept: handpiece in its base with Hydrate & Glow, Smooth & Firm, and Brighten & Even Tone serum bottles"
-              width={1671}
-              height={941}
+              src="/images/platform/cavinova-complete-facial-system.webp"
+              title="Cavinova console and ultrasound handpiece with treatment reservoirs, a microbubble pack, and three serum options"
+              width={1536}
+              height={1024}
+              proportionalPreview
             />
             <figcaption className="mt-3 text-xs text-muted-foreground">
-              Product concept rendering
+              System concept showing the ultrasound handpiece, microbubbles, and professional serum options. The provider selects one serum for each facial.
             </figcaption>
           </figure>
         </Section>
