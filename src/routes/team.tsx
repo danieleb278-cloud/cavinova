@@ -19,20 +19,20 @@ export const Route = createFileRoute("/team")({
 const team = [
   {
     n: "Danielle Bosworth",
-    r: "Project Manager & Business Plan Lead",
-    b: "Danielle brings Rutgers graduate training in Product Design and extensive professional beauty experience. A licensed cosmetologist, she has worked in salon management, B2B sales, product education and professional treatment systems. She understands how beauty professionals learn, adopt and use aesthetic technologies. At Cavinova, she leads project coordination, business planning and commercialization strategy, connecting technical research with customer needs, market opportunities and product decisions.",
+    r: "Commercialization & Finance Lead",
+    b: "Danielle brings Rutgers graduate training in Product Design and extensive professional beauty experience. A licensed cosmetologist, she has worked in salon management, B2B sales, product education and professional treatment systems. She understands how beauty professionals learn, adopt and use aesthetic technologies. At Cavinova, she develops the launch strategy and pricing for spa partners. She also builds the five-year financial model to estimate what it will cost to launch, how much funding the business needs and when it could break even.",
     img: danielle.url,
   },
   {
     n: "Victoria DeMeola",
     r: "Technology & R&D Lead",
-    b: "Victoria’s background spans biotechnology, genomics, molecular diagnostics and laboratory operations. She evaluates emerging technologies and the research needed to turn scientific findings into practical applications. At Cavinova, she leads the technical review of ultrasound-assisted delivery, examining the science, possible uses and development requirements. Her work identifies technical challenges, testing needs and research priorities for feasibility evaluation.",
+    b: "Victoria’s background spans biotechnology, genomics, molecular diagnostics and laboratory operations. She evaluates emerging technologies and the research needed to turn scientific findings into practical applications. At Cavinova, she studies how ultrasound, acoustically responsive microbubbles and a professional serum could work together in one facial treatment. She identifies what the team needs to test to assess feasibility.",
     img: victoria.url,
   },
   {
     n: "Qiwei Miao",
-    r: "Market Strategy & Financial Planning Lead",
-    b: "Qiwei brings biology and personal care science expertise, including experience with L’Oréal’s Research and Innovation organization. Her work includes cosmetic formulation research, stability testing, competitive analysis and product-claim evaluation. At Cavinova, she assesses the professional skincare market and competing technologies, looking for ways the concept could stand apart. She connects formulation and product-performance knowledge with the expectations of skincare providers and their clients.",
+    r: "Market Strategy & Insights Lead",
+    b: "Qiwei brings biology and personal care science expertise, including experience with L’Oréal’s Research and Innovation organization. Her work includes cosmetic formulation research, stability testing, competitive analysis and product-claim evaluation. At Cavinova, she assesses the size of the professional skincare market and compares the treatments already available to providers. Her research helps the team identify which spas to approach first and where demand could support expansion.",
     img: qiwei.url,
   },
 ];
