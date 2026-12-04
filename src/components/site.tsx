@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
-import { ImagePlus, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, ImagePlus, Menu, X } from "lucide-react";
 import handheld from "@/assets/Cavinova_Customizable_Treatment_System.png.asset.json";
 import consoleSys from "@/assets/Cavinova_Customizable_Treatment_System_1.png.asset.json";
 import monogram from "@/assets/cavinova_emblem.png.asset.json";
@@ -23,6 +23,26 @@ const nav = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
+const primaryNav = [
+  { to: "/science", label: "Science" },
+  { to: "/platform", label: "Products" },
+  { to: "/opportunity", label: "For Professionals" },
+  { to: "/investors", label: "For Investors" },
+] as const;
+
+const aboutNav = [
+  { to: "/vision", label: "Our Vision" },
+  { to: "/team", label: "Our Team" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+const mobileNav = [
+  { to: "/", label: "Home" },
+  ...primaryNav,
+  ...aboutNav,
+  { to: "/find-a-provider", label: "Find a Provider" },
+] as const;
+
 export function ConceptBanner() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   if (!shouldShowConceptNotice(pathname)) return null;
@@ -38,51 +58,178 @@ export function ConceptBanner() {
 }
 
 export function Header() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const currentPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
   const [open, setOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const aboutButtonRef = useRef<HTMLButtonElement>(null);
+
+  const isCurrent = (to: string) => currentPath === to;
+  const isHome = isCurrent("/");
+  const isAboutActive = aboutNav.some((item) => isCurrent(item.to));
+  const isProvider = isCurrent("/find-a-provider");
+
+  useEffect(() => {
+    setOpen(false);
+    setAboutOpen(false);
+  }, [currentPath]);
+
+  useEffect(() => {
+    if (!aboutOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) {
+        setAboutOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setAboutOpen(false);
+        aboutButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [aboutOpen]);
+
   return (
     <header className="sticky top-0 z-40 glass">
-      <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-4 px-6 py-4">
-        <Link to="/" className="shrink-0" aria-label="Cavinova home">
+      <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:py-4">
+        <Link
+          to="/"
+          aria-label="Cavinova home"
+          aria-current={isHome ? "page" : undefined}
+          className={`shrink-0 rounded-sm pb-1 transition ${
+            isHome
+              ? "border-b-2 border-primary"
+              : "border-b-2 border-transparent hover:opacity-85"
+          }`}
+        >
           <img src={monogram.url} alt="Cavinova" className="h-10 w-auto md:h-12" />
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              className={`border-b border-transparent px-2 py-3 text-xs transition hover:text-primary ${n.to === "/investors" ? "font-semibold text-primary" : "text-muted-foreground"}`}
-              activeProps={{ className: "border-primary text-primary font-semibold" }}
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex lg:gap-2">
+          {primaryNav.map((n) => {
+            const active = isCurrent(n.to);
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                aria-current={active ? "page" : undefined}
+                className={`whitespace-nowrap border-b-2 px-2 py-2 text-xs transition lg:px-3 lg:text-sm ${
+                  active
+                    ? "border-primary font-bold text-primary"
+                    : "border-transparent text-muted-foreground hover:text-primary"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
+          <div
+            ref={aboutRef}
+            className="relative"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setAboutOpen(false);
+              }
+            }}
+          >
+            <button
+              ref={aboutButtonRef}
+              type="button"
+              aria-expanded={aboutOpen}
+              aria-controls="header-about-menu"
+              onClick={() => setAboutOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2 py-2 text-xs transition lg:px-3 lg:text-sm ${
+                isAboutActive
+                  ? "border-primary font-bold text-primary"
+                  : "border-transparent text-muted-foreground hover:text-primary"
+              }`}
             >
-              {n.label}
-            </Link>
-          ))}
+              About
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${aboutOpen ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
+            </button>
+            {aboutOpen && (
+              <div
+                id="header-about-menu"
+                className="absolute right-0 top-full mt-2 min-w-44 rounded-md border bg-card p-1.5 shadow-soft"
+              >
+                {aboutNav.map((item) => {
+                  const active = isCurrent(item.to);
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setAboutOpen(false)}
+                      className={`block rounded-sm px-3 py-2 text-sm transition ${
+                        active
+                          ? "font-bold text-primary underline decoration-primary decoration-2 underline-offset-4"
+                          : "text-muted-foreground hover:bg-muted/60 hover:text-primary"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          <Link
+            to="/find-a-provider"
+            aria-current={isProvider ? "page" : undefined}
+            className={`ml-1 whitespace-nowrap rounded-full px-3.5 py-2 text-xs transition lg:ml-2 lg:px-4 lg:text-sm ${
+              isProvider
+                ? "border-2 border-primary bg-primary/10 font-bold text-primary underline decoration-primary decoration-2 underline-offset-4"
+                : "border-2 border-primary bg-primary font-medium text-primary-foreground hover:bg-primary/90"
+            }`}
+          >
+            Find a Provider
+          </Link>
         </nav>
         <Button
           variant="ghost"
           size="icon"
-          className="xl:hidden"
+          className="md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-navigation-menu"
         >
           {open ? <X /> : <Menu />}
         </Button>
       </div>
       {open && (
-        <nav aria-label="Mobile navigation" className="flex flex-col border-t px-6 py-4 xl:hidden">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              onClick={() => setOpen(false)}
-              className={`py-2 text-sm ${n.to === "/investors" ? "font-semibold text-primary" : ""}`}
-              activeOptions={{ exact: n.to === "/" }}
-              activeProps={{ className: "text-primary font-medium" }}
-            >
-              {n.label}
-            </Link>
-          ))}
+        <nav
+          id="mobile-navigation-menu"
+          aria-label="Mobile navigation"
+          className="flex flex-col border-t px-6 py-4 md:hidden"
+        >
+          {mobileNav.map((n) => {
+            const active = isCurrent(n.to);
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={`w-fit border-b-2 py-2 text-sm transition ${
+                  active
+                    ? "border-primary font-bold text-primary"
+                    : "border-transparent text-muted-foreground hover:text-primary"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
         </nav>
       )}
     </header>
