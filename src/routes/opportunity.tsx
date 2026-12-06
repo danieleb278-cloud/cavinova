@@ -200,7 +200,7 @@ function Opportunity() {
         </Section>
       </div>
 
-      <Section className="acoustic-gap acoustic-gap-teal">
+      <Section>
         <Heading
           eyebrow="The professional skincare landscape"
           title="Your clients already love facials. Give them a reason to upgrade."
@@ -360,7 +360,7 @@ function Opportunity() {
       </div>
 
       <div className="professionals-band professionals-band-champagne">
-        <Section className="acoustic-gap acoustic-gap-pink">
+        <Section>
           <Heading
             eyebrow="The connected ecosystem"
             title="Imagine a direct connection between consumer interest and professional opportunity."

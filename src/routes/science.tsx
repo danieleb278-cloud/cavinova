@@ -119,7 +119,7 @@ function Science() {
       </div>
 
       <div id="skin-barrier" className="science-barrier-band scroll-mt-24">
-        <Section className="acoustic-gap acoustic-gap-teal grid items-center gap-8 md:grid-cols-2 lg:gap-12">
+        <Section className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
           <figure className="min-w-0">
             <img
               src={skinBarrier.url}
@@ -157,7 +157,7 @@ function Science() {
       </div>
 
       <div id="research-at-a-glance" className="science-research-band scroll-mt-24">
-        <Section className="acoustic-gap acoustic-gap-pink">
+        <Section>
           <Eyebrow>The Research at a Glance</Eyebrow>
           <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
             Preliminary Research. Promising Results.
@@ -246,9 +246,9 @@ function Science() {
               </p>
             </aside>
             <div className="min-w-0">
-              <figure className="min-w-0 self-start overflow-hidden rounded-lg border bg-card">
+              <figure className="mx-auto min-w-0 w-full max-w-[32rem] self-start">
                 <ApprovedScienceAnimation step={step} />
-                <figcaption className="border-t px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                <figcaption className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
                   Research mechanism illustration · Microbubbles and active ingredients are
                   separate. Not a simulation or demonstration of Cavinova performance.
                 </figcaption>

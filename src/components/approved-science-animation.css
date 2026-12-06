@@ -4,6 +4,7 @@
   max-width: 32rem;
   margin-inline: auto;
   overflow: hidden;
+  border-radius: var(--radius-lg);
   background: var(--blush);
 }
 .approved-mechanism-art {

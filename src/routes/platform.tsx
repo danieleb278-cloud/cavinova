@@ -8,7 +8,7 @@ import { productReservoirs, productHomeCollections, productSerums } from "@/lib/
 import { SerumMatch } from "@/components/serum-match";
 import professionalCollection from "@/assets/cavinova-professional-serum-collection.webp.asset.json";
 import wholeSystem from "@/assets/cavinova-whole-system-hero.webp.asset.json";
-import handpieceReservoirs from "@/assets/cavinova-handpiece-reservoirs.webp.asset.json";
+import handpieceReservoirs from "@/assets/cavinova-handset-closeup.png.asset.json";
 import touchscreenConsole from "@/assets/cavinova-touchscreen-console.webp.asset.json";
 import microbubbleBlister from "@/assets/cavinova-microbubble-blister.webp.asset.json";
 import aquaReservoirs from "@/assets/cavinova-aqua-reservoirs-corrected.webp.asset.json";
@@ -52,14 +52,14 @@ function Platform() {
       </div>
 
       <div className="products-band products-band-champagne">
-        <Section className="acoustic-gap acoustic-gap-teal grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <Section className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="mx-auto grid min-w-0 w-full max-w-[440px] grid-cols-1 gap-4 lg:mx-0 lg:max-w-[520px]">
             <figure className="min-w-0">
               <ImageLightbox
                 src={handpieceReservoirs.url}
                 title="Cavinova ultrasound handpiece in its base with interchangeable 5 mL and 10 mL serum reservoirs"
-                width={1536}
-                height={1024}
+                width={1371}
+                height={914}
               />
               <figcaption className="mt-2 text-xs text-muted-foreground">
                 Conceptual handpiece rendering
@@ -134,7 +134,7 @@ function Platform() {
       </div>
 
       <div className="products-band products-band-blush">
-        <Section className="acoustic-gap acoustic-gap-pink">
+        <Section>
           <div className="grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
             <div><Eyebrow>Professional skincare</Eyebrow><h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Different skin. Different needs.</h2></div>
             <div><p className="leading-relaxed text-muted-foreground">Three targeted professional serum families, each designed around a primary skincare concern while supporting a personalized facial experience.</p><p className="mt-3 text-xs text-muted-foreground">Proposed formulation goals · Not demonstrated product benefits</p></div>

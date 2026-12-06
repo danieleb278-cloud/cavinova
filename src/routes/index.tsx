@@ -64,7 +64,7 @@ function Home() {
         </div>
       </section>
       <div className="home-editorial">
-        <Section className="acoustic-gap acoustic-gap-teal">
+        <Section>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="max-w-xl">
               <Eyebrow>Our Philosophy</Eyebrow>
@@ -93,7 +93,7 @@ function Home() {
           </div>
         </Section>
         <div className="home-editorial-aqua">
-          <Section className="acoustic-gap acoustic-gap-pink">
+          <Section>
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
               <div className="max-w-xl lg:order-2">
                 <Eyebrow>Our Innovation</Eyebrow>
