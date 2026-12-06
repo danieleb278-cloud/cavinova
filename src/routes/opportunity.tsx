@@ -11,7 +11,7 @@ import starterPackageAsset from "@/assets/professional-starter-package-v2.webp.a
 import spaBagExchange from "@/assets/cavinova-luxury-spa-bag-exchange.webp.asset.json";
 import workflowAsset from "@/assets/cavinova-professional-workflow.webp.asset.json";
 import academyAsset from "@/assets/cavinova-academy-workshop.webp.asset.json";
-import marketingAsset from "@/assets/cavinova-marketing-studio-workspace.webp.asset.json";
+import marketingAsset from "@/assets/cavinova-marketing-studio-workspace-v2.webp.asset.json";
 import retailAsset from "@/assets/cavinova-retail-shelf-display.webp.asset.json";
 import tierBadgesAsset from "@/assets/cavinova-premier-partner-tier-badges.webp.asset.json";
 
@@ -342,8 +342,8 @@ function Opportunity() {
                 <ImageLightbox
                   src={marketingImage}
                   title={marketingImageAlt}
-                  width={1672}
-                  height={941}
+                  width={1920}
+                  height={1080}
                 />
                 <figcaption className="px-4 py-3 text-xs text-muted-foreground">
                   Conceptual rendering of envisioned marketing resources · Not an available platform
