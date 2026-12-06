@@ -98,7 +98,7 @@ function Contact() {
         Ask about the academic facial concept, research or business plan. Choose
         a topic and send the team a message.
       </PageHero>
-      <Section className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <Section className="acoustic-gap acoustic-gap-teal acoustic-gap-contained grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <form onSubmit={submit} className="space-y-5 border-t pt-6">
           <div>
             <p className="mb-2 text-sm font-semibold">Topic</p>

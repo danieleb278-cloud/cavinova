@@ -119,7 +119,7 @@ function Science() {
       </div>
 
       <div id="skin-barrier" className="science-barrier-band scroll-mt-24">
-        <Section className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
+        <Section className="acoustic-gap acoustic-gap-teal grid items-center gap-8 md:grid-cols-2 lg:gap-12">
           <figure className="min-w-0">
             <img
               src={skinBarrier.url}
@@ -157,7 +157,7 @@ function Science() {
       </div>
 
       <div id="research-at-a-glance" className="science-research-band scroll-mt-24">
-        <Section>
+        <Section className="acoustic-gap acoustic-gap-pink">
           <Eyebrow>The Research at a Glance</Eyebrow>
           <h2 className="mt-3 text-balance text-4xl leading-tight sm:text-5xl">
             Preliminary Research. Promising Results.

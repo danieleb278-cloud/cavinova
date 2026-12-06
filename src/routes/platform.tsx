@@ -52,7 +52,7 @@ function Platform() {
       </div>
 
       <div className="products-band products-band-champagne">
-        <Section className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <Section className="acoustic-gap acoustic-gap-teal grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="mx-auto grid min-w-0 w-full max-w-[440px] grid-cols-1 gap-4 lg:mx-0 lg:max-w-[520px]">
             <figure className="min-w-0">
               <ImageLightbox
@@ -134,7 +134,7 @@ function Platform() {
       </div>
 
       <div className="products-band products-band-blush">
-        <Section>
+        <Section className="acoustic-gap acoustic-gap-pink">
           <div className="grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
             <div><Eyebrow>Professional skincare</Eyebrow><h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Different skin. Different needs.</h2></div>
             <div><p className="leading-relaxed text-muted-foreground">Three targeted professional serum families, each designed around a primary skincare concern while supporting a personalized facial experience.</p><p className="mt-3 text-xs text-muted-foreground">Proposed formulation goals · Not demonstrated product benefits</p></div>

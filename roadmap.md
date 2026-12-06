@@ -1,5 +1,11 @@
 # Approved Cavinova redesign
 
+## Sparse supplied soundwave accents
+
+- [x] Add fading teal/pink fabric only in selected whitespace on Home, Science, Products, Professionals, Contact and Team
+- [x] Leave Vision, Investors, Locator, all copy, imagery and interactions unchanged
+- [x] Verified at 1280, 821 and 375 px: no visible text/image overlap, asset loads, excluded pages untouched; 85 tests and automatic build pass; not published
+
 ## Coherent decorative contour fields
 
 - [x] Replace disconnected squiggles, bubble fills and ECG-like spikes with continuous parallel contour families and layered pink sinusoidal ribbons

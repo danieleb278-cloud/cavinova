@@ -56,7 +56,7 @@ function Team() {
         Professional beauty experience meets scientific curiosity in this Rutgers University Master
         of Business and Science academic commercialization project.
       </PageHero>
-      <Section className="border-b">
+      <Section className="acoustic-gap acoustic-gap-pink border-b">
         <Eyebrow>Why this project</Eyebrow>
         <h2 className="mt-3 text-3xl">Why we started Cavinova</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
@@ -69,7 +69,7 @@ function Team() {
           the evidence a future commercialization effort would need.
         </p>
       </Section>
-      <Section className="border-b">
+      <Section className="acoustic-gap acoustic-gap-teal border-b">
         <Eyebrow>Our stage</Eyebrow>
         <h2 className="mt-3 text-3xl">Where we are today</h2>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">
